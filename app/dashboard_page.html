@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203191709">
+<meta name="mv-version" content="20261203231920">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -366,6 +366,15 @@
   .fk-row { gap: 8px; }
   .mv-tab { padding: 8px 11px; font-size: 12.5px; }
 }
+
+/* active tab = outlined pill */
+.mv-tabs { gap: 6px; padding: 6px 2px 8px; align-items: center; }
+.mv-tab { border: 1.5px solid transparent; border-radius: 999px; padding: 6px 14px; margin-bottom: 0; }
+.mv-tab:hover { border-color: var(--color-border-line); }
+.mv-tab[aria-selected="true"] { color: var(--mv-gold); background: #17171a; border-color: var(--mv-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-gold) 25%, transparent); }
+.mv-tab-hot { margin-left: 0; border-radius: 999px; box-shadow: none; border-color: #b8913f; }
+.mv-tab-hot[aria-selected="true"] { color: #f1d595; background: #17171a; border-color: var(--mv-gold) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-gold) 30%, transparent); filter: none; }
+@container (max-width: 600px) { .mv-tab { padding: 6px 12px; } }
 </style>
 
 <div class="mv" lang="vi">
