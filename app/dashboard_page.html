@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203190711">
+<meta name="mv-version" content="20261203191709">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -327,6 +327,45 @@
   #focus-list .mt th:first-child, #focus-list .mt td:first-child { min-width: 0; max-width: none; }
   .mv-fs-btn { display: none; }
 }
+
+.op-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.op-card { border: 1px solid var(--color-border-line); border-radius: 12px; overflow: hidden; background: var(--color-bg); display: flex; flex-direction: column; }
+.op-card.on { border-color: var(--mv-gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mv-gold) 45%, transparent); }
+.op-thumb { display: block; padding: 0; border: 0; background: #111; cursor: zoom-in; aspect-ratio: 3 / 4; overflow: hidden; }
+.op-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .2s; }
+.op-thumb:hover img { transform: scale(1.03); }
+.op-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+.op-foot b { font-size: 13px; letter-spacing: .02em; }
+.op-dl { padding: 4px 10px; font-size: 12px; }
+.op-modal { position: fixed; inset: 0; z-index: 2100; background: rgba(10,9,7,.92); display: flex; flex-direction: column; }
+.op-modal[hidden] { display: none; }
+.op-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #15130f; border-bottom: 2px solid var(--mv-gold); color: #f3ead8; }
+.op-bar b { font-size: 15px; min-width: 84px; text-align: center; }
+.op-sp { flex: 1; }
+.op-nav { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #4a3d26; background: none; color: #f3ead8; font-size: 20px; line-height: 1; cursor: pointer; }
+.op-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; justify-content: center; padding: 12px; }
+.op-scroll img { width: 100%; max-width: 760px; height: auto; align-self: flex-start; border-radius: 6px; }
+@container (max-width: 600px) { .op-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .op-scroll { padding: 0; } .op-scroll img { border-radius: 0; } .op-bar { padding: 8px; } }
+
+/* phone layout */
+@container (max-width: 600px) {
+  .mv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mv-kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .kpi-v { font-size: 22px; }
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tcard { padding: 9px 10px; gap: 4px; }
+  .tcard.has-pk { padding-right: 36px; }
+  .pkimg.tcard-pk { height: 42px; right: 8px; top: 8px; }
+  .tcard-drop b { font-size: 20px; }
+  .tcard dl { font-size: 11px; gap: 1px 6px; }
+  .vis { padding: 12px 10px; }
+  .vis-max, .twbar { display: none !important; }
+  .vis-h { gap: 6px 8px; margin-bottom: 8px; }
+  .vis-h h2 { font-size: 14px; width: 100%; }
+  #sku .mt th:first-child, #sku .mt td:first-child, #sku-perf .mt th:first-child, #sku-perf .mt td:first-child { min-width: 150px; }
+  .fk-row { gap: 8px; }
+  .mv-tab { padding: 8px 11px; font-size: 12.5px; }
+}
 </style>
 
 <div class="mv" lang="vi">
@@ -352,6 +391,7 @@
     <button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button>
     <button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button>
     <button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button>
+    <button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button>
   </nav>
   <div class="mv-active" aria-live="polite" data-draw="active"></div>
 
@@ -827,6 +867,24 @@
       </div>
      </div>
 
+     <div class="mv-page" id="p-onepage" hidden>
+      <section class="vis" id="op">
+        <div class="vis-h"><h2><span class="l-vi">One Page chương trình T12 cần focus</span><span class="l-en">December focus program one-pagers</span></h2></div>
+        <div class="op-grid" data-draw="op-grid"></div>
+      </section>
+      <div class="op-modal" id="op-modal" hidden>
+        <div class="op-bar">
+          <button type="button" class="op-nav" id="op-prev" aria-label="Zone trước" data-en-aria-label="Previous zone">‹</button>
+          <b id="op-title"></b>
+          <button type="button" class="op-nav" id="op-next" aria-label="Zone sau" data-en-aria-label="Next zone">›</button>
+          <span class="op-sp"></span>
+          <button type="button" class="mv-btn mv-btn-gold" id="op-dl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l-vi">Tải về</span><span class="l-en">Download</span></button>
+          <button type="button" class="mv-btn" id="op-close" aria-label="Đóng" data-en-aria-label="Close">✕</button>
+        </div>
+        <div class="op-scroll"><img id="op-img" alt=""></div>
+      </div>
+     </div>
+
     </main>
   </div>
 </div>
@@ -943,7 +1001,7 @@
   };
   const STOCK_SKUS = [{"code": "737197", "name": "DG Keratin 650g KM 3in1", "k": "dg"}, {"code": "736453", "name": "DG Keratin 650g", "k": "dg"}, {"code": "737813", "name": "3in1 630g KM Lux", "k": "g3"}, {"code": "736561", "name": "3in1 630g", "k": "g3"}, {"code": "736546", "name": "Lăn Boss 50ml", "k": "lan"}, {"code": "737283", "name": "Lăn 50ml KM 10ml", "k": "lan"}, {"code": "736526", "name": "Xịt Boss 150ml", "k": "xit"}];
   Object.assign(EN, {"Tồn kho cập nhật lúc ": "Stock as of ", "Cần nhập": "Restock", "Hết tồn": "Out of stock", " ngày": " days", " NPP": " dist.", "Zone / NPP": "Zone / Distributor", "Không có NPP nào cần nhập hàng trong bộ lọc này.": "No distributor needs restocking in these filters.", "Không có dữ liệu tồn kho trong bộ lọc này.": "No stock data for these filters."});
-  Object.assign(EN, {"thùng": "cases", "nhóm": "groups", "còn ": "stock ",  "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
+  Object.assign(EN, {"thùng": "cases", "Tải về": "Download", "Xem One Page ": "View one-pager ", "nhóm": "groups", "còn ": "stock ",  "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
   Object.assign(EN, {"Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "DSKH cần Focus T12": "Focus outlets, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
   const STOCK_GROUPS = [['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1'], ['km', 'Khử mùi']];
   const CASE = { '737197': 7, '736453': 12, '737813': 7, '736561': 12, '736546': 24, '737283': 24, '736526': 24 };
@@ -1775,10 +1833,11 @@ dash.calc('skus', {
   document.querySelectorAll('#mv-pane-toggle').forEach((b) => b.addEventListener('click', () => { paneOpen = !paneOpen; setPane(paneOpen); }));
 
   // ---- pages (tabs)
-  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', focus: 'p-focus' };
+  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', focus: 'p-focus', onepage: 'p-onepage' };
   const showPage = (name) => {
     if (!PAGES[name]) name = 'overview';
     document.querySelectorAll('.mv-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.page === name)));
+    document.querySelectorAll('.mv-tabs').forEach((nav) => { const at = nav.querySelector('.mv-tab[aria-selected="true"]'); if (at && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = at.offsetLeft - (nav.clientWidth - at.offsetWidth) / 2; });
     for (const [k, id] of Object.entries(PAGES)) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = k !== name; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     const was = mv.page; mv.page = name;
@@ -2111,6 +2170,58 @@ dash.calc('skus', {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
+
+  // ---- One Page T12 by zone: artifact copies first, GitHub copies when the page runs outside claude.ai.
+  const OP_GH = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/onepage/';
+  const OP = [
+    ['NORTH 1', 'NORTH_1', '917eabbe7125875edaa19a9ba4b45554', '73552001b04d5eeca51a21d0828ca0a5'],
+    ['NORTH 2', 'NORTH_2', 'ec7e0d34db8f743af5394252e2add424', 'bd5f577bc4184b1ee0c9e241c82462db'],
+    ['NORTH 3', 'NORTH_3', 'd6f2e075eab2d1b7667c68b9c96ca94e', '84b079b5f74b85a181f71f079ccf300d'],
+    ['CENTRAL 1', 'CENTRAL_1', '17e4352efc143d1b3d17ac5b3e517fda', '64b5faaf2f8eabcdca1b0f6753903dc2'],
+    ['CENTRAL 2', 'CENTRAL_2', 'a64e067696403a6bcb215c3e4162acd2', 'b42eed0aeb9c8a8f278a0c24716fcf8f'],
+    ['HCM', 'HCM', 'fc671d42e3164720a4012eb6bde1b5c7', '59ddd2272566d339da04e95f938e9989'],
+    ['MEKONG', 'MEKONG', '4f7fa2a784d05cc396f96d21e5f00676', '1caace7b2e484dc26f30e6b5dd59dac7']
+  ].map(([zone, f, full, thumb]) => ({ zone, file: 'OnePage_T12_' + f + '.jpg', full: ['/_blob/' + full, OP_GH + 'OnePage_T12_' + f + '.jpg'], thumb: ['/_blob/' + thumb, OP_GH + 'OnePage_T12_' + f + '_thumb.jpg'] }));
+  const onArtifact = location.protocol === 'https:' && !/github|raw\./.test(location.host);
+  const opSrc = (pair) => (onArtifact ? pair[0] : pair[1]);
+  const opImg = (img, pair) => { img.src = opSrc(pair); img.addEventListener('error', () => { if (img.src.indexOf(pair[1]) < 0) img.src = pair[1]; }, { once: true }); };
+  const opDownload = async (o, btn) => {
+    if (btn) btn.disabled = true;
+    try {
+      let r = await fetch(opSrc(o.full)).catch(() => null);
+      if (!r || !r.ok) r = await fetch(o.full[1]);
+      await saveBlob(await r.blob(), o.file);
+    } catch (e) { console.error(e); window.open(o.full[1], '_blank'); }
+    if (btn) btn.disabled = false;
+  };
+  let opIdx = 0;
+  const opOpen = (i) => {
+    opIdx = (i + OP.length) % OP.length; const o = OP[opIdx];
+    const m = document.getElementById('op-modal'), img = document.getElementById('op-img');
+    document.getElementById('op-title').textContent = o.zone;
+    img.alt = 'One Page T12 ' + o.zone; opImg(img, o.full);
+    m.hidden = false; m.querySelector('.op-scroll').scrollTop = 0; document.body.style.overflow = 'hidden';
+  };
+  const opClose = () => { document.getElementById('op-modal').hidden = true; document.body.style.overflow = ''; };
+  dash.draw('op-grid', (e) => {
+    const sel = mv.sel(dash.params()).zone;
+    const list = OP.map((o, i) => [o, i]).sort((a, b) => (sel ? (sel.has(b[0].zone) - sel.has(a[0].zone)) : 0) || a[1] - b[1]);
+    e.replaceChildren(...list.map(([o, i]) => {
+      const card = el('div', 'op-card' + (sel && sel.has(o.zone) ? ' on' : ''));
+      const view = el('button', 'op-thumb'); view.type = 'button'; view.setAttribute('aria-label', T('Xem One Page ') + o.zone);
+      const img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; opImg(img, o.thumb); view.append(img);
+      view.addEventListener('click', () => opOpen(i));
+      const foot = el('div', 'op-foot'); foot.append(el('b', null, o.zone));
+      const dl = el('button', 'mv-btn op-dl', T('Tải về')); dl.type = 'button'; dl.addEventListener('click', () => opDownload(o, dl));
+      foot.append(dl); card.append(view, foot); return card;
+    }));
+  });
+  document.getElementById('op-close').addEventListener('click', opClose);
+  document.getElementById('op-prev').addEventListener('click', () => opOpen(opIdx - 1));
+  document.getElementById('op-next').addEventListener('click', () => opOpen(opIdx + 1));
+  document.getElementById('op-dl').addEventListener('click', (ev) => opDownload(OP[opIdx], ev.currentTarget));
+  document.getElementById('op-modal').addEventListener('click', (ev) => { if (ev.target.id === 'op-modal') opClose(); });
+  document.addEventListener('keydown', (ev) => { if (document.getElementById('op-modal').hidden) return; if (ev.key === 'Escape') opClose(); if (ev.key === 'ArrowLeft') opOpen(opIdx - 1); if (ev.key === 'ArrowRight') opOpen(opIdx + 1); });
   const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
   const fit = (ctx, text, w) => {
     text = String(text == null ? '' : text);
