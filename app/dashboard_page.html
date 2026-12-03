@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203190139">
+<meta name="mv-version" content="20261203190242">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -242,6 +242,9 @@
 .mt tbody tr td.tg-ok, .tree tbody tr td.tg-ok, .mt tfoot tr td.tg-ok { background: color-mix(in srgb, var(--color-ok) 14%, var(--color-bg)); color: var(--color-ok); font-weight: 600; }
 .mt tbody tr td.tg-bad, .tree tbody tr td.tg-bad, .mt tfoot tr td.tg-bad { background: var(--mv-zero); color: var(--color-bad); font-weight: 600; }
 .ps-star { color: #b8860b; margin-right: 4px; }
+.mt td.opp { color: #9a7428; font-weight: 600; }
+.mt td.opp-p { color: #9a7428; }
+@media (prefers-color-scheme: dark) { .mt td.opp, .mt td.opp-p { color: #d9b56b; } }
 .fk-grid { display: flex; flex-direction: column; gap: 10px; }
 .fk-row { display: grid; grid-template-columns: 150px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 .fk-h { display: flex; align-items: center; gap: 2px; font-size: 14px; border-left: 3px solid var(--mv-gold); padding-left: 10px; }
@@ -736,8 +739,7 @@
           <div class="kpi"><span class="kpi-l"><span class="l-vi">Số KH cần bao phủ</span><span class="l-en">Outlets to cover</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Thực hiện bao phủ mới · EC nhóm KH focus đã bán</span><span class="l-en">New coverage achieved · focus-group EC bought</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 700k</span><span class="l-en">Rewarded ≥ 700k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-mv-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-mv-l" data-source="focustree" data-row="0"></span></div></div>
         <div class="fk-row"><span class="fk-h"><i class="pkimg pk-dg" aria-hidden="true"></i><b><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></b></span>
           <div class="kpi"><span class="kpi-l"><span class="l-vi">Số KH cần bán thêm chai</span><span class="l-en">Outlets to upsell bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">EC nhóm KH focus đã bán chai</span><span class="l-en">Focus-list EC bought bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 250k</span><span class="l-en">Rewarded ≥ 250k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-dg-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-dg-l" data-source="focustree" data-row="0"></span></div></div>
-        <div class="fk-row"><span class="fk-h"><b>★ Perfect Store</b></span>
-          <div class="kpi"><span class="kpi-l"><span class="l-vi">Số EC Perfect Store</span><span class="l-en">Perfect Store outlets</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick T12</span><span class="l-en">Bought Maverick, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-mv" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán DG chai T12</span><span class="l-en">Bought bottle shampoo, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-dg" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick hoặc DG chai</span><span class="l-en">Bought Maverick or bottle</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-ps-any" data-source="focustree" data-row="0"></span></div></div>
+      
       </section>
       <section class="vis" id="focus-sum">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
@@ -748,12 +750,12 @@
 <div class="tw">
           <table class="mt tree" data-source="focustree" data-row-key="key">
             <thead>
-              <tr class="g"><th></th><th colspan="5" class="gb"><span class="l-vi">Maverick · bao phủ mới nhóm KH focus</span><span class="l-en">Maverick · new coverage in focus group</span></th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="4" class="gb">Perfect Store</th></tr>
+              <tr class="g"><th></th><th colspan="5" class="gb"><span class="l-vi">Maverick · bao phủ mới nhóm KH focus</span><span class="l-en">Maverick · new coverage in focus group</span></th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="5" class="gb"><span class="l-vi">★ Perfect Store · cơ hội bán vào cửa hàng lớn</span><span class="l-en">★ Perfect Store · big-store opportunity</span></th></tr>
               <tr class="c">
                 <th data-field="name">Zone / NPP / NVBH</th>
                 <th data-field="mv_t" class="gb"><span class="l-vi">Số KH cần bao phủ</span><span class="l-en">Outlets to cover</span></th><th data-field="mv_c"><span class="l-vi">EC nhóm KH focus đã bán</span><span class="l-en">Focus EC bought</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th>
                 <th data-field="dg_t" class="gb"><span class="l-vi">Số KH cần bán thêm chai</span><span class="l-en">Outlets to upsell</span></th><th data-field="dg_c"><span class="l-vi">EC nhóm KH focus đã bán chai</span><span class="l-en">Focus EC bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th>
-                <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_mv"><span class="l-vi">Đã bán Maverick</span><span class="l-en">Bought Maverick</span></th><th data-field="ps_dg"><span class="l-vi">Đã bán DG chai</span><span class="l-en">Bought bottle</span></th><th data-field="ps_rate"><span class="l-vi">% đã bán</span><span class="l-en">% bought</span></th>
+                <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_nmv"><span class="l-vi">Chưa bán Maverick</span><span class="l-en">No Maverick yet</span></th><th data-field="ps_ndg"><span class="l-vi">Chưa bán DG chai</span><span class="l-en">No bottle yet</span></th><th data-field="ps_none"><span class="l-vi">Chưa bán cả 2</span><span class="l-en">Neither yet</span></th><th data-field="ps_open"><span class="l-vi">% còn cơ hội</span><span class="l-en">% open</span></th>
               </tr>
             </thead>
             <tbody data-draw="focus-body"></tbody>
@@ -1014,7 +1016,7 @@ dash.loader('focus', {
 
 dash.calc('focustree', {
   inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → NPP → NVBH',
-  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (NR Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH), ps_mv / ps_dg = số EC Perfect Store đã mua Maverick / dầu gội chai T12, ps_any = đã mua ít nhất 1 trong 2. Lọc theo Miền, Zone, SS, NPP, NVBH.',
+  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (NR Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH), ps_mv / ps_dg = số EC Perfect Store đã mua Maverick / dầu gội chai T12, ps_any = đã mua ít nhất 1 trong 2; ps_nmv / ps_ndg = EC Perfect Store chưa mua Maverick / DG chai T12; ps_none = chưa mua cả hai; ps_open = ps_none / ps. Lọc theo Miền, Zone, SS, NPP, NVBH.',
   fn: (focus) => {
     const rows = mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
     const node = (rs) => {
@@ -1026,7 +1028,7 @@ dash.calc('focustree', {
       }
       o.mv_l = o.mv_t - o.mv_c; o.dg_l = o.dg_t - o.dg_c;
       o.mv_rate = o.mv_t ? o.mv_c / o.mv_t : null; o.dg_rate = o.dg_t ? o.dg_c / o.dg_t : null;
-      o.ps_rate = o.ps ? o.ps_any / o.ps : null;
+      o.ps_nmv = o.ps - o.ps_mv; o.ps_ndg = o.ps - o.ps_dg; o.ps_none = o.ps - o.ps_any; o.ps_open = o.ps ? o.ps_none / o.ps : null;
       o.revenue = o.mv_t + o.dg_t + o.ps / 1e6;
       return o;
     };
@@ -1968,11 +1970,6 @@ dash.calc('skus', {
   fkTg('fk-dg-c', (t) => nf0.format(t.dg_c) + ' · ' + pct(t.dg_rate), 'dg_rate');
   fkv('fk-dg-r', (t) => nf0.format(t.dg_r));
   fkv('fk-dg-l', (t) => nf0.format(t.dg_l));
-  const psr = (n, t) => nf0.format(n) + ' · ' + pct(t.ps ? n / t.ps : null);
-  fkv('fk-ps-t', (t) => nf0.format(t.ps));
-  fkv('fk-ps-mv', (t) => psr(t.ps_mv, t));
-  fkv('fk-ps-dg', (t) => psr(t.ps_dg, t));
-  fkv('fk-ps-any', (t) => psr(t.ps_any, t));
   const focusStamp = () => {
     const d = dash.data('focus');
     const m = d && d.status === 'ok' && Array.isArray(d.meta) ? d.meta.find((x) => x.label === 'Đơn hàng T12 cập nhật lúc') : null;
@@ -1988,11 +1985,12 @@ dash.calc('skus', {
       out.push(td(nf0.format(tt), 'gb nz'), td(nf0.format(x[p + '_c'])), td(pct(x[p + '_rate']), tgCls(x[p + '_rate'])),
         td(nf0.format(x[p + '_r'])), td(nf0.format(x[p + '_l']), 'nz' + (x[p + '_l'] ? ' warn' : '')));
     }
-    if (!x.ps) for (let i = 0; i < 4; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
-    else out.push(td(nf0.format(x.ps), 'gb nz'), td(nf0.format(x.ps_mv)), td(nf0.format(x.ps_dg)), td(pct(x.ps_rate), judgeT(x.ps_rate, t.ps_rate)));
+    const opp = (n) => td(n ? nf0.format(n) : '0', 'nz' + (n ? ' opp' : ''));
+    if (!x.ps) for (let i = 0; i < 5; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
+    else out.push(td(nf0.format(x.ps), 'gb nz'), opp(x.ps_nmv), opp(x.ps_ndg), opp(x.ps_none), td(pct(x.ps_open), 'nz opp-p'));
     return out;
   };
-  dash.draw('focus-body', (tb) => drawTree(tb, 'focus', FCOLS, 15, 'focustree'));
+  dash.draw('focus-body', (tb) => drawTree(tb, 'focus', FCOLS, 16, 'focustree'));
   dash.draw('focus-foot', (tf) => drawFoot(tf, FCOLS, 'focustree'));
 
   const FL = { prog: 'all', st: 'all', day: '', q: '', n: 300 };
