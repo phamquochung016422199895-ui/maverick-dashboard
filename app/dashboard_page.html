@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203185529">
+<meta name="mv-version" content="20261203185823">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -32,9 +32,13 @@
 .mv button:focus-visible, .mv input:focus-visible, .mv summary:focus-visible { outline: 2px solid var(--mv-sel); outline-offset: 2px; }
 
 .mv-active:empty { display: none; }
-.need { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--color-bad); color: #fff; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.need { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--color-bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-bad) 16%, transparent); vertical-align: 1px; }
+.pill-bad, .needz { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--color-bad) 9%, transparent); color: var(--color-bad); font-size: 10.5px; font-weight: 600; line-height: 17px; white-space: nowrap; }
+.pill-bad::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.needz { margin-left: 6px; padding: 0 6px; }
 .need-b { display: table; margin: 3px 0 0 22px; }
-.needz { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--color-bad); color: var(--color-bad); font-size: 10px; font-weight: 600; white-space: nowrap; }
+.mt td button.cnt.pill-bad { text-decoration: none; padding: 0 7px; background: color-mix(in srgb, var(--color-bad) 9%, transparent); }
+.mt td button.cnt.pill-bad:hover { background: color-mix(in srgb, var(--color-bad) 16%, transparent); }
 .kpi-v.kpi-bad { color: var(--color-bad); }
 .mv-chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 11px; font-weight: 400; vertical-align: middle; }
 .mv-chip:empty { display: none; }
@@ -727,9 +731,9 @@
      <div class="mv-page" id="p-focus" hidden>
       <section class="fk-grid" aria-label="Chỉ số DSKH Focus" data-en-aria-label="Focus outlet metrics">
         <div class="fk-row"><span class="fk-h"><i class="pkimg pk-dg" aria-hidden="true"></i><i class="pkimg pk-g3" aria-hidden="true"></i><i class="pkimg pk-lan" aria-hidden="true"></i><i class="pkimg pk-xit" aria-hidden="true"></i><b>Maverick</b></span>
-          <div class="kpi"><span class="kpi-l"><span class="l-vi">Bao phủ mới (mục tiêu)</span><span class="l-en">New coverage target</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Thực hiện bao phủ mới</span><span class="l-en">New coverage achieved</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 700k</span><span class="l-en">Rewarded ≥ 700k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-mv-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bao phủ mới</span><span class="l-en">New coverage remaining</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-mv-l" data-source="focustree" data-row="0"></span></div></div>
+          <div class="kpi"><span class="kpi-l"><span class="l-vi">Bao phủ mới · EC nhóm KH focus</span><span class="l-en">New coverage · focus-group EC</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Thực hiện bao phủ mới · EC nhóm KH focus đã bán</span><span class="l-en">New coverage achieved · focus-group EC bought</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 700k</span><span class="l-en">Rewarded ≥ 700k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-mv-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bao phủ mới</span><span class="l-en">New coverage remaining</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-mv-l" data-source="focustree" data-row="0"></span></div></div>
         <div class="fk-row"><span class="fk-h"><i class="pkimg pk-dg" aria-hidden="true"></i><b><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></b></span>
-          <div class="kpi"><span class="kpi-l"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">EC đã bán chai</span><span class="l-en">EC bought bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 250k</span><span class="l-en">Rewarded ≥ 250k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-dg-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bán chai</span><span class="l-en">Still to sell</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-dg-l" data-source="focustree" data-row="0"></span></div></div>
+          <div class="kpi"><span class="kpi-l"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">EC nhóm KH focus đã bán chai</span><span class="l-en">Focus-list EC bought bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 250k</span><span class="l-en">Rewarded ≥ 250k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-dg-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bán chai</span><span class="l-en">Still to sell</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-dg-l" data-source="focustree" data-row="0"></span></div></div>
         <div class="fk-row"><span class="fk-h"><b>★ Perfect Store</b></span>
           <div class="kpi"><span class="kpi-l"><span class="l-vi">Số EC Perfect Store</span><span class="l-en">Perfect Store outlets</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick T12</span><span class="l-en">Bought Maverick, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-mv" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán DG chai T12</span><span class="l-en">Bought bottle shampoo, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-dg" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick hoặc DG chai</span><span class="l-en">Bought Maverick or bottle</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-ps-any" data-source="focustree" data-row="0"></span></div></div>
       </section>
@@ -742,11 +746,11 @@
 <div class="tw">
           <table class="mt tree" data-source="focustree" data-row-key="key">
             <thead>
-              <tr class="g"><th></th><th colspan="5" class="gb">Maverick</th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="4" class="gb">Perfect Store</th></tr>
+              <tr class="g"><th></th><th colspan="5" class="gb"><span class="l-vi">Maverick · bao phủ mới nhóm KH focus</span><span class="l-en">Maverick · new coverage in focus group</span></th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="4" class="gb">Perfect Store</th></tr>
               <tr class="c">
                 <th data-field="name">Zone / NPP / NVBH</th>
-                <th data-field="mv_t" class="gb"><span class="l-vi">Bao phủ mới</span><span class="l-en">New cov. target</span></th><th data-field="mv_c"><span class="l-vi">Thực hiện bao phủ mới</span><span class="l-en">New cov. achieved</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
-                <th data-field="dg_t" class="gb"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell</span></th><th data-field="dg_c"><span class="l-vi">Đã bán chai</span><span class="l-en">Bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
+                <th data-field="mv_t" class="gb"><span class="l-vi">Bao phủ mới (nhóm KH focus)</span><span class="l-en">New cov. (focus EC)</span></th><th data-field="mv_c"><span class="l-vi">EC nhóm KH focus đã bán</span><span class="l-en">Focus EC bought</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
+                <th data-field="dg_t" class="gb"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell</span></th><th data-field="dg_c"><span class="l-vi">EC nhóm KH focus đã bán chai</span><span class="l-en">Focus EC bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
                 <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_mv"><span class="l-vi">Đã bán Maverick</span><span class="l-en">Bought Maverick</span></th><th data-field="ps_dg"><span class="l-vi">Đã bán DG chai</span><span class="l-en">Bought bottle</span></th><th data-field="ps_rate"><span class="l-vi">% đã bán</span><span class="l-en">% bought</span></th>
               </tr>
             </thead>
@@ -912,7 +916,7 @@
   };
   const STOCK_SKUS = [{"code": "737197", "name": "DG Keratin 650g KM 3in1", "k": "dg"}, {"code": "736453", "name": "DG Keratin 650g", "k": "dg"}, {"code": "737813", "name": "3in1 630g KM Lux", "k": "g3"}, {"code": "736561", "name": "3in1 630g", "k": "g3"}, {"code": "736546", "name": "Lăn Boss 50ml", "k": "lan"}, {"code": "737283", "name": "Lăn 50ml KM 10ml", "k": "lan"}, {"code": "736526", "name": "Xịt Boss 150ml", "k": "xit"}];
   Object.assign(EN, {"Tồn kho cập nhật lúc ": "Stock as of ", "Cần nhập": "Restock", "Hết tồn": "Out of stock", " ngày": " days", " NPP": " dist.", "Zone / NPP": "Zone / Distributor", "Không có NPP nào cần nhập hàng trong bộ lọc này.": "No distributor needs restocking in these filters.", "Không có dữ liệu tồn kho trong bộ lọc này.": "No stock data for these filters."});
-  Object.assign(EN, {"thùng": "cases", "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
+  Object.assign(EN, {"thùng": "cases", "nhóm": "groups", "còn ": "stock ",  "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
   Object.assign(EN, {"Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "DSKH cần Focus T12": "Focus outlets, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
   const STOCK_GROUPS = [['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1'], ['km', 'Khử mùi']];
   const CASE = { '737197': 7, '736453': 12, '737813': 7, '736561': 12, '736546': 24, '737283': 24, '736526': 24 };
@@ -1857,13 +1861,13 @@ dash.calc('skus', {
     e.textContent = t ? T('Tồn kho cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] : '';
   });
   const STCOLS = (x) => {
-    const out = [td(nf1.format(x.value_m), 'gb'), td(x.doh == null ? '–' : nf0.format(x.doh)), td(x.level === 2 ? (x.need ? String(x.need) : '–') : (x.npp_need ? nf0.format(x.npp_need) + T(' NPP') : '–'), x.need ? 'bad' : 'zero')];
+    const out = [td(nf1.format(x.value_m), 'gb'), td(x.doh == null ? '–' : nf0.format(x.doh)), (() => { const c = td(null, x.need ? 'nz' : 'zero'); if (x.level === 2 && x.need) { const p = el('span', 'pill-bad', nf0.format(x.need) + ' ' + T('nhóm')); p.title = T('Cần nhập'); c.append(p); } else if (x.level !== 2 && x.npp_need) c.append(el('span', 'pill-bad', nf0.format(x.npp_need) + T(' NPP'))); else c.textContent = '–'; return c; })()];
     mv.STOCK_GROUPS.forEach(([g], i) => {
       const v = x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, i ? 'nz' : 'gb nz');
       c.append(document.createTextNode(v > 0 ? nf1.format(v / 1e6) : (has ? '0' : '–')));
       if (!(v > 0)) c.classList.add('zero');
       if (x.level === 2 && x['gs_' + g]) c.title = x['gs_' + g];
-      if (x.level === 2 && n) c.append(el('span', 'need', T('Cần nhập')));
+      if (x.level === 2 && n) { const dot = el('span', 'need'); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', T('Cần nhập')); c.title = T('Cần nhập') + (x['gs_' + g] ? ' · ' + T('còn ') + x['gs_' + g] : ''); c.append(dot); }
       else if (x.level !== 2 && n) c.append(el('span', 'needz', String(n)));
       out.push(c);
     });
@@ -1893,7 +1897,7 @@ dash.calc('skus', {
       for (const n of list) {
         const r = el('tr', 'l2'); r.dataset.key = encodeURIComponent(n.key);
         const nm = td(null); nm.append(el('button', 'tg leaf', '▸'), el('span', 'lvl', 'NPP'), el('span', null, n.name));
-        if (n.value <= 0) nm.append(el('span', 'need need-b', T('Hết tồn')));
+        if (n.value <= 0) nm.append(el('span', 'pill-bad need-b', T('Hết tồn')));
         r.append(nm, ...STCOLS(n)); out.push(r);
       }
     }
@@ -1923,11 +1927,11 @@ dash.calc('skus', {
   });
   const SRCOLS = (x) => [
     td(x.level === 2 ? '' : nf0.format(x.npp), 'gb nz'),
-    (() => { const c = td(null, 'nz'); if (x.npp_need) { const b = el('button', 'cnt', x.level === 2 ? T('Cần nhập') : nf0.format(x.npp_need)); b.type = 'button'; b.addEventListener('click', () => pickStock(x, null)); c.append(b); } else c.textContent = x.level === 2 ? '✓' : '0'; if (x.level === 2 && !x.npp_need) c.classList.add('ok'); return c; })(),
+    (() => { const c = td(null, 'nz'); if (x.npp_need) { const b = el('button', x.level === 2 ? 'cnt pill-bad' : 'cnt', x.level === 2 ? nf0.format(Object.keys(x).filter((k) => k.startsWith('gn_') && x[k]).length) + ' ' + T('nhóm') : nf0.format(x.npp_need)); b.title = T('Cần nhập'); b.type = 'button'; b.addEventListener('click', () => pickStock(x, null)); c.append(b); } else c.textContent = x.level === 2 ? '✓' : '0'; if (x.level === 2 && !x.npp_need) c.classList.add('ok'); return c; })(),
     ...mv.STOCK_GROUPS.map(([g, label], i) => {
       const n = x['gn_' + g], c = td(null, (i ? '' : 'gb ') + 'nz');
       if (n) {
-        const b = el('button', 'cnt', x.level === 2 ? T('Cần nhập') + ' · ' + nf1.format(x['gc_' + g] || 0) + ' ' + T('thùng') : nf0.format(n)); b.type = 'button'; b.title = T(label);
+        const b = el('button', x.level === 2 ? 'cnt pill-bad' : 'cnt', x.level === 2 ? nf1.format(x['gc_' + g] || 0) + ' ' + T('thùng') : nf0.format(n)); b.type = 'button'; b.title = T('Cần nhập') + ' ' + T(label);
         b.addEventListener('click', () => pickStock(x, g)); c.append(b);
       } else c.textContent = x.level === 2 ? '✓' : '0';
       if (!n && x.level === 2) c.classList.add('ok');
