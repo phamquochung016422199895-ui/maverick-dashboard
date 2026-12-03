@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203175320">
+<meta name="mv-version" content="20261203175611">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1489,7 +1489,7 @@ dash.calc('skus', {
     const last = h >= 18 ? day : day - 1, dim = new Date(y, mo, 0).getDate();
     let total = 0, gone = 0;
     for (let i = 1; i <= dim; i++) if (new Date(y, mo - 1, i).getDay() !== 0) { total++; if (i <= last) gone++; }
-    e.replaceChildren(el('b', null, 'Timegone ' + pct(gone / total)), el('span', null, gone + '/' + total + T(' ngày bán hàng') + ' · T' + mo));
+    e.replaceChildren(el('b', null, 'Timegone ' + pct(gone / total)));
   });
   dash.draw('by-label', (e) => { e.textContent = T('Zone → NPP → NVBH'); });
   dash.draw('by-label2', (e) => { e.textContent = 'Zone'; });
