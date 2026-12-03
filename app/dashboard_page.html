@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203190242">
+<meta name="mv-version" content="20261203190711">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -304,6 +304,29 @@
 .vis:fullscreen .tw, .vis.vis-fs-fallback .tw { flex: 0 1 auto; min-height: 0; }
 .vis:fullscreen .ch, .vis.vis-fs-fallback .ch { min-height: 60vh; }
 @media print { .mv-tabs, .mv-pane-btn, .vis-max, .mv-fs-btn { display: none; } .mv-page[hidden] { display: flex !important; } .mv-pane { position: static; max-height: none; } .tw { max-height: none; } }
+
+/* polish pass */
+.mv-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mv-tabs::-webkit-scrollbar { display: none; }
+.mv-tab { white-space: nowrap; flex: 0 0 auto; }
+.mt .gh { white-space: nowrap; }
+.mt td, .mt th { font-variant-numeric: tabular-nums; }
+.mt tfoot td { font-weight: 700; }
+#sku .mt th:first-child, #sku .mt td:first-child, #sku-perf .mt th:first-child, #sku-perf .mt td:first-child { min-width: 250px; max-width: 340px; }
+#stores .mt th:first-child, #stores .mt td:first-child { min-width: 170px; }
+.mt td button.cnt { text-decoration-style: dotted; text-underline-offset: 3px; }
+#sku .mt td:nth-child(2), #sku .mt th:nth-child(2) { text-align: left; }
+#sku-perf .mt td:nth-child(2), #sku-perf .mt th:nth-child(2) { text-align: left; }
+.tree th:first-child, .tree td:first-child { min-width: 170px; }
+#zone-perf .mt th:first-child, #zone-perf .mt td:first-child, #zone-sku .mt th:first-child, #zone-sku .mt td:first-child { min-width: 150px; }
+#stores .mt td.l, #focus-list .mt td.l { white-space: nowrap; }
+@container (max-width: 600px) {
+  .mt thead tr.c th { min-width: 62px; }
+  .mt th, .mt td { font-size: 12px; }
+  .mt th:first-child, .mt td:first-child, .tree th:first-child, .tree td:first-child { min-width: 132px; max-width: 160px; }
+  #focus-list .mt th:first-child, #focus-list .mt td:first-child { min-width: 0; max-width: none; }
+  .mv-fs-btn { display: none; }
+}
 </style>
 
 <div class="mv" lang="vi">
