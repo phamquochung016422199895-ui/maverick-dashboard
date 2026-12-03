@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203175611">
+<meta name="mv-version" content="20261203175859">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -196,6 +196,10 @@
 .mt td.ok { color: var(--color-ok); font-weight: 600; }
 .mt td.warn { color: var(--color-warn); }
 .mt td.no { color: var(--color-bad); }
+.mv-tab-hot { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; color: #17171a; background: linear-gradient(180deg, #e2c27e, #c9a55c); border-radius: 6px 6px 0 0; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12); }
+.mv-tab-hot:hover { color: #000; filter: brightness(1.05); }
+.mv-tab-hot[aria-selected="true"] { color: #000; border-bottom-color: #17171a !important; }
+.mv-tab-hot .hot-dot { width: 7px; height: 7px; border-radius: 50%; background: #c8372d; box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
 .mv-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--mv-gold); }
 .mv-toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .mv-pane-btn { display: inline-flex; align-items: center; gap: 6px; }
@@ -314,7 +318,7 @@
     <button type="button" class="mv-tab" role="tab" data-page="zone" aria-selected="false"><span class="l-vi">Performance theo Zone</span><span class="l-en">Performance by Zone</span></button>
     <button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button>
     <button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho</span><span class="l-en">Inventory</span></button>
-    <button type="button" class="mv-tab" role="tab" data-page="focus" aria-selected="false"><span class="l-vi">DSKH Focus T12</span><span class="l-en">Focus outlets Dec</span></button>
+    <button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button>
   </nav>
   <div class="mv-active" aria-live="polite" data-draw="active"></div>
 
@@ -732,7 +736,7 @@
       </section>
       <section class="vis" id="focus-sum">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
-          <h2><span class="l-vi">Tiến độ DSKH Focus T12</span><span class="l-en">Focus outlets progress, Dec</span> <span class="mv-chip" data-draw="focus-sync"></span></h2>
+          <h2><span class="l-vi">Tiến độ hoạt động Focus T12</span><span class="l-en">Focus activities progress, Dec</span> <span class="mv-chip" data-draw="focus-sync"></span></h2>
           <div class="drill" role="group" aria-label="Drill" data-en-aria-label="Drill"><button type="button" class="dr" data-drill="up" data-open="focus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drill up</span></button><button type="button" class="dr" data-drill="down" data-open="focus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drill down</span></button><button type="button" class="dr" data-drill="all" data-open="focus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 4 4-4M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l-vi">Mở hết</span><span class="l-en">Expand all</span></button></div>
         </div>
         <div class="twbar" hidden><button type="button" class="tw-l" aria-label="Cuộn bảng sang trái" data-en-aria-label="Scroll table left">◀</button><button type="button" class="tw-r" aria-label="Cuộn bảng sang phải" data-en-aria-label="Scroll table right">▶</button></div>
