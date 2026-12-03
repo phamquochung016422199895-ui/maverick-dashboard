@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261203175912">
+<meta name="mv-version" content="20261203184649">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -235,6 +235,7 @@
 .mt .gh .pkimg { height: 24px; }
 .mv.pg-focus #sl-date, .mv.pg-focus #sl-cat, .mv.pg-focus #sl-ptype, .mv.pg-focus #sl-sku { display: none; }
 .kpi-v.kpi-ok { color: var(--color-ok); }
+.ps-star { color: #b8860b; margin-right: 4px; }
 .fk-grid { display: flex; flex-direction: column; gap: 10px; }
 .fk-row { display: grid; grid-template-columns: 150px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 .fk-h { display: flex; align-items: center; gap: 2px; font-size: 14px; border-left: 3px solid var(--mv-gold); padding-left: 10px; }
@@ -566,8 +567,8 @@
                 <th data-field="ret12"><span class="l-vi">EC T11 mua lại T12</span><span class="l-en">Nov EC back in Dec</span></th>
                 <th data-field="st12"><span class="l-vi">Bao phủ T12</span><span class="l-en">Cov. Dec</span></th>
                 <th data-field="stores"><span class="l-vi">Bao phủ YTD</span><span class="l-en">Cov. YTD</span></th>
-                <th data-field="rep2x_any"><span class="l-vi">Mua ≥2 lần</span><span class="l-en">Bought ≥2x</span></th>
-                <th data-field="rep_rate_any"><span class="l-vi">% mua lại</span><span class="l-en">% rep.</span></th>
+                <th data-field="rep2x"><span class="l-vi">Mua lại cùng SKU</span><span class="l-en">Same-SKU rep.</span></th>
+                <th data-field="rep_rate"><span class="l-vi">% mua lại cùng SKU</span><span class="l-en">% same-SKU rep.</span></th>
                 <th data-field="drop" class="gb">Drop size</th>
                 <th data-field="vpo">VPO</th>
                 <th data-field="drop_dg" class="gb"><span class="gh"><i style="background: var(--t-dg)"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
@@ -665,25 +666,21 @@
       </section>
       <section class="vis" id="stock-reg">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
-          <h2><span class="l-vi">NPP hết tồn theo Miền</span><span class="l-en">Distributors out of stock by region</span></h2>
+          <h2><span class="l-vi">NPP cần nhập theo Zone</span><span class="l-en">Distributors to restock by zone</span></h2>
           <div class="drill" role="group" aria-label="Drill" data-en-aria-label="Drill"><button type="button" class="dr" data-drill="up" data-open="stockreg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drill up</span></button><button type="button" class="dr" data-drill="down" data-open="stockreg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drill down</span></button><button type="button" class="dr" data-drill="all" data-open="stockreg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 4 4-4M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l-vi">Mở hết</span><span class="l-en">Expand all</span></button></div>
         </div>
         <div class="twbar" hidden><button type="button" class="tw-l" aria-label="Cuộn bảng sang trái" data-en-aria-label="Scroll table left">◀</button><button type="button" class="tw-r" aria-label="Cuộn bảng sang phải" data-en-aria-label="Scroll table right">▶</button></div>
 <div class="tw">
           <table class="mt tree" data-source="stockreg" data-row-key="key">
             <thead>
-              <tr class="g"><th></th><th colspan="2" class="gb">NPP</th><th colspan="7" class="gb"><span class="l-vi">Số NPP hết tồn theo SKU</span><span class="l-en">Distributors out of stock by SKU</span></th></tr>
+              <tr class="g"><th></th><th colspan="2" class="gb">NPP</th><th colspan="3" class="gb"><span class="l-vi">Số NPP cần nhập theo nhóm hàng (tồn &lt; 1 thùng)</span><span class="l-en">Distributors to restock by group (stock &lt; 1 case)</span></th></tr>
               <tr class="c">
-                <th data-field="name"><span class="l-vi">Miền / Zone</span><span class="l-en">Region / Zone</span></th>
+                <th data-field="name"><span class="l-vi">Zone / NPP</span><span class="l-en">Zone / Distributor</span></th>
                 <th data-field="npp" class="gb"><span class="l-vi">Số NPP</span><span class="l-en">Distributors</span></th>
-                <th data-field="npp_need"><span class="l-vi">Hết ≥1 SKU</span><span class="l-en">Out of ≥1 SKU</span></th>
-                <th data-field="n_737197" class="gb"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i>DG Keratin 650g KM 3in1</span></th>
-                <th data-field="n_736453"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i>DG Keratin 650g</span></th>
-                <th data-field="n_737813"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i>3in1 630g KM Lux</span></th>
-                <th data-field="n_736561"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i>3in1 630g</span></th>
-                <th data-field="n_736546"><span class="gh"><i class="pkimg pk-lan gh-pk" aria-hidden="true"></i>Lăn Boss 50ml</span></th>
-                <th data-field="n_737283"><span class="gh"><i class="pkimg pk-lan gh-pk" aria-hidden="true"></i>Lăn 50ml KM 10ml</span></th>
-                <th data-field="n_736526"><span class="gh"><i class="pkimg pk-xit gh-pk" aria-hidden="true"></i>Xịt Boss 150ml</span></th>
+                <th data-field="npp_need"><span class="l-vi">Cần nhập ≥1 nhóm</span><span class="l-en">Restock ≥1 group</span></th>
+                <th data-field="gn_dg" class="gb"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
+                <th data-field="gn_g3"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i><span class="l-vi">Tắm gội 3in1</span><span class="l-en">3in1 body &amp; hair</span></span></th>
+                <th data-field="gn_km"><span class="gh"><i class="pkimg pk-lan gh-pk" aria-hidden="true"></i><i class="pkimg pk-xit gh-pk" aria-hidden="true"></i><span class="l-vi">Khử mùi</span><span class="l-en">Deodorant</span></span></th>
               </tr>
             </thead>
             <tbody data-draw="stockreg-body"></tbody>
@@ -730,9 +727,11 @@
      <div class="mv-page" id="p-focus" hidden>
       <section class="fk-grid" aria-label="Chỉ số DSKH Focus" data-en-aria-label="Focus outlet metrics">
         <div class="fk-row"><span class="fk-h"><i class="pkimg pk-dg" aria-hidden="true"></i><i class="pkimg pk-g3" aria-hidden="true"></i><i class="pkimg pk-lan" aria-hidden="true"></i><i class="pkimg pk-xit" aria-hidden="true"></i><b>Maverick</b></span>
-          <div class="kpi"><span class="kpi-l"><span class="l-vi">EC cần bao phủ</span><span class="l-en">EC to cover</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">EC đã bán</span><span class="l-en">EC bought</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 700k</span><span class="l-en">Rewarded ≥ 700k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-mv-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bao phủ</span><span class="l-en">Still to cover</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-mv-l" data-source="focustree" data-row="0"></span></div></div>
+          <div class="kpi"><span class="kpi-l"><span class="l-vi">Bao phủ mới (mục tiêu)</span><span class="l-en">New coverage target</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Thực hiện bao phủ mới</span><span class="l-en">New coverage achieved</span></span><span class="kpi-v dash-skeleton" data-draw="fk-mv-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 700k</span><span class="l-en">Rewarded ≥ 700k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-mv-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bao phủ mới</span><span class="l-en">New coverage remaining</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-mv-l" data-source="focustree" data-row="0"></span></div></div>
         <div class="fk-row"><span class="fk-h"><i class="pkimg pk-dg" aria-hidden="true"></i><b><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></b></span>
           <div class="kpi"><span class="kpi-l"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">EC đã bán chai</span><span class="l-en">EC bought bottle</span></span><span class="kpi-v dash-skeleton" data-draw="fk-dg-c" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đạt thưởng ≥ 250k</span><span class="l-en">Rewarded ≥ 250k</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-dg-r" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Còn cần bán chai</span><span class="l-en">Still to sell</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="fk-dg-l" data-source="focustree" data-row="0"></span></div></div>
+        <div class="fk-row"><span class="fk-h"><b>★ Perfect Store</b></span>
+          <div class="kpi"><span class="kpi-l"><span class="l-vi">Số EC Perfect Store</span><span class="l-en">Perfect Store outlets</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-t" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick T12</span><span class="l-en">Bought Maverick, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-mv" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán DG chai T12</span><span class="l-en">Bought bottle shampoo, Dec</span></span><span class="kpi-v dash-skeleton" data-draw="fk-ps-dg" data-source="focustree" data-row="0"></span></div><div class="kpi"><span class="kpi-l"><span class="l-vi">Đã bán Maverick hoặc DG chai</span><span class="l-en">Bought Maverick or bottle</span></span><span class="kpi-v dash-skeleton kpi-ok" data-draw="fk-ps-any" data-source="focustree" data-row="0"></span></div></div>
       </section>
       <section class="vis" id="focus-sum">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
@@ -743,11 +742,12 @@
 <div class="tw">
           <table class="mt tree" data-source="focustree" data-row-key="key">
             <thead>
-              <tr class="g"><th></th><th colspan="5" class="gb">Maverick</th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th></tr>
+              <tr class="g"><th></th><th colspan="5" class="gb">Maverick</th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="4" class="gb">Perfect Store</th></tr>
               <tr class="c">
                 <th data-field="name">Zone / NPP / NVBH</th>
-                <th data-field="mv_t" class="gb"><span class="l-vi">EC cần bao phủ</span><span class="l-en">EC to cover</span></th><th data-field="mv_c"><span class="l-vi">Đã bán</span><span class="l-en">Bought</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
+                <th data-field="mv_t" class="gb"><span class="l-vi">Bao phủ mới</span><span class="l-en">New cov. target</span></th><th data-field="mv_c"><span class="l-vi">Thực hiện bao phủ mới</span><span class="l-en">New cov. achieved</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
                 <th data-field="dg_t" class="gb"><span class="l-vi">EC cần bán thêm chai</span><span class="l-en">EC to upsell</span></th><th data-field="dg_c"><span class="l-vi">Đã bán chai</span><span class="l-en">Bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần</span><span class="l-en">Remaining</span></th>
+                <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_mv"><span class="l-vi">Đã bán Maverick</span><span class="l-en">Bought Maverick</span></th><th data-field="ps_dg"><span class="l-vi">Đã bán DG chai</span><span class="l-en">Bought bottle</span></th><th data-field="ps_rate"><span class="l-vi">% đã bán</span><span class="l-en">% bought</span></th>
               </tr>
             </thead>
             <tbody data-draw="focus-body"></tbody>
@@ -766,10 +766,10 @@
           </div>
         </div>
         <div class="fl-bar">
-          <select id="fl-day" aria-label="Ngày tuyến" data-en-aria-label="Route day">
+          <select id="fl-day" autocomplete="off" aria-label="Ngày tuyến" data-en-aria-label="Route day">
             <option value="">Tất cả ngày tuyến</option><option>Thứ 2</option><option>Thứ 3</option><option>Thứ 4</option><option>Thứ 5</option><option>Thứ 6</option><option>Thứ 7</option>
           </select>
-          <input type="search" id="fl-q" placeholder="Tìm tên hoặc mã EC" data-en-placeholder="Search EC name or code" aria-label="Tìm EC" data-en-aria-label="Search EC">
+          <input type="search" id="fl-q" autocomplete="off" placeholder="Tìm tên hoặc mã EC" data-en-placeholder="Search EC name or code" aria-label="Tìm EC" data-en-aria-label="Search EC">
           <span class="fl-count" data-draw="fl-count"></span>
           <button type="button" class="mv-btn mv-btn-gold" id="fl-export"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="7" r="1.3" fill="currentColor"/><path d="M3 12l3.5-3 2.5 2 2-1.5L13 12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="l-vi">Xuất hình ảnh</span><span class="l-en">Export image</span></button>
         </div>
@@ -780,7 +780,7 @@
               <tr class="c">
                 <th><input type="checkbox" id="fl-all" aria-label="Chọn tất cả" data-en-aria-label="Select all"></th>
                 <th data-field="store"><span class="l-vi">Mã KH</span><span class="l-en">Code</span></th><th data-field="store_name"><span class="l-vi">Tên khách hàng</span><span class="l-en">Outlet</span></th><th data-field="salesrep">NVBH</th><th data-field="route_day"><span class="l-vi">Ngày tuyến</span><span class="l-en">Route day</span></th>
-                <th data-field="mv" class="gb"><span class="l-vi">Đã bán</span><span class="l-en">Bought</span></th><th data-field="mv" data-sortf="mv">NR T12</th><th data-field="mv" data-sortf="mv"><span class="l-vi">Đạt thưởng</span><span class="l-en">Reward</span></th>
+                <th data-field="mv" class="gb"><span class="l-vi">Thực hiện BPM</span><span class="l-en">New cov.</span></th><th data-field="mv" data-sortf="mv">NR T12</th><th data-field="mv" data-sortf="mv"><span class="l-vi">Đạt thưởng</span><span class="l-en">Reward</span></th>
                 <th data-field="dg" class="gb"><span class="l-vi">Đã bán</span><span class="l-en">Bought</span></th><th data-field="dg" data-sortf="dg">NR T12</th><th data-field="dg" data-sortf="dg"><span class="l-vi">Đạt thưởng</span><span class="l-en">Reward</span></th>
               </tr>
             </thead>
@@ -912,9 +912,22 @@
   };
   const STOCK_SKUS = [{"code": "737197", "name": "DG Keratin 650g KM 3in1", "k": "dg"}, {"code": "736453", "name": "DG Keratin 650g", "k": "dg"}, {"code": "737813", "name": "3in1 630g KM Lux", "k": "g3"}, {"code": "736561", "name": "3in1 630g", "k": "g3"}, {"code": "736546", "name": "Lăn Boss 50ml", "k": "lan"}, {"code": "737283", "name": "Lăn 50ml KM 10ml", "k": "lan"}, {"code": "736526", "name": "Xịt Boss 150ml", "k": "xit"}];
   Object.assign(EN, {"Tồn kho cập nhật lúc ": "Stock as of ", "Cần nhập": "Restock", "Hết tồn": "Out of stock", " ngày": " days", " NPP": " dist.", "Zone / NPP": "Zone / Distributor", "Không có NPP nào cần nhập hàng trong bộ lọc này.": "No distributor needs restocking in these filters.", "Không có dữ liệu tồn kho trong bộ lọc này.": "No stock data for these filters."});
+  Object.assign(EN, {"thùng": "cases", "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
   Object.assign(EN, {"Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "DSKH cần Focus T12": "Focus outlets, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
   const STOCK_GROUPS = [['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1'], ['km', 'Khử mùi']];
-  window.mv = { STOCK_SKUS, STOCK_GROUPS, T, lang: () => LANG, setLang: (l) => { LANG = l === 'en' ? 'en' : 'vi'; try { localStorage.setItem('mv-lang', LANG); } catch (e) { /* storage unavailable */ } }, DIM, NAME, TYPES, CAT, GROUPS, nf0, nf1, vnd, pct, sel, filter, r1, metrics, repeats, groupStats };
+  const CASE = { '737197': 7, '736453': 12, '737813': 7, '736561': 12, '736546': 24, '737283': 24, '736526': 24 };
+  STOCK_SKUS.forEach((k) => { k.case = CASE[k.code] || 1; k.g = k.k === 'lan' || k.k === 'xit' ? 'km' : k.k; });
+  const stockGroupOf = (c) => { const k = STOCK_SKUS.find((x) => x.code === c); return k ? k.g : null; };
+  const stockCases = (r) => { const k = STOCK_SKUS.find((x) => x.code === r.sku_code); return Math.max(0, r.qty) / (k ? k.case : 1); };
+  // Groups an NPP must restock: the NPP sold the group in the period and holds less than 1 case of it in sellable stock.
+  const stockNeed = (list) => {
+    const by = new Map();
+    for (const r of list) { const g = stockGroupOf(r.sku_code); if (!g) continue; const o = by.get(g) || { sold: false, cases: 0 }; o.sold = o.sold || !!r.sold; o.cases += stockCases(r); by.set(g, o); }
+    const out = new Map();
+    for (const [g, o] of by) if (o.sold && o.cases < 1) out.set(g, o.cases);
+    return out;
+  };
+  window.mv = { STOCK_SKUS, STOCK_GROUPS, stockGroupOf, stockCases, stockNeed, T, lang: () => LANG, setLang: (l) => { LANG = l === 'en' ? 'en' : 'vi'; try { localStorage.setItem('mv-lang', LANG); } catch (e) { /* storage unavailable */ } }, DIM, NAME, TYPES, CAT, GROUPS, nf0, nf1, vnd, pct, sel, filter, r1, metrics, repeats, groupStats };
 })();
 </script>
 
@@ -945,36 +958,29 @@ dash.loader('stock', {
 
 dash.calc('stocktree', {
   inputs: ['stock'], title: 'Tồn kho Maverick theo Zone → NPP',
-  description: 'value = tồn kho có thể bán (giá mua, VND); value_m = value / 1 triệu; doh = value / bán bình quân 1 ngày (AVG 90 ngày); need_<mã SKU> = NPP có bán SKU này trong kỳ mà tồn có thể bán ≤ 0. Lọc theo Miền, Zone, NPP.',
+  description: 'value = tồn kho có thể bán (giá mua, VND); value_m = value / 1 triệu; doh = value / bán bình quân 1 ngày (AVG 90 ngày); gv_<nhóm> = tồn theo nhóm hàng; gn_<nhóm> = số NPP cần nhập nhóm đó (NPP có bán nhóm trong kỳ mà tồn có thể bán < 1 thùng, quy đổi theo quy cách thùng từng SKU); need = tổng số nhóm cần nhập. Lọc theo Miền, Zone, NPP.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
     const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
     const SG = mv.STOCK_GROUPS;
-    const gOf = (c) => { const k = mv.STOCK_SKUS.find((x) => x.code === c); return k ? (k.k === 'lan' || k.k === 'xit' ? 'km' : k.k) : null; };
-    const skuName = (c) => { const k = mv.STOCK_SKUS.find((x) => x.code === c); return k ? k.name : c; };
     const node = (rs) => {
       const o = { value: 0, avg: 0 };
-      for (const k of mv.STOCK_SKUS) { o['v_' + k.code] = 0; o['need_' + k.code] = 0; o['has_' + k.code] = 0; }
+      for (const [g] of SG) { o['gv_' + g] = 0; o['gn_' + g] = 0; o['gh_' + g] = 0; o['gc_' + g] = 0; o['gs_' + g] = ''; }
       for (const r of rs) {
         o.value += r.value; o.avg += r.avg_day;
-        o['v_' + r.sku_code] += r.value; o['has_' + r.sku_code] = 1;
+        const g = mv.stockGroupOf(r.sku_code); if (g) { o['gv_' + g] += r.value; o['gh_' + g] = 1; o['gc_' + g] += mv.stockCases(r); }
       }
-      for (const [g] of SG) { o['gv_' + g] = 0; o['gn_' + g] = 0; o['gh_' + g] = 0; o['gs_' + g] = ''; }
-      for (const r of rs) { const g = gOf(r.sku_code); if (g) { o['gv_' + g] += r.value; o['gh_' + g] = 1; } }
       const byNpp = d3.group(rs, (r) => r.npp_code);
       let nppNeed = 0, nppZero = 0;
       for (const list of byNpp.values()) {
-        let need = 0; const gneed = new Map();
-        for (const r of list) if (r.sold && r.qty <= 0) {
-          need++; o['need_' + r.sku_code]++;
-          const g = gOf(r.sku_code); if (g) { if (!gneed.has(g)) gneed.set(g, []); gneed.get(g).push(skuName(r.sku_code)); }
-        }
-        for (const [g, names] of gneed) { o['gn_' + g]++; if (byNpp.size === 1) o['gs_' + g] = names.join(', '); }
-        if (need) nppNeed++;
+        const ng = mv.stockNeed(list);
+        for (const g of ng.keys()) o['gn_' + g]++;
+        if (ng.size) nppNeed++;
         if (d3.sum(list, (r) => r.value) <= 0) nppZero++;
       }
+      if (byNpp.size === 1) for (const [g] of SG) o['gs_' + g] = o['gh_' + g] ? mv.nf1.format(o['gc_' + g]) + ' ' + mv.T('thùng') : '';
       o.npp = byNpp.size; o.npp_need = nppNeed; o.npp_zero = nppZero;
-      o.need = d3.sum(mv.STOCK_SKUS, (k) => o['need_' + k.code]);
+      o.need = d3.sum(SG, ([g]) => o['gn_' + g]);
       o.value_m = mv.r1(o.value / 1e6);
       o.doh = o.avg > 0 ? Math.round(o.value / o.avg) : null;
       return o;
@@ -983,7 +989,7 @@ dash.calc('stocktree', {
     for (const [zone, zr] of d3.group(rows, (r) => r.zone)) {
       out.push({ key: zone, name: zone, level: 1, parent: '', region: zr[0].region, ...node(zr) });
       for (const [, nr] of d3.group(zr, (r) => r.npp_code)) {
-        out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, ...node(nr) });
+        out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, zone, ...node(nr) });
       }
     }
     return out;
@@ -1002,18 +1008,20 @@ dash.loader('focus', {
 
 dash.calc('focustree', {
   inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → NPP → NVBH',
-  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (NR Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). Lọc theo Miền, Zone, SS, NPP, NVBH.',
+  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (NR Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH), ps_mv / ps_dg = số EC Perfect Store đã mua Maverick / dầu gội chai T12, ps_any = đã mua ít nhất 1 trong 2. Lọc theo Miền, Zone, SS, NPP, NVBH.',
   fn: (focus) => {
     const rows = mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
     const node = (rs) => {
-      const o = { mv_t: 0, mv_c: 0, mv_r: 0, dg_t: 0, dg_c: 0, dg_r: 0 };
+      const o = { mv_t: 0, mv_c: 0, mv_r: 0, dg_t: 0, dg_c: 0, dg_r: 0, ps: 0, ps_mv: 0, ps_dg: 0, ps_any: 0 };
       for (const r of rs) {
         if (r.t_mv) { o.mv_t++; if (r.mv > 0) o.mv_c++; if (r.mv >= 700000) o.mv_r++; }
         if (r.t_dg) { o.dg_t++; if (r.dg > 0) o.dg_c++; if (r.dg >= 250000) o.dg_r++; }
+        if (r.perfect) { o.ps++; if (r.mv > 0) o.ps_mv++; if (r.dg > 0) o.ps_dg++; if (r.mv > 0 || r.dg > 0) o.ps_any++; }
       }
       o.mv_l = o.mv_t - o.mv_c; o.dg_l = o.dg_t - o.dg_c;
       o.mv_rate = o.mv_t ? o.mv_c / o.mv_t : null; o.dg_rate = o.dg_t ? o.dg_c / o.dg_t : null;
-      o.revenue = o.mv_t + o.dg_t;
+      o.ps_rate = o.ps ? o.ps_any / o.ps : null;
+      o.revenue = o.mv_t + o.dg_t + o.ps / 1e6;
       return o;
     };
     const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
@@ -1030,28 +1038,29 @@ dash.calc('focustree', {
 });
 
 dash.calc('stockreg', {
-  inputs: ['stock'], title: 'NPP hết tồn theo Miền → Zone',
-  description: 'npp = số NPP; npp_need = số NPP hết ≥1 SKU đang bán; n_<mã SKU> = số NPP có bán SKU đó trong kỳ mà tồn có thể bán ≤ 0. Lọc theo Miền, Zone, NPP.',
+  inputs: ['stock'], title: 'NPP cần nhập theo Zone → NPP',
+  description: 'npp = số NPP; npp_need = số NPP cần nhập ≥1 nhóm hàng; gn_<nhóm> (dg = Dầu gội, g3 = Tắm gội 3in1, km = Khử mùi) = số NPP có bán nhóm đó trong kỳ mà tồn có thể bán < 1 thùng; gc_<nhóm> = số thùng tồn (ở dòng NPP). Lọc theo Miền, Zone, NPP.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
     const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
+    const SG = mv.STOCK_GROUPS;
     const node = (rs) => {
       const o = { npp: 0, npp_need: 0 };
-      for (const k of mv.STOCK_SKUS) o['n_' + k.code] = 0;
-      for (const list of d3.group(rs, (r) => r.npp_code).values()) {
-        o.npp++; let need = false;
-        for (const r of list) if (r.sold && r.qty <= 0) { o['n_' + r.sku_code]++; need = true; }
-        if (need) o.npp_need++;
+      for (const [g] of SG) { o['gn_' + g] = 0; o['gc_' + g] = null; }
+      const byNpp = d3.group(rs, (r) => r.npp_code);
+      for (const list of byNpp.values()) {
+        o.npp++;
+        const ng = mv.stockNeed(list);
+        for (const [g, c] of ng) { o['gn_' + g]++; if (byNpp.size === 1) o['gc_' + g] = c; }
+        if (ng.size) o.npp_need++;
       }
-      o.revenue = o.npp;
+      o.revenue = o.npp_need + o.npp / 1000;
       return o;
     };
-    const ORDER = ['NORTH', 'CENTRAL', 'SOUTH'];
     const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
-    const regs = [...d3.group(rows, (r) => r.region)].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
-    for (const [reg, rr] of regs) {
-      out.push({ key: reg, name: reg, level: 1, parent: '', region: reg, ...node(rr) });
-      for (const [zone, zr] of d3.group(rr, (r) => r.zone)) out.push({ key: reg + ' › ' + zone, name: zone, level: 2, parent: reg, region: reg, zone, ...node(zr) });
+    for (const [zone, zr] of d3.group(rows, (r) => r.zone)) {
+      out.push({ key: zone, name: zone, level: 1, parent: '', zone, ...node(zr) });
+      for (const [, nr] of d3.group(zr, (r) => r.npp_code)) out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, zone, npp_key: zone + ' › ' + nr[0].distributor, ...node(nr) });
     }
     return out;
   }
@@ -1761,7 +1770,7 @@ dash.calc('skus', {
     td(vnd(x.rev12), 'gb'), td(vnd(x.rev12_new), 'sub'), td(vnd(x.rev12_ret), 'sub'),
     td(vnd(x.revenue), 'gb'), td(vnd(x.rev_first), 'sub'), td(vnd(x.rev_rep), 'sub'),
     td(nf0.format(x.st11), 'gb'), td(nf0.format(x.new12)), td(nf0.format(x.ret12)),
-    td(nf0.format(x.st12)), td(nf0.format(x.stores)), td(nf0.format(x.rep2x_any)), td(pct(x.rep_rate_any), judgeT(x.rep_rate_any, t.rep_rate_any)),
+    td(nf0.format(x.st12)), td(nf0.format(x.stores)), td(nf0.format(x.rep2x)), td(pct(x.rep_rate), judgeT(x.rep_rate, t.rep_rate)),
     td(nf1.format(x.drop), 'gb ' + judgeT(x.drop, t.drop)), td(vnd(x.vpo)),
     ...TYPES.map(([, k], i) => td(x['drop_' + k] ? nf1.format(x['drop_' + k]) : '–', (i ? '' : 'gb ') + (x['drop_' + k] ? judgeT(x['drop_' + k], t['drop_' + k]) : 'zero')))
   ];
@@ -1853,7 +1862,8 @@ dash.calc('skus', {
       const v = x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, i ? 'nz' : 'gb nz');
       c.append(document.createTextNode(v > 0 ? nf1.format(v / 1e6) : (has ? '0' : '–')));
       if (!(v > 0)) c.classList.add('zero');
-      if (x.level === 2 && n) { c.append(el('span', 'need', T('Cần nhập'))); if (x['gs_' + g]) c.title = x['gs_' + g]; }
+      if (x.level === 2 && x['gs_' + g]) c.title = x['gs_' + g];
+      if (x.level === 2 && n) c.append(el('span', 'need', T('Cần nhập')));
       else if (x.level !== 2 && n) c.append(el('span', 'needz', String(n)));
       out.push(c);
     });
@@ -1865,8 +1875,8 @@ dash.calc('skus', {
     if (d.status === 'loading') { msg(tb, nc, T('Đang tải…')); return; }
     if (d.status === 'error') { msg(tb, nc, T('Không tải được bảng này.'), 'mv-err'); return; }
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    const keep = (x) => (stockF === 'all' || x.need > 0) && (!stockPick.code || x['need_' + stockPick.code] > 0);
-    const zones = srt('stock-body', d.data.filter((r) => r.level === 1 && keep(r) && (!stockPick.region || r.region === stockPick.region) && (!stockPick.zone || r.key === stockPick.zone)).sort((a, b) => b.value - a.value));
+    const keep = (x) => (stockF === 'all' || x.need > 0) && (!stockPick.code || x['gn_' + stockPick.code] > 0) && (x.level !== 2 || !stockPick.npp || x.key === stockPick.npp);
+    const zones = srt('stock-body', d.data.filter((r) => r.level === 1 && keep(r) && (!stockPick.zone || r.key === stockPick.zone)).sort((a, b) => b.value - a.value));
     if (!zones.length) { msg(tb, nc, stockF === 'all' ? T('Không có dữ liệu tồn kho trong bộ lọc này.') : T('Không có NPP nào cần nhập hàng trong bộ lọc này.')); return; }
     const kids = d3.group(d.data.filter((r) => r.level === 2 && keep(r)), (r) => r.parent);
     const open = openSets.stock, out = [];
@@ -1898,13 +1908,13 @@ dash.calc('skus', {
   let stockPick = {};
   const stockUnpin = () => { if (stockF === 'need') { stockF = 'all'; syncStockF(); } };
   const pickStock = (x, code) => {
-    stockPick = { region: x.level >= 1 ? x.region : null, zone: x.level === 2 ? x.zone : null, code };
+    stockPick = { zone: x.level >= 1 ? x.zone : null, npp: x.level === 2 ? x.npp_key : null, name: x.level === 2 ? x.name : null, code };
     if (!code) { stockF = 'need'; syncStockF(); }
     dash.draw('stock-body'); dash.draw('stock-pick');
     const sec = document.getElementById('stock-npp'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   dash.draw('stock-pick', (e) => {
-    const p = stockPick, parts = [p.zone || p.region, p.code ? T('Hết tồn ') + (mv.STOCK_SKUS.find((k) => k.code === p.code) || {}).name : null].filter(Boolean);
+    const p = stockPick, parts = [p.name || p.zone, p.code ? T('Cần nhập') + ' ' + T((mv.STOCK_GROUPS.find(([g]) => g === p.code) || [])[1] || '') : null].filter(Boolean);
     if (!parts.length) { e.replaceChildren(); return; }
     const b = el('button', 'mv-fchip'); b.type = 'button';
     b.append(el('span', null, T('Lọc: ') + parts.join(' · ')), el('span', 'x', '✕'));
@@ -1912,12 +1922,15 @@ dash.calc('skus', {
     e.replaceChildren(b);
   });
   const SRCOLS = (x) => [
-    td(nf0.format(x.npp), 'gb nz'),
-    (() => { const c = td(null, 'nz'); if (x.npp_need) { const b = el('button', 'cnt', nf0.format(x.npp_need)); b.type = 'button'; b.addEventListener('click', () => pickStock(x, null)); c.append(b); } else c.textContent = '0'; return c; })(),
-    ...mv.STOCK_SKUS.map((k, i) => {
-      const n = x['n_' + k.code], c = td(null, (i ? '' : 'gb ') + 'nz');
-      if (n) { const b = el('button', 'cnt', nf0.format(n)); b.type = 'button'; b.title = k.name; b.addEventListener('click', () => pickStock(x, k.code)); c.append(b); }
-      else c.textContent = '0';
+    td(x.level === 2 ? '' : nf0.format(x.npp), 'gb nz'),
+    (() => { const c = td(null, 'nz'); if (x.npp_need) { const b = el('button', 'cnt', x.level === 2 ? T('Cần nhập') : nf0.format(x.npp_need)); b.type = 'button'; b.addEventListener('click', () => pickStock(x, null)); c.append(b); } else c.textContent = x.level === 2 ? '✓' : '0'; if (x.level === 2 && !x.npp_need) c.classList.add('ok'); return c; })(),
+    ...mv.STOCK_GROUPS.map(([g, label], i) => {
+      const n = x['gn_' + g], c = td(null, (i ? '' : 'gb ') + 'nz');
+      if (n) {
+        const b = el('button', 'cnt', x.level === 2 ? T('Cần nhập') + ' · ' + nf1.format(x['gc_' + g] || 0) + ' ' + T('thùng') : nf0.format(n)); b.type = 'button'; b.title = T(label);
+        b.addEventListener('click', () => pickStock(x, g)); c.append(b);
+      } else c.textContent = x.level === 2 ? '✓' : '0';
+      if (!n && x.level === 2) c.classList.add('ok');
       return c;
     })
   ];
@@ -1934,6 +1947,11 @@ dash.calc('skus', {
   fkv('fk-dg-c', (t) => nf0.format(t.dg_c) + ' · ' + pct(t.dg_rate));
   fkv('fk-dg-r', (t) => nf0.format(t.dg_r));
   fkv('fk-dg-l', (t) => nf0.format(t.dg_l));
+  const psr = (n, t) => nf0.format(n) + ' · ' + pct(t.ps ? n / t.ps : null);
+  fkv('fk-ps-t', (t) => nf0.format(t.ps));
+  fkv('fk-ps-mv', (t) => psr(t.ps_mv, t));
+  fkv('fk-ps-dg', (t) => psr(t.ps_dg, t));
+  fkv('fk-ps-any', (t) => psr(t.ps_any, t));
   const focusStamp = () => {
     const d = dash.data('focus');
     const m = d && d.status === 'ok' && Array.isArray(d.meta) ? d.meta.find((x) => x.label === 'Đơn hàng T12 cập nhật lúc') : null;
@@ -1949,9 +1967,11 @@ dash.calc('skus', {
       out.push(td(nf0.format(tt), 'gb nz'), td(nf0.format(x[p + '_c'])), td(pct(x[p + '_rate']), judgeT(x[p + '_rate'], t[p + '_rate'])),
         td(nf0.format(x[p + '_r'])), td(nf0.format(x[p + '_l']), 'nz' + (x[p + '_l'] ? ' warn' : '')));
     }
+    if (!x.ps) for (let i = 0; i < 4; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
+    else out.push(td(nf0.format(x.ps), 'gb nz'), td(nf0.format(x.ps_mv)), td(nf0.format(x.ps_dg)), td(pct(x.ps_rate), judgeT(x.ps_rate, t.ps_rate)));
     return out;
   };
-  dash.draw('focus-body', (tb) => drawTree(tb, 'focus', FCOLS, 11, 'focustree'));
+  dash.draw('focus-body', (tb) => drawTree(tb, 'focus', FCOLS, 15, 'focustree'));
   dash.draw('focus-foot', (tf) => drawFoot(tf, FCOLS, 'focustree'));
 
   const FL = { prog: 'all', st: 'all', day: '', q: '', n: 300 };
@@ -1989,14 +2009,18 @@ dash.calc('skus', {
     if (d.status === 'error') { msg(tb, 11, T('Không tải được bảng này.'), 'mv-err'); return; }
     const rs = flRows();
     if (!rs) { tb.replaceChildren(); return; }
-    if (!rs.length) { msg(tb, 11, T('Không có EC nào trong bộ lọc này.')); return; }
+    if (!rs.length) {
+      msg(tb, 11, FL.day ? T('Không có EC nào trong bộ lọc này vào ') + T(FL.day) + '. ' : T('Không có EC nào trong bộ lọc này.'));
+      if (FL.day) { const b = el('button', 'sl-link', T('Xem tất cả ngày tuyến')); b.type = 'button'; b.addEventListener('click', () => { FL.day = ''; document.querySelectorAll('#fl-day').forEach((x) => { x.value = ''; }); flRedraw(); }); tb.querySelector('td').append(b); }
+      return;
+    }
     const out = rs.slice(0, FL.n).map((r) => {
       const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.store);
       const c0 = td(null, 'nz'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = flSel.has(r.store);
       cb.setAttribute('aria-label', r.store_name);
       cb.addEventListener('change', () => { if (cb.checked) flSel.add(r.store); else flSel.delete(r.store); dash.draw('fl-count'); });
       c0.append(cb);
-      tr.append(c0, td(r.store, 'l nz'), td(r.store_name, 'l nz'), td(r.salesrep, 'l nz'), td(r.route_day, 'l nz'),
+      tr.append(c0, td(r.store, 'l nz'), (() => { const c = td(r.store_name, 'l nz'); if (r.perfect) { const st = el('span', 'ps-star', '★'); st.title = 'Perfect Store'; c.prepend(st); } return c; })(), td(r.salesrep, 'l nz'), td(r.route_day, 'l nz'),
         (() => { const c = cBought(r.t_mv, r.mv); c.classList.add('gb'); return c; })(), cNR(r.t_mv, r.mv), cRw(r.t_mv, r.mv, MV_TH),
         (() => { const c = cBought(r.t_dg, r.dg); c.classList.add('gb'); return c; })(), cNR(r.t_dg, r.dg), cRw(r.t_dg, r.dg, DG_TH));
       return tr;
@@ -2024,7 +2048,9 @@ dash.calc('skus', {
     document.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     flRedraw();
   })));
-  document.querySelectorAll('#fl-day').forEach((x) => x.addEventListener('change', () => { FL.day = x.value; flRedraw(); }));
+  // Start every visit from "all route days": a phone may restore an old select value without firing change.
+  document.querySelectorAll('#fl-day').forEach((x) => { x.value = ''; x.addEventListener('change', () => { FL.day = x.value; flRedraw(); }); });
+  document.querySelectorAll('#fl-q').forEach((x) => { x.value = ''; });
   document.querySelectorAll('#fl-q').forEach((x) => x.addEventListener('input', () => { FL.q = x.value.trim().toLowerCase(); flRedraw(); }));
   document.querySelectorAll('#fl-all').forEach((a) => a.addEventListener('change', () => {
     const rs = flRows() || [];
@@ -2158,7 +2184,7 @@ dash.calc('skus', {
   document.querySelectorAll('#fl-close').forEach((b) => b.addEventListener('click', closeModal));
   document.querySelectorAll('#fl-modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-  dash.draw('stockreg-body', (tb) => drawTree(tb, 'stockreg', SRCOLS, 10, 'stockreg'));
+  dash.draw('stockreg-body', (tb) => drawTree(tb, 'stockreg', SRCOLS, 6, 'stockreg'));
   dash.draw('stockreg-foot', (tf) => drawFoot(tf, SRCOLS, 'stockreg'));
   const syncStockF = () => document.querySelectorAll('#stock-f button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === stockF)));
   syncStockF();
