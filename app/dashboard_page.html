@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204002844">
+<meta name="mv-version" content="20261204014500">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -23,6 +23,7 @@
 .mv-tg:empty { display: none; }
 .mv-live { position: absolute; top: 8px; right: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; line-height: 1; color: var(--mv-on-navy-muted); opacity: .8; white-space: nowrap; }
 .mv-live[hidden] { display: none; }
+.ps-col { color: #a4670a; font-weight: 600; white-space: nowrap; }
 .vis-dl { order: 8; margin-left: auto; font: inherit; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--color-border-line); border-radius: 5px; background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
 .vis-dl:hover { border-color: var(--mv-gold); }
 .vis-dl svg { width: 13px; height: 13px; }
@@ -867,10 +868,10 @@
         <div class="tw">
           <table class="mt fl" data-source="focus" data-row-key="store">
             <thead>
-              <tr class="g"><th></th><th colspan="4"></th><th colspan="3" class="gb">Maverick · ≥ 700k</th><th colspan="3" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span> · ≥ 250k</th></tr>
+              <tr class="g"><th></th><th colspan="5"></th><th colspan="3" class="gb">Maverick · ≥ 700k</th><th colspan="3" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span> · ≥ 250k</th></tr>
               <tr class="c">
                 <th><input type="checkbox" id="fl-all" aria-label="Chọn tất cả" data-en-aria-label="Select all"></th>
-                <th data-field="store"><span class="l-vi">Mã KH</span><span class="l-en">Code</span></th><th data-field="store_name"><span class="l-vi">Tên khách hàng</span><span class="l-en">Outlet</span></th><th data-field="salesrep">NVBH</th><th data-field="route_day"><span class="l-vi">Ngày tuyến</span><span class="l-en">Route day</span></th>
+                <th data-field="store"><span class="l-vi">Mã KH</span><span class="l-en">Code</span></th><th data-field="store_name"><span class="l-vi">Tên khách hàng</span><span class="l-en">Outlet</span></th><th data-field="perfect">Perfect Store</th><th data-field="salesrep">NVBH</th><th data-field="route_day"><span class="l-vi">Ngày tuyến</span><span class="l-en">Route day</span></th>
                 <th data-field="mv" class="gb"><span class="l-vi">Thực hiện BPM</span><span class="l-en">New cov.</span></th><th data-field="mv" data-sortf="mv">Gross.VNĐ T12</th><th data-field="mv" data-sortf="mv"><span class="l-vi">Đạt thưởng</span><span class="l-en">Reward</span></th>
                 <th data-field="dg" class="gb"><span class="l-vi">Đã bán</span><span class="l-en">Bought</span></th><th data-field="dg" data-sortf="dg">Gross.VNĐ T12</th><th data-field="dg" data-sortf="dg"><span class="l-vi">Đạt thưởng</span><span class="l-en">Reward</span></th>
               </tr>
@@ -1022,7 +1023,7 @@
   const STOCK_SKUS = [{"code": "737197", "name": "DG Keratin 650g KM 3in1", "k": "dg"}, {"code": "736453", "name": "DG Keratin 650g", "k": "dg"}, {"code": "737813", "name": "3in1 630g KM Lux", "k": "g3"}, {"code": "736561", "name": "3in1 630g", "k": "g3"}, {"code": "736546", "name": "Lăn Boss 50ml", "k": "lan"}, {"code": "737283", "name": "Lăn 50ml KM 10ml", "k": "lan"}, {"code": "736526", "name": "Xịt Boss 150ml", "k": "xit"}];
   Object.assign(EN, {"Tồn kho cập nhật lúc ": "Stock as of ", "Cần nhập": "Restock", "Hết tồn": "Out of stock", " ngày": " days", " NPP": " dist.", "Zone / NPP": "Zone / Distributor", "Không có NPP nào cần nhập hàng trong bộ lọc này.": "No distributor needs restocking in these filters.", "Không có dữ liệu tồn kho trong bộ lọc này.": "No stock data for these filters."});
   Object.assign(EN, {"thùng": "cases", "Tải về": "Download", "Xem One Page ": "View one-pager ", "nhóm": "groups", "còn ": "stock ",  "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
-  Object.assign(EN, {"Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "DSKH cần Focus T12": "Focus outlets, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
+  Object.assign(EN, {"Có": "Yes", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "DSKH cần Focus T12": "Focus outlets, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
   const STOCK_GROUPS = [['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1'], ['km', 'Khử mùi']];
   const CASE = { '737197': 7, '736453': 12, '737813': 7, '736561': 12, '736546': 24, '737283': 24, '736526': 24 };
   STOCK_SKUS.forEach((k) => { k.case = CASE[k.code] || 1; k.g = k.k === 'lan' || k.k === 'xit' ? 'km' : k.k; });
@@ -2148,13 +2149,13 @@ dash.calc('skus', {
       cb.setAttribute('aria-label', r.store_name);
       cb.addEventListener('change', () => { if (cb.checked) flSel.add(r.store); else flSel.delete(r.store); dash.draw('fl-count'); });
       c0.append(cb);
-      tr.append(c0, td(r.store, 'l nz'), (() => { const c = td(r.store_name, 'l nz'); if (r.perfect) { const st = el('span', 'ps-star', '★'); st.title = 'Perfect Store'; c.prepend(st); } return c; })(), td(r.salesrep, 'l nz'), td(r.route_day, 'l nz'),
+      tr.append(c0, td(r.store, 'l nz'), td(r.store_name, 'l nz'), td(r.perfect ? '★ ' + T('Có') : '', 'c nz ps-col'), td(r.salesrep, 'l nz'), td(r.route_day, 'l nz'),
         (() => { const c = cBought(r.t_mv, r.mv); c.classList.add('gb'); return c; })(), cNR(r.t_mv, r.mv), cRw(r.t_mv, r.mv, MV_TH),
         (() => { const c = cBought(r.t_dg, r.dg); c.classList.add('gb'); return c; })(), cNR(r.t_dg, r.dg), cRw(r.t_dg, r.dg, DG_TH));
       return tr;
     });
     if (rs.length > FL.n) {
-      const tr = el('tr', 'fl-more'), c = td(null, 'nz'); c.colSpan = 11;
+      const tr = el('tr', 'fl-more'), c = td(null, 'nz'); c.colSpan = 12;
       const b = el('button', 'mv-btn', T('Xem thêm ') + nf0.format(Math.min(300, rs.length - FL.n)) + T(' EC nữa')); b.type = 'button';
       b.addEventListener('click', () => { FL.n += 300; dash.draw('fl-body'); });
       c.append(b); tr.append(c); out.push(tr);
@@ -2260,8 +2261,8 @@ dash.calc('skus', {
   };
   const renderImg = (rows, info) => {
     const S = 2, PAD = 24, RH = 30, TOP = 92, HH = 58, FOOT = 46;
-    const cols = [['#', 36, 'c'], [T('Mã KH'), 112, 'l'], [T('Tên khách hàng'), 330, 'l'], [T('Ngày tuyến'), 96, 'l'],
-      [T('Đã bán'), 74, 'c'], ['Gross.VNĐ T12', 86, 'r'], [T('Đạt thưởng'), 114, 'c'], [T('Đã bán'), 74, 'c'], ['Gross.VNĐ T12', 86, 'r'], [T('Đạt thưởng'), 114, 'c']];
+    const cols = [['#', 36, 'c'], [T('Mã KH'), 112, 'l'], [T('Tên khách hàng'), 330, 'l'], ['Perfect Store', 96, 'c'], [T('Ngày tuyến'), 96, 'l'],
+      [T('Đã bán'), 74, 'c'], ['Gross.VNĐ T12', 108, 'r'], [T('Đạt thưởng'), 114, 'c'], [T('Đã bán'), 74, 'c'], ['Gross.VNĐ T12', 108, 'r'], [T('Đạt thưởng'), 114, 'c']];
     const W = PAD * 2 + cols.reduce((a, c) => a + c[1], 0), H = TOP + HH + rows.length * RH + FOOT;
     const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
     const ctx = cv.getContext('2d'); ctx.scale(S, S); ctx.textBaseline = 'middle';
@@ -2285,8 +2286,8 @@ dash.calc('skus', {
     ctx.fillStyle = '#f1e9d6'; ctx.fillRect(PAD, TOP, W - PAD * 2, 26);
     ctx.fillStyle = '#f8f3e7'; ctx.fillRect(PAD, TOP + 26, W - PAD * 2, HH - 26);
     ctx.font = '600 12px ' + FONT; ctx.fillStyle = '#1f1e1c'; ctx.textAlign = 'center';
-    ctx.fillText('Maverick · ≥ 700k', xs[4] + (cols[4][1] + cols[5][1] + cols[6][1]) / 2, TOP + 13);
-    ctx.fillText(T('Dầu gội chai') + ' · ≥ 250k', xs[7] + (cols[7][1] + cols[8][1] + cols[9][1]) / 2, TOP + 13);
+    ctx.fillText('Maverick · ≥ 700k', xs[5] + (cols[5][1] + cols[6][1] + cols[7][1]) / 2, TOP + 13);
+    ctx.fillText(T('Dầu gội chai') + ' · ≥ 250k', xs[8] + (cols[8][1] + cols[9][1] + cols[10][1]) / 2, TOP + 13);
     ctx.textAlign = 'left';
     cols.forEach((c, i) => cell(c[0], i, TOP + 26 + (HH - 26) / 2, '#1f1e1c', '600 12px ' + FONT));
     ctx.fillStyle = '#c9a55c'; ctx.fillRect(PAD, TOP + HH - 2, W - PAD * 2, 2);
@@ -2295,15 +2296,15 @@ dash.calc('skus', {
     rows.forEach((r, k) => {
       const y = TOP + HH + k * RH, cy = y + RH / 2;
       ctx.fillStyle = k % 2 ? '#faf8f3' : '#ffffff'; ctx.fillRect(PAD, y, W - PAD * 2, RH);
-      const cellsBg = [[4, bought(r.t_mv, r.mv)], [7, bought(r.t_dg, r.dg)]];
+      const cellsBg = [[5, bought(r.t_mv, r.mv)], [8, bought(r.t_dg, r.dg)]];
       for (const [i, [, , bg]] of cellsBg) if (bg) { ctx.fillStyle = bg; ctx.fillRect(xs[i], y, cols[i][1], RH); }
-      cell(String(info.start + k + 1), 0, cy, '#8a857c'); cell(r.store, 1, cy); cell(r.store_name, 2, cy, '#1f1e1c', '600 13px ' + FONT); cell(r.route_day, 3, cy);
+      cell(String(info.start + k + 1), 0, cy, '#8a857c'); cell(r.store, 1, cy); cell(r.store_name, 2, cy, '#1f1e1c', '600 13px ' + FONT); cell(r.perfect ? '★ ' + T('Có') : '', 3, cy, '#a4670a', '700 13px ' + FONT); cell(r.route_day, 4, cy);
       const mb = bought(r.t_mv, r.mv), db = bought(r.t_dg, r.dg), mr = reward(r.t_mv, r.mv, MV_TH), dr = reward(r.t_dg, r.dg, DG_TH);
-      cell(mb[0], 4, cy, mb[1], '700 13px ' + FONT); cell(r.t_mv && r.mv > 0 ? vnd(r.mv) : '', 5, cy); cell(mr[0], 6, cy, mr[1], '600 12px ' + FONT);
-      cell(db[0], 7, cy, db[1], '700 13px ' + FONT); cell(r.t_dg && r.dg > 0 ? vnd(r.dg) : '', 8, cy); cell(dr[0], 9, cy, dr[1], '600 12px ' + FONT);
+      cell(mb[0], 5, cy, mb[1], '700 13px ' + FONT); cell(r.t_mv && r.mv > 0 ? vnd(r.mv) : '', 6, cy); cell(mr[0], 7, cy, mr[1], '600 12px ' + FONT);
+      cell(db[0], 8, cy, db[1], '700 13px ' + FONT); cell(r.t_dg && r.dg > 0 ? vnd(r.dg) : '', 9, cy); cell(dr[0], 10, cy, dr[1], '600 12px ' + FONT);
       ctx.fillStyle = '#ece7dc'; ctx.fillRect(PAD, y + RH - 1, W - PAD * 2, 1);
     });
-    ctx.fillStyle = '#e2d8c2'; for (const i of [4, 7]) ctx.fillRect(xs[i], TOP, 1, HH + rows.length * RH);
+    ctx.fillStyle = '#e2d8c2'; for (const i of [5, 8]) ctx.fillRect(xs[i], TOP, 1, HH + rows.length * RH);
     const fy = TOP + HH + rows.length * RH;
     ctx.fillStyle = '#f8f3e7'; ctx.fillRect(PAD, fy, W - PAD * 2, FOOT - 10);
     const sum = (p, th) => { const t = info.all.filter((r) => r['t_' + p]); return [t.length, t.filter((r) => r[p] > 0).length, t.filter((r) => r[p] >= th).length]; };
