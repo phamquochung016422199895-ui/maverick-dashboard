@@ -1,9 +1,10 @@
 {
- "version": "20261204014500",
+ "version": "20261204042134",
  "page": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/app/dashboard_page.html",
  "data": {
   "inv": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/data/maverick_data.json",
   "stock": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/data/maverick_stock.json",
-  "focus": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/data/maverick_focus.json"
+  "focus": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/data/maverick_focus.json",
+  "stockall": "https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/data/stock_all.json"
  }
 }
