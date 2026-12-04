@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204050416">
+<meta name="mv-version" content="20261204074808">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -282,7 +282,8 @@
 #sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 16%, #fff); color: var(--color-bad); font-weight: 700; text-align: center; }
 #sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 16%, #fff); color: color-mix(in srgb, var(--color-warn) 75%, var(--color-fg)); font-weight: 600; }
 @media (prefers-color-scheme: dark) { #sa-npp .tree tr.l2 td { background: var(--color-bg); } #sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 22%, var(--color-bg)); } #sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 20%, var(--color-bg)); } #sa-npp .tree tr.l2 td.sa-bt { background: color-mix(in srgb, var(--mv-gold) 6%, var(--color-bg)); } }
-#sa-npp .tree td:first-child { display: table-cell; }
+#sa-npp .tree td:first-child, #focus-sum .tree td:first-child { display: table-cell; }
+#focus-sum .tree td:first-child .tg { margin-right: 6px; vertical-align: -2px; }
 #sa-npp .tree td:first-child .tg { margin-right: 6px; vertical-align: -2px; }
 @media (max-width: 640px) { #sa-npp .mt th:first-child, #sa-npp .mt td:first-child { min-width: 170px; max-width: none; width: auto; } }
 .sa-low { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 10%, transparent); }
@@ -910,11 +911,11 @@
         </div>
         <div class="twbar" hidden><button type="button" class="tw-l" aria-label="Cuộn bảng sang trái" data-en-aria-label="Scroll table left">◀</button><button type="button" class="tw-r" aria-label="Cuộn bảng sang phải" data-en-aria-label="Scroll table right">▶</button></div>
 <div class="tw">
-          <table class="mt tree" data-source="focustree" data-row-key="key">
+          <table class="mt tree tree4" data-source="focustree" data-row-key="key">
             <thead>
               <tr class="g"><th></th><th colspan="5" class="gb"><span class="l-vi">Maverick · bao phủ mới nhóm KH focus</span><span class="l-en">Maverick · new coverage in focus group</span></th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="5" class="gb"><span class="l-vi">★ Perfect Store · cơ hội bán vào cửa hàng lớn</span><span class="l-en">★ Perfect Store · big-store opportunity</span></th></tr>
               <tr class="c">
-                <th data-field="name">Zone / NPP / NVBH</th>
+                <th data-field="name">Zone / SS / NPP / NVBH</th>
                 <th data-field="mv_t" class="gb"><span class="l-vi">Số KH cần bao phủ</span><span class="l-en">Outlets to cover</span></th><th data-field="mv_c"><span class="l-vi">EC nhóm KH focus đã bán</span><span class="l-en">Focus EC bought</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th>
                 <th data-field="dg_t" class="gb"><span class="l-vi">Số KH cần bán thêm chai</span><span class="l-en">Outlets to upsell</span></th><th data-field="dg_c"><span class="l-vi">EC nhóm KH focus đã bán chai</span><span class="l-en">Focus EC bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th>
                 <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_nmv"><span class="l-vi">Chưa bán Maverick</span><span class="l-en">No Maverick yet</span></th><th data-field="ps_ndg"><span class="l-vi">Chưa bán DG chai</span><span class="l-en">No bottle yet</span></th><th data-field="ps_none"><span class="l-vi">Chưa bán cả 2</span><span class="l-en">Neither yet</span></th><th data-field="ps_open"><span class="l-vi">% còn cơ hội</span><span class="l-en">% open</span></th>
@@ -1283,7 +1284,7 @@ dash.loader('focus', {
 });
 
 dash.calc('focustree', {
-  inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → NPP → NVBH',
+  inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → SS → NPP → NVBH',
   description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (Gross.VNĐ Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH). ps_nmv = Perfect Store chưa mua Maverick T12; ps_ndg = Perfect Store nằm trong mục tiêu bán thêm DG chai (cột R = 1) mà chưa mua DG chai T12; ps_none = cả hai; ps_opp = ít nhất một; ps_open = ps_opp / ps. Lọc theo Miền, Zone, SS, NPP, NVBH.',
   fn: (focus) => {
     const rows = mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
@@ -1303,10 +1304,14 @@ dash.calc('focustree', {
     const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
     for (const [zone, zr] of d3.group(rows, (r) => r.zone)) {
       out.push({ key: zone, name: zone, level: 1, parent: '', ...node(zr) });
-      for (const [npp, nr] of d3.group(zr, (r) => r.distributor)) {
-        const nk = zone + ' › ' + npp;
-        out.push({ key: nk, name: npp, level: 2, parent: zone, ...node(nr) });
-        for (const [sr, sr_rows] of d3.group(nr, (r) => r.salesrep)) out.push({ key: nk + ' › ' + sr, name: sr, level: 3, parent: nk, ...node(sr_rows) });
+      for (const [ss, sr0] of d3.group(zr, (r) => r.supervisor || '—')) {
+        const sk = zone + ' › ' + ss;
+        out.push({ key: sk, name: ss, level: 2, parent: zone, ...node(sr0) });
+        for (const [npp, nr] of d3.group(sr0, (r) => r.distributor)) {
+          const nk = sk + ' › ' + npp;
+          out.push({ key: nk, name: npp, level: 3, parent: sk, ...node(nr) });
+          for (const [sr, sr_rows] of d3.group(nr, (r) => r.salesrep)) out.push({ key: nk + ' › ' + sr, name: sr, level: 4, parent: nk, ...node(sr_rows) });
+        }
       }
     }
     return out;
@@ -1547,7 +1552,7 @@ dash.calc('skus', {
   let sortKey = 'revenue', sortDir = -1, lastDate = null;
   const LVNAME = ['', 'Zone', 'NPP', 'NVBH'];
   const openSets = { ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set(), stock: new Set(), stockreg: new Set(), stockall: new Set(), focus: new Set() };
-  const LVN = { stockall: ['', 'Zone', 'NPP'] }, FILT = {};
+  const LVN = { stockall: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }, FILT = {};
   const BODY = { ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', focus: 'focus-body' };
   // Click a column title to sort high → low, click again for low → high (the Overview matrix keeps its own sort).
   const SORT = {};
@@ -2052,7 +2057,7 @@ dash.calc('skus', {
   // ---- hierarchy trees
   const treeRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   const SRCOF = { ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', focus: 'focustree' };
-  const MAXL = { ov: 3, zone: 3, sku: 3, zsku: 3, stock: 2, stockreg: 2, stockall: 2, focus: 3 };
+  const MAXL = { ov: 3, zone: 3, sku: 3, zsku: 3, stock: 2, stockreg: 2, stockall: 2, focus: 4 };
   // Drill down opens the next level everywhere; drill up closes the deepest open level; "all" opens every level.
   document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => {
     const page = b.dataset.open, rows = treeRows(SRCOF[page]), M = MAXL[page];
