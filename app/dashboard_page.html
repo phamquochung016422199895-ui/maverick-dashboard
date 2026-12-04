@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204075320">
+<meta name="mv-version" content="20261204161220">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -448,7 +448,7 @@
     <div class="mv-brand">
       <div>
       <h1><span class="l-vi">X-Men for Boss <span class="gold">Maverick</span> · Sales Performance GT</span><span class="l-en">X-Men for Boss <span class="gold">Maverick</span> · GT Sales Performance</span></h1>
-      <p>GT Pre-Order · 02/11 – 03/12/2026 · 6 SKU <span class="mv-sync" data-draw="sync"></span></p>
+      <p>GT Pre-Order · 02/11 – 04/12/2026 · 7 SKU <span class="mv-sync" data-draw="sync"></span></p>
       </div>
     </div>
     <div class="mv-top-r">
@@ -480,7 +480,7 @@
         <div class="sl-inner">
           <div class="sl-actions">
             <button type="button" class="sl-link" id="d-nov"><span class="l-vi">Cả tháng 11</span><span class="l-en">All of Nov</span></button>
-            <button type="button" class="sl-link" id="d-dec">01 – 03/12</button>
+            <button type="button" class="sl-link" id="d-dec">01 – 04/12</button>
             <button type="button" class="sl-link" id="d-all"><span class="l-vi">Tất cả ngày</span><span class="l-en">All dates</span></button>
           </div>
           <div class="cal" data-draw="sl-date"></div>
@@ -882,6 +882,11 @@
       <section class="vis" id="sa-npp">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
           <h2><span class="l-vi">Tồn kho NPP theo Brand và nhóm sản phẩm (triệu đồng)</span><span class="l-en">Distributor stock by brand and product group (VND m)</span> <span class="mv-chip" data-draw="sa-sync"></span></h2>
+          <div class="seg" id="sa-biz" role="group" aria-label="Ngành hàng" data-en-aria-label="Business">
+            <button type="button" data-biz="Male" aria-pressed="true">Male (X-Men)</button>
+            <button type="button" data-biz="Female" aria-pressed="false">Female</button>
+            <button type="button" data-biz="Food" aria-pressed="false">Food</button>
+          </div>
           <div class="seg" id="sa-f" role="group" aria-label="Lọc NPP" data-en-aria-label="Distributor filter">
             <button type="button" data-f="all" aria-pressed="true"><span class="l-vi">Tất cả NPP</span><span class="l-en">All distributors</span></button>
             <button type="button" data-f="need" aria-pressed="false"><span class="l-vi">NPP có nhóm hết tồn</span><span class="l-en">With a stock-out</span></button>
@@ -1193,7 +1198,7 @@ dash.calc('stocktree', {
 });
 
 dash.loader('stockall', {
-  description: 'Tồn kho thời điểm (số lượng) ở kho chính của mọi SKU X-Men và X-Men for Boss theo NPP. Brand, nhóm sản phẩm (Sub-Category) và hương (Variant) map theo file Item; avg = bán bình quân/ngày 90 ngày (VND); days = số ngày tồn của SKU.',
+  description: 'Tồn kho thời điểm (số lượng) ở kho chính theo NPP, cột biz = ngành hàng (Male: X-Men, X-Men for Boss; Female: Oliv, Purite, Lashe; Food: Thuận Phát). Brand, nhóm sản phẩm (Sub-Category) và hương (Variant) map theo file Item; avg = bán bình quân/ngày 90 ngày (VND); days = số ngày tồn của SKU.',
   fn: ({ answer }) => {
     const cols = answer.columns, dict = answer.dict;
     const rows = answer.rows.map((r) => { const o = {}; cols.forEach((c, i) => { o[c] = dict[c] ? dict[c][r[i]] : r[i]; }); return o; });
@@ -1205,12 +1210,13 @@ dash.loader('stockall', {
 dash.calc('satree', {
   inputs: ['stockall'], title: 'Tồn kho NPP theo Zone → NPP, cột theo Brand → nhóm sản phẩm',
   description: 'value_m = giá trị tồn có thể bán (triệu đồng, số lượng × giá mua lẻ có VAT theo file Item). Cột bv_<brand> = tồn của brand; v_<brand>|<nhóm> = tồn của nhóm; s_<brand>|<nhóm>|<hương> = tồn theo hương. Ở NPP, một nhóm "hết tồn" khi giá trị tồn ≤ 0 (NPP không có dòng tồn nào của nhóm chỉ tính là hết khi nhóm đó có ở ≥ 50% NPP); "dưới 1 thùng" khi còn tồn nhưng < 1 thùng mà NPP có bán nhóm đó trong 90 ngày. o_<brand>|<nhóm> = số NPP hết tồn nhóm đó (ở Zone, Tổng) hoặc 1/0 (ở NPP); l_ = dưới 1 thùng. out0 = tổng số lượt NPP × nhóm hết tồn; npp_need = số NPP có ít nhất 1 nhóm hết tồn. doh = Σ(ngày tồn × bán/ngày) / Σ bán/ngày.',
-  fn: (st) => {
-    const s = mv.sel(dash.params());
+  fn: (st0) => {
+    const s = mv.sel(dash.params()), bz = dash.params().biz || 'Male';
+    const st = st0.filter((r) => (r.biz || 'Male') === bz);
     const rows = st.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
     const GO = ['Dầu gội chai', 'Dầu gội gói', 'Tắm gội 2in1/3in1', 'Sữa tắm', 'Lăn khử mùi', 'Sáp khử mùi', 'Xịt khử mùi', 'Nước hoa', 'Sữa rửa mặt', 'Tạo kiểu tóc', 'Dung dịch vệ sinh'];
-    const go = (g) => { const i = GO.indexOf(g); return i < 0 ? 99 : i; };
-    const BR = d3.groups(st, (r) => r.brand).map(([b, rs]) => [b, [...new Set(rs.map((r) => r.group))].sort((a, c) => go(a) - go(c) || a.localeCompare(c))]).sort((a, b) => a[0].localeCompare(b[0]));
+    const go = (g) => { const i = bz === 'Male' ? GO.indexOf(g) : -1; return i < 0 ? 99 : i; };
+    const BR = d3.groups(st, (r) => r.brand).map(([b, rs]) => { const gv = d3.rollup(rs, (x) => d3.sum(x, (r) => r.val || 0), (r) => r.group); return [b, [...gv.keys()].sort((a, c) => go(a) - go(c) || gv.get(c) - gv.get(a)), d3.sum(rs, (r) => r.val || 0)]; }).sort((a, b) => b[2] - a[2]).map(([b, g]) => [b, g]);
     mv.SA_BRANDS = BR;
     const SK = {};
     const vk = (r) => r.brand + '|' + r.group + '|' + (r.variant || 'Khác');
@@ -1584,6 +1590,7 @@ dash.calc('skus', {
   const syncControls = () => {
     const by = params().by || 'zone';
     document.querySelectorAll('.seg button[data-by]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.by === by)));
+    document.querySelectorAll('#sa-biz button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.biz === (params().biz || 'Male'))));
     document.querySelectorAll('#matrix th.sort').forEach((th) => {
       if (th.dataset.sort === sortKey) th.setAttribute('aria-sort', sortDir < 0 ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
     });
@@ -2612,7 +2619,7 @@ dash.calc('skus', {
     }
     th.replaceChildren(...(three ? [g, c, sr] : [g, c]));
   });
-  dash.draw('sa-body', (tb) => { dash.draw('sa-head'); drawTree(tb, 'stockall', SACOLS, 4 + saBr().reduce((a, [, gs]) => a + gs.length + 1, 0), 'satree'); });
+  dash.draw('sa-body', (tb) => { dash.data('satree'); dash.draw('sa-head'); drawTree(tb, 'stockall', SACOLS, 4 + saBr().reduce((a, [, gs]) => a + gs.length + 1, 0), 'satree'); });
   dash.draw('sa-foot', (tf) => drawFoot(tf, SACOLS, 'satree'));
   const saTot = () => { const d = dash.data('satree'); return d.status === 'ok' ? d.data.find((r) => r.level === 0) : null; };
   const sak = (name, f) => dash.draw(name, (e) => { const t = saTot(); e.textContent = t ? f(t) : '—'; });
@@ -2626,6 +2633,7 @@ dash.calc('skus', {
     const t = m && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
     e.textContent = t ? T('Tồn kho cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] : '';
   });
+  document.querySelectorAll('#sa-biz button').forEach((b) => b.addEventListener('click', () => { saOpenG.clear(); openSets.stockall.clear(); dash.setParams({ biz: b.dataset.biz }); }));
   document.querySelectorAll('#sa-f button').forEach((b) => b.addEventListener('click', () => {
     saF = b.dataset.f;
     document.querySelectorAll('#sa-f button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
