@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204045314">
+<meta name="mv-version" content="20261204045606">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -71,6 +71,7 @@
 .mv-body { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: start; }
 @container (max-width: 600px) { .tree th:first-child, .tree td:first-child { min-width: 150px; } }
 @container (max-width: 900px) { .mv-body { grid-template-columns: minmax(0, 1fr); } .mv-pane { position: static; max-height: none; } }
+.mv { --mv-funnel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 2.5h13L9.5 8.6v4.9l-3 1.5V8.6z'/%3E%3C/svg%3E"); }
 .mv-pane { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 12px; }
 .mv-pane-h { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 2px 4px; }
 .sl { background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 6px; }
@@ -223,8 +224,15 @@
 .mv-body.nopane .mv-pane, .mv-pane.pane-off { display: none; }
 @container (min-width: 901px) {
 .mv-body, .mv-body.nopane { grid-template-columns: minmax(0, 1fr); }
-.mv-pane, .mv-pane.pane-off { display: grid; grid-template-columns: 1.25fr repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; top: auto; max-height: none; overflow: visible; padding: 7px; z-index: 40; }
-.mv-pane-h, .mv-pane-btn { display: none !important; }
+.mv-pane, .mv-pane.pane-off { display: grid; grid-template-columns: auto 1.25fr repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; top: auto; max-height: none; overflow: visible; padding: 7px; z-index: 40; background: color-mix(in srgb, var(--mv-gold) 9%, var(--color-bg)); border-color: color-mix(in srgb, var(--mv-gold) 40%, var(--color-border-line)); }
+.mv-pane-btn { display: none !important; }
+.mv-pane-h { flex-direction: column; justify-content: center; gap: 2px; padding: 0 8px 0 4px; color: var(--mv-gold); font-size: 11px; letter-spacing: 0.08em; }
+.mv-pane-h::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--mv-funnel) center / contain no-repeat; mask: var(--mv-funnel) center / contain no-repeat; }
+.mv-pane .sl { background: var(--color-bg); border: 1px solid color-mix(in srgb, var(--mv-gold) 45%, var(--color-border-line)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07); transition: border-color 0.15s, background 0.15s; }
+.mv-pane .sl:hover { border-color: var(--mv-gold); background: color-mix(in srgb, var(--mv-gold) 5%, var(--color-bg)); }
+.mv-pane .sl > summary::after { border-color: var(--mv-gold); width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; }
+.mv-pane .sl.on { background: var(--mv-sel-soft); border-color: var(--mv-sel); }
+.mv-pane .sl.on .sl-state { color: var(--mv-sel); font-weight: 700; }
 .mv-pane .sl { position: relative; min-width: 0; }
 .mv-pane .sl > summary { padding: 6px 22px 6px 8px; font-size: 12.5px; gap: 5px; flex-wrap: wrap; row-gap: 0; min-height: 40px; align-content: center; }
 .mv-pane .sl > summary > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -2003,6 +2011,8 @@ dash.calc('skus', {
     const nav = p.closest('.mv') && p.closest('.mv').querySelector('.mv-tabs');
     if (nav) nav.before(p);
     const bar = () => getComputedStyle(p).display === 'grid';
+    const mark = () => p.querySelectorAll('.sl').forEach((d) => { const t = (d.querySelector('.sl-state') || {}).textContent || ''; d.classList.toggle('on', !!t && !/^(Tất cả|All)/.test(t)); });
+    new MutationObserver(mark).observe(p, { subtree: true, childList: true, characterData: true }); mark();
     if (bar()) p.querySelectorAll('.sl[open]').forEach((d) => { d.open = false; });
     p.querySelectorAll('.sl').forEach((d) => d.addEventListener('toggle', () => { if (d.open && bar()) p.querySelectorAll('.sl[open]').forEach((o) => { if (o !== d) o.open = false; }); }));
     document.addEventListener('pointerdown', (e) => { if (bar()) p.querySelectorAll('.sl[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
