@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204074808">
+<meta name="mv-version" content="20261204075039">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -688,7 +688,7 @@
         </div>
         <div class="twbar" hidden><button type="button" class="tw-l" aria-label="Cuộn bảng sang trái" data-en-aria-label="Scroll table left">◀</button><button type="button" class="tw-r" aria-label="Cuộn bảng sang phải" data-en-aria-label="Scroll table right">▶</button></div>
 <div class="tw">
-          <table class="mt tree" data-source="tree" data-row-key="key">
+          <table class="mt tree tree4" data-source="tree" data-row-key="key">
             <thead>
               <tr class="g">
                 <th></th>
@@ -700,7 +700,7 @@
                 <th colspan="4" class="gb"><span class="l-vi">Drop size theo loại</span><span class="l-en">Drop size by type</span></th>
               </tr>
               <tr class="c">
-                <th data-field="name"><span class="l-vi">Zone / NPP / NVBH</span><span class="l-en">Zone / Dist. / Rep</span></th>
+                <th data-field="name"><span class="l-vi">Zone / SS / NPP / NVBH</span><span class="l-en">Zone / Dist. / Rep</span></th>
                 <th data-field="rev11" class="gb"><span class="l-vi">T11</span><span class="l-en">Nov</span></th>
                 <th data-field="rev12" class="gb"><span class="l-vi">T12</span><span class="l-en">Dec</span></th>
                 <th data-field="rev12_new"><span class="l-vi">EC mới</span><span class="l-en">New EC</span></th>
@@ -783,9 +783,9 @@
         </div>
         <div class="twbar" hidden><button type="button" class="tw-l" aria-label="Cuộn bảng sang trái" data-en-aria-label="Scroll table left">◀</button><button type="button" class="tw-r" aria-label="Cuộn bảng sang phải" data-en-aria-label="Scroll table right">▶</button></div>
 <div class="tw">
-          <table class="mt tree" data-source="tree" data-row-key="key">
+          <table class="mt tree tree4" data-source="tree" data-row-key="key">
             <thead><tr class="c c1">
-              <th data-field="name"><span class="l-vi">Zone / NPP / NVBH</span><span class="l-en">Zone / Dist. / Rep</span></th>
+              <th data-field="name"><span class="l-vi">Zone / SS / NPP / NVBH</span><span class="l-en">Zone / Dist. / Rep</span></th>
               <th data-field="revenue" class="gb">Gross.VNĐ</th>
               <th data-field="rev11"><span class="l-vi">Gross.VNĐ T11</span><span class="l-en">Gross.VNĐ Nov</span></th>
               <th data-field="rev12"><span class="l-vi">Gross.VNĐ T12</span><span class="l-en">Gross.VNĐ Dec</span></th>
@@ -996,7 +996,7 @@
   const TYPES = [['Dầu gội', 'dg'], ['Tắm gội 3in1', 'g3'], ['Lăn khử mùi', 'lan'], ['Xịt khử mùi', 'xit']];
   const CAT = { Shampoo: 'Dầu gội (Shampoo)', '3IN1': 'Tắm gội (3IN1)', Deodorant: 'Khử mùi (Deodorant)' };
   // UI language: 'vi' (default) or 'en'. Labels pass through T(); numbers follow the language's separators.
-  const EN = {"X-Men for Boss Maverick · Sales Performance GT": "X-Men for Boss Maverick · GT Sales Performance", "Ẩn bộ lọc": "Hide filters", "Hiện bộ lọc": "Show filters", "Toàn màn hình": "Full screen", "Thoát toàn màn hình": "Exit full screen", "Xoá tất cả bộ lọc": "Clear all filters", "Tổng quan": "Overview", "Performance theo Zone": "Performance by Zone", "Performance theo SKU": "Performance by SKU", "Bộ lọc": "Filters", "Phóng to": "Expand", "Thu nhỏ": "Collapse", "Mở tới:": "Expand to:", "Tất cả": "All", "tất cả": "all", "Dữ liệu cập nhật lúc ": "Data updated ", "Ngày bán hàng": "Order date", "Cả tháng 11": "All of Nov", "Tất cả ngày": "All dates", "Miền": "Region", "Vùng": "Zone", "Giám sát (SS)": "Supervisor (SS)", "Nhà phân phối": "Distributor", "Nhân viên bán hàng": "Sales rep", "Ngành hàng": "Category", "Loại sản phẩm": "Product type", "Tháng 11/2026": "Nov 2026", "Tháng 12/2026": "Dec 2026", "T2": "Mo", "T3": "Tu", "T4": "We", "T5": "Th", "T6": "Fr", "T7": "Sa", "CN": "Su", " đã chọn": " selected", " SKU đã chọn": " SKUs selected", " ngày": " days", " mục": " items", "Còn ": "", " mục, gõ để tìm.": " more, type to search.", "Không có giá trị nào khớp.": "No matching values.", "Bỏ lọc ": "Remove filter ", "Ngành": "Category", "Loại SP": "Product type", "Ngày": "Date", "Dầu gội (Shampoo)": "Shampoo", "Tắm gội (3IN1)": "3in1 body & hair", "Khử mùi (Deodorant)": "Deodorant", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Lăn khử mùi": "Roll-on deo", "Xịt khử mùi": "Spray deo", "Khử mùi": "Deodorant", "Lăn": "Roll-on", "Xịt": "Spray", "3in1": "3in1", "EC mua": "Buying EC", "Số chai": "Pieces", "% mua lại cùng SKU": "% same-SKU repurchase", "Drop size theo loại sản phẩm": "Drop size by product type", "chai / EC": "pcs / EC", "Độ phủ": "Reach", "Bảng hiệu quả theo": "Performance table by", "Tổng": "Total", "Chai": "Pcs", "Mua lại": "Repurchase", "EC mua lại cùng SKU": "EC repurchasing same SKU", "% mua lại": "% rep.", "Gross.VNĐ và drop size theo": "Gross.VNĐ and drop size by", "Gross.VNĐ theo ngày đặt hàng": "Gross.VNĐ by order date", "Gross.VNĐ theo loại SP": "Gross.VNĐ by product type", " EC · ": " EC · ", " chai": " pcs", "Mua lại (repurchase)": "Repurchase", "Mua T11, mua lại cùng SKU T12": "Bought in Nov, same SKU again in Dec", "Mua lại cùng SKU ≥2 lần": "Same SKU ≥2x", "% EC mua T12 là khách T11": "% of Dec EC who bought in Nov", "Giá trị mua lại (T12)": "Repurchase value (Dec)", "Chai mua lại": "Repurchased pcs", "Chai / EC mua lại": "Pcs / repurchasing EC", "% trên EC mua T11": "% of Nov EC", "% trên EC mua": "% of buying EC", "Giá trị các lần mua lại": "Value of repeat purchases", "Tổng Gross.VNĐ của nhóm này": "Total Gross.VNĐ of this group", "Giá trị": "Value", "Chai/EC": "Pcs/EC", "Chi tiết EC": "EC detail", "Mã KH": "Customer code", "Loại EC": "EC class", "Lần mua": "Purchases", "Lần đầu": "First", "Gần nhất": "Latest", "T11 và T12": "Nov & Dec", "≥2 lần": "≥2 times", "Theo SKU": "By SKU", "Loại": "Type", "Gross.VNĐ T11": "Gross.VNĐ Nov", "Gross.VNĐ T12": "Gross.VNĐ Dec", "Gross.VNĐ Tổng": "Gross.VNĐ Total", "T11": "Nov", "T12": "Dec", "EC mới": "New EC", "EC mua lại": "Returning EC", "Mua lần đầu": "First purchase", "Mua lại cùng SKU": "Same-SKU rep.", "Mua T11": "Bought Nov", "Mở mới T12": "New in Dec", "EC T11 mua lại T12": "Nov EC back in Dec", "Mua lại cùng SKU T11→T12": "Same SKU Nov→Dec", "Bao phủ T12": "Cov. Dec", "Bao phủ YTD": "Cov. YTD", "Drop size theo loại": "Drop size by type", "Zone theo nhóm hàng": "Zone by product group", "Drop size": "Drop size", "% ML": "% Rep.", "Zone / NPP / NVBH": "Zone / Dist. / Rep", "Gross.VNĐ T11 ": "Gross.VNĐ Nov", "Tổng Gross.VNĐ": "Total Gross.VNĐ", "theo Zone → NPP → NVBH": "by Zone → Distributor → Sales rep", "Zone → NPP → NVBH": "Zone → Distributor → Sales rep", "Bấm để xem SKU này theo Zone → NPP → NVBH": "Click to see this SKU by Zone → Distributor → Sales rep", "Đang tải…": "Loading…", "Không tải được bảng này.": "Couldn't load this table.", "Không tải được biểu đồ này.": "Couldn't load this chart.", "Không tải được phần này.": "Couldn't load this section.", "Không tải được dữ liệu.": "Couldn't load the data.", "Lỗi": "Error", "Không có hoá đơn nào trong bộ lọc này.": "No invoices match these filters.", "Không có dữ liệu trong bộ lọc này.": "No data for these filters.", "Không có EC nào khớp.": "No matching EC.", "Mở ": "Expand ", "Đóng ": "Collapse ", "Phóng to khung này": "Expand this panel", "Thu nhỏ khung này": "Collapse this panel", "Cuộn bảng sang trái": "Scroll table left", "Cuộn bảng sang phải": "Scroll table right", "Cỡ chữ bảng": "Table text size", "Phóng to chữ": "Larger text", "Thu nhỏ chữ": "Smaller text", "Chỉ số": "Metric", "Chỉ số chính": "Key metrics", "Trang": "Pages", "Tìm EC": "Search EC", "Tìm NPP": "Search distributor", "Tìm giám sát": "Search supervisor", "Tìm nhà phân phối": "Search distributor", "Tìm nhân viên bán hàng": "Search sales rep", "Tìm tên hoặc mã EC": "Search EC name or code", "Tìm tên hoặc mã NVBH": "Search sales rep name or code", "Gross.VNĐ và drop size theo cấp đang xem": "Gross.VNĐ and drop size at the current level", "Gross.VNĐ và drop size": "Gross.VNĐ and drop size", "Gross.VNĐ theo ngày": "Gross.VNĐ by date", "Ngôn ngữ": "Language"};
+  const EN = {"X-Men for Boss Maverick · Sales Performance GT": "X-Men for Boss Maverick · GT Sales Performance", "Ẩn bộ lọc": "Hide filters", "Hiện bộ lọc": "Show filters", "Toàn màn hình": "Full screen", "Thoát toàn màn hình": "Exit full screen", "Xoá tất cả bộ lọc": "Clear all filters", "Tổng quan": "Overview", "Performance theo Zone": "Performance by Zone", "Performance theo SKU": "Performance by SKU", "Bộ lọc": "Filters", "Phóng to": "Expand", "Thu nhỏ": "Collapse", "Mở tới:": "Expand to:", "Tất cả": "All", "tất cả": "all", "Dữ liệu cập nhật lúc ": "Data updated ", "Ngày bán hàng": "Order date", "Cả tháng 11": "All of Nov", "Tất cả ngày": "All dates", "Miền": "Region", "Vùng": "Zone", "Giám sát (SS)": "Supervisor (SS)", "Nhà phân phối": "Distributor", "Nhân viên bán hàng": "Sales rep", "Ngành hàng": "Category", "Loại sản phẩm": "Product type", "Tháng 11/2026": "Nov 2026", "Tháng 12/2026": "Dec 2026", "T2": "Mo", "T3": "Tu", "T4": "We", "T5": "Th", "T6": "Fr", "T7": "Sa", "CN": "Su", " đã chọn": " selected", " SKU đã chọn": " SKUs selected", " ngày": " days", " mục": " items", "Còn ": "", " mục, gõ để tìm.": " more, type to search.", "Không có giá trị nào khớp.": "No matching values.", "Bỏ lọc ": "Remove filter ", "Ngành": "Category", "Loại SP": "Product type", "Ngày": "Date", "Dầu gội (Shampoo)": "Shampoo", "Tắm gội (3IN1)": "3in1 body & hair", "Khử mùi (Deodorant)": "Deodorant", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Lăn khử mùi": "Roll-on deo", "Xịt khử mùi": "Spray deo", "Khử mùi": "Deodorant", "Lăn": "Roll-on", "Xịt": "Spray", "3in1": "3in1", "EC mua": "Buying EC", "Số chai": "Pieces", "% mua lại cùng SKU": "% same-SKU repurchase", "Drop size theo loại sản phẩm": "Drop size by product type", "chai / EC": "pcs / EC", "Độ phủ": "Reach", "Bảng hiệu quả theo": "Performance table by", "Tổng": "Total", "Chai": "Pcs", "Mua lại": "Repurchase", "EC mua lại cùng SKU": "EC repurchasing same SKU", "% mua lại": "% rep.", "Gross.VNĐ và drop size theo": "Gross.VNĐ and drop size by", "Gross.VNĐ theo ngày đặt hàng": "Gross.VNĐ by order date", "Gross.VNĐ theo loại SP": "Gross.VNĐ by product type", " EC · ": " EC · ", " chai": " pcs", "Mua lại (repurchase)": "Repurchase", "Mua T11, mua lại cùng SKU T12": "Bought in Nov, same SKU again in Dec", "Mua lại cùng SKU ≥2 lần": "Same SKU ≥2x", "% EC mua T12 là khách T11": "% of Dec EC who bought in Nov", "Giá trị mua lại (T12)": "Repurchase value (Dec)", "Chai mua lại": "Repurchased pcs", "Chai / EC mua lại": "Pcs / repurchasing EC", "% trên EC mua T11": "% of Nov EC", "% trên EC mua": "% of buying EC", "Giá trị các lần mua lại": "Value of repeat purchases", "Tổng Gross.VNĐ của nhóm này": "Total Gross.VNĐ of this group", "Giá trị": "Value", "Chai/EC": "Pcs/EC", "Chi tiết EC": "EC detail", "Mã KH": "Customer code", "Loại EC": "EC class", "Lần mua": "Purchases", "Lần đầu": "First", "Gần nhất": "Latest", "T11 và T12": "Nov & Dec", "≥2 lần": "≥2 times", "Theo SKU": "By SKU", "Loại": "Type", "Gross.VNĐ T11": "Gross.VNĐ Nov", "Gross.VNĐ T12": "Gross.VNĐ Dec", "Gross.VNĐ Tổng": "Gross.VNĐ Total", "T11": "Nov", "T12": "Dec", "EC mới": "New EC", "EC mua lại": "Returning EC", "Mua lần đầu": "First purchase", "Mua lại cùng SKU": "Same-SKU rep.", "Mua T11": "Bought Nov", "Mở mới T12": "New in Dec", "EC T11 mua lại T12": "Nov EC back in Dec", "Mua lại cùng SKU T11→T12": "Same SKU Nov→Dec", "Bao phủ T12": "Cov. Dec", "Bao phủ YTD": "Cov. YTD", "Drop size theo loại": "Drop size by type", "Zone theo nhóm hàng": "Zone by product group", "Drop size": "Drop size", "% ML": "% Rep.", "Zone / NPP / NVBH": "Zone / Dist. / Rep", "Zone / SS / NPP / NVBH": "Zone / SS / Dist. / Rep", "Gross.VNĐ T11 ": "Gross.VNĐ Nov", "Tổng Gross.VNĐ": "Total Gross.VNĐ", "theo Zone → NPP → NVBH": "by Zone → Distributor → Sales rep", "Zone → NPP → NVBH": "Zone → Distributor → Sales rep", "Bấm để xem SKU này theo Zone → NPP → NVBH": "Click to see this SKU by Zone → Distributor → Sales rep", "Đang tải…": "Loading…", "Không tải được bảng này.": "Couldn't load this table.", "Không tải được biểu đồ này.": "Couldn't load this chart.", "Không tải được phần này.": "Couldn't load this section.", "Không tải được dữ liệu.": "Couldn't load the data.", "Lỗi": "Error", "Không có hoá đơn nào trong bộ lọc này.": "No invoices match these filters.", "Không có dữ liệu trong bộ lọc này.": "No data for these filters.", "Không có EC nào khớp.": "No matching EC.", "Mở ": "Expand ", "Đóng ": "Collapse ", "Phóng to khung này": "Expand this panel", "Thu nhỏ khung này": "Collapse this panel", "Cuộn bảng sang trái": "Scroll table left", "Cuộn bảng sang phải": "Scroll table right", "Cỡ chữ bảng": "Table text size", "Phóng to chữ": "Larger text", "Thu nhỏ chữ": "Smaller text", "Chỉ số": "Metric", "Chỉ số chính": "Key metrics", "Trang": "Pages", "Tìm EC": "Search EC", "Tìm NPP": "Search distributor", "Tìm giám sát": "Search supervisor", "Tìm nhà phân phối": "Search distributor", "Tìm nhân viên bán hàng": "Search sales rep", "Tìm tên hoặc mã EC": "Search EC name or code", "Tìm tên hoặc mã NVBH": "Search sales rep name or code", "Gross.VNĐ và drop size theo cấp đang xem": "Gross.VNĐ and drop size at the current level", "Gross.VNĐ và drop size": "Gross.VNĐ and drop size", "Gross.VNĐ theo ngày": "Gross.VNĐ by date", "Ngôn ngữ": "Language"};
   let LANG = 'vi';
   try { if (localStorage.getItem('mv-lang') === 'en') LANG = 'en'; } catch (e) { /* storage unavailable */ }
   Object.assign(EN, { 'Hết': 'Out', 'Hết tồn': 'Out of stock', ' NPP hết tồn': ' distributors out', 'Tồn (tr)': 'Stock (m)', 'Ngày tồn': 'Days of stock', 'Nhóm hết tồn': 'Groups out', 'Tổng brand': 'Brand total', 'Tổng nhóm': 'Group total', 'Xem tồn theo hương': 'Show stock by variant', 'Thu gọn hương': 'Hide variants', 'Sáp khử mùi': 'Deo stick', 'Dung dịch vệ sinh': 'Intimate wash', 'Zone / NPP': 'Zone / Distributor', 'Dầu gội chai': 'Bottle shampoo', 'Dầu gội gói': 'Sachet shampoo', 'Tắm gội 2in1/3in1': '2in1/3in1 body & hair', 'Sữa tắm': 'Shower gel', 'Nước hoa': 'Fragrance', 'Sữa rửa mặt': 'Face wash', 'Tạo kiểu tóc': 'Hair styling', 'Dưới 1 thùng': 'Under 1 case', 'nhóm': 'groups' });
@@ -1469,11 +1469,11 @@ dash.calc('stores', {
 });
 
 dash.calc('tree', {
-  inputs: ['inv'], title: 'Cây Zone → NPP → NVBH',
+  inputs: ['inv'], title: 'Cây Zone → SS → NPP → NVBH',
   description: 'Mỗi dòng là một nút của cây (level 0 là Tổng). Gross.VNĐ T11/T12 theo ngày đặt; EC mới T12 = mua T12 mà chưa mua T11; EC mua lại = mua ở ≥2 ngày khác nhau; drop_* = chai loại đó / EC mua loại đó. Theo bộ lọc đang chọn.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
-    const LV = ['zone', 'distributor', 'salesrep'];
+    const LV = ['zone', 'supervisor', 'distributor', 'salesrep'];
     const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...mv.metrics(rows) }];
     const walk = (rs, lvl, prefix) => {
       if (lvl >= LV.length) return;
@@ -1489,11 +1489,11 @@ dash.calc('tree', {
 });
 
 dash.calc('zsku', {
-  inputs: ['inv'], title: 'Zone → NPP → NVBH theo nhóm hàng',
+  inputs: ['inv'], title: 'Zone → SS → NPP → NVBH theo nhóm hàng',
   description: 'Mỗi dòng là một nút của cây (level 0 là Tổng). Nhóm n theo thứ tự Dầu gội, Tắm gội 3in1, Khử mùi: nr_n = Gross.VNĐ, ec_n = EC mua nhóm đó, drop_n = chai / EC, rep_n = EC mua lại cùng một SKU của nhóm ở ≥2 ngày / EC. Theo bộ lọc đang chọn.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
-    const LV = ['zone', 'distributor', 'salesrep'];
+    const LV = ['zone', 'supervisor', 'distributor', 'salesrep'];
     const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', revenue: d3.sum(rows, (r) => r.value), ...mv.groupStats(rows) }];
     const walk = (rs, lvl, prefix) => {
       if (lvl >= LV.length) return;
@@ -1552,7 +1552,7 @@ dash.calc('skus', {
   let sortKey = 'revenue', sortDir = -1, lastDate = null;
   const LVNAME = ['', 'Zone', 'NPP', 'NVBH'];
   const openSets = { ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set(), stock: new Set(), stockreg: new Set(), stockall: new Set(), focus: new Set() };
-  const LVN = { stockall: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }, FILT = {};
+  const LVN = { stockall: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
   const BODY = { ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', focus: 'focus-body' };
   // Click a column title to sort high → low, click again for low → high (the Overview matrix keeps its own sort).
   const SORT = {};
@@ -2057,7 +2057,7 @@ dash.calc('skus', {
   // ---- hierarchy trees
   const treeRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   const SRCOF = { ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', focus: 'focustree' };
-  const MAXL = { ov: 3, zone: 3, sku: 3, zsku: 3, stock: 2, stockreg: 2, stockall: 2, focus: 4 };
+  const MAXL = { ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2, focus: 4 };
   // Drill down opens the next level everywhere; drill up closes the deepest open level; "all" opens every level.
   document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => {
     const page = b.dataset.open, rows = treeRows(SRCOF[page]), M = MAXL[page];
@@ -2640,9 +2640,9 @@ dash.calc('skus', {
     const ms = zms(), single = ms.length === 1;
     const g = el('tr', single ? 'c c1' : 'g');
     const c = single ? null : el('tr', 'c');
-    const h0 = el('th', null, single ? T('Zone / NPP / NVBH') : ''); if (single) h0.dataset.field = 'name';
+    const h0 = el('th', null, single ? T('Zone / SS / NPP / NVBH') : ''); if (single) h0.dataset.field = 'name';
     g.append(h0);
-    if (c) { const n0 = el('th', null, T('Zone / NPP / NVBH')); n0.dataset.field = 'name'; c.append(n0); }
+    if (c) { const n0 = el('th', null, T('Zone / SS / NPP / NVBH')); n0.dataset.field = 'name'; c.append(n0); }
     mv.GROUPS.forEach(([, short, tk], i) => {
       const h = el('th', 'gb');
       const sp = el('span', 'gh'); const dot = el('i'); dot.style.background = 'var(--t-' + tk + ')';
