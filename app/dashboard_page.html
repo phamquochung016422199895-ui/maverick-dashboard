@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204044521">
+<meta name="mv-version" content="20261204045314">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -220,7 +220,20 @@
 .mv-pane-btn { display: inline-flex; align-items: center; gap: 6px; }
 .mv-pane-btn svg { width: 14px; height: 14px; }
 .mv-body.nopane { grid-template-columns: minmax(0, 1fr); }
-.mv-body.nopane .mv-pane { display: none; }
+.mv-body.nopane .mv-pane, .mv-pane.pane-off { display: none; }
+@container (min-width: 901px) {
+.mv-body, .mv-body.nopane { grid-template-columns: minmax(0, 1fr); }
+.mv-pane, .mv-pane.pane-off { display: grid; grid-template-columns: 1.25fr repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; top: auto; max-height: none; overflow: visible; padding: 7px; z-index: 40; }
+.mv-pane-h, .mv-pane-btn { display: none !important; }
+.mv-pane .sl { position: relative; min-width: 0; }
+.mv-pane .sl > summary { padding: 6px 22px 6px 8px; font-size: 12.5px; gap: 5px; flex-wrap: wrap; row-gap: 0; min-height: 40px; align-content: center; }
+.mv-pane .sl > summary > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mv-pane .sl-state { flex-basis: 100%; order: 3; margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; }
+.mv-pane .sl > summary::after { position: absolute; right: 9px; top: 12px; }
+.mv-pane .sl[open] > summary { border-bottom: 2px solid var(--mv-gold); }
+.mv-pane .sl[open] > .sl-inner { position: absolute; top: calc(100% + 4px); left: 0; width: max(100%, 290px); max-height: 62vh; overflow: auto; padding: 10px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 8px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); }
+.mv-pane .sl:nth-last-child(-n+3)[open] > .sl-inner { left: auto; right: 0; }
+}
 .mv-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); min-width: 0; }
 .mv [hidden] { display: none !important; }
 .tree th:first-child, .tree td:first-child { white-space: normal; max-width: 230px; min-width: 170px; }
@@ -247,6 +260,11 @@
 #sa-npp .sa-gx { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; line-height: 1.2; }
 #sa-npp .sa-gx:hover { color: var(--mv-gold); text-decoration: underline; }
 #sa-npp .mt th.sa-skh { font-weight: 500; font-size: 10.5px; min-width: 70px; max-width: 110px; background: color-mix(in srgb, var(--mv-gold) 10%, var(--color-bg)); }
+#sa-npp .mt tr.c th.sa-gopen[colspan] { background: color-mix(in srgb, var(--mv-gold) 16%, var(--color-bg)); }
+#sa-npp .mt tr.sa-sr th:first-child { position: static; min-width: 62px; max-width: 84px; width: auto; text-align: right; box-shadow: none; border-right: 0; }
+#sa-npp .mt thead tr.g th.sa-bh, #sa-npp .mt tr.c th.sa-gopen[colspan] { text-align: left; }
+#sa-npp .sa-stk, #sa-npp th.sa-gopen[colspan] .sa-gx { position: sticky; left: 322px; display: inline-block; }
+@media (max-width: 640px) { #sa-npp .sa-stk, #sa-npp th.sa-gopen[colspan] .sa-gx { left: 180px; } }
 #sa-npp .mt th.sa-gopen, #sa-npp .tree tr td.sa-gopen:not(.sa-out):not(.sa-lo) { box-shadow: inset 2px 0 0 var(--mv-gold); }
 #sa-npp .tree tr td.sa-sku { font-size: 12px; }
 #sa-npp .mt thead tr.g th.sa-bh { font-size: 12px; font-weight: 700; color: var(--color-fg); }
@@ -972,7 +990,7 @@
   const EN = {"X-Men for Boss Maverick · Sales Performance GT": "X-Men for Boss Maverick · GT Sales Performance", "Ẩn bộ lọc": "Hide filters", "Hiện bộ lọc": "Show filters", "Toàn màn hình": "Full screen", "Thoát toàn màn hình": "Exit full screen", "Xoá tất cả bộ lọc": "Clear all filters", "Tổng quan": "Overview", "Performance theo Zone": "Performance by Zone", "Performance theo SKU": "Performance by SKU", "Bộ lọc": "Filters", "Phóng to": "Expand", "Thu nhỏ": "Collapse", "Mở tới:": "Expand to:", "Tất cả": "All", "tất cả": "all", "Dữ liệu cập nhật lúc ": "Data updated ", "Ngày bán hàng": "Order date", "Cả tháng 11": "All of Nov", "Tất cả ngày": "All dates", "Miền": "Region", "Vùng": "Zone", "Giám sát (SS)": "Supervisor (SS)", "Nhà phân phối": "Distributor", "Nhân viên bán hàng": "Sales rep", "Ngành hàng": "Category", "Loại sản phẩm": "Product type", "Tháng 11/2026": "Nov 2026", "Tháng 12/2026": "Dec 2026", "T2": "Mo", "T3": "Tu", "T4": "We", "T5": "Th", "T6": "Fr", "T7": "Sa", "CN": "Su", " đã chọn": " selected", " SKU đã chọn": " SKUs selected", " ngày": " days", " mục": " items", "Còn ": "", " mục, gõ để tìm.": " more, type to search.", "Không có giá trị nào khớp.": "No matching values.", "Bỏ lọc ": "Remove filter ", "Ngành": "Category", "Loại SP": "Product type", "Ngày": "Date", "Dầu gội (Shampoo)": "Shampoo", "Tắm gội (3IN1)": "3in1 body & hair", "Khử mùi (Deodorant)": "Deodorant", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Lăn khử mùi": "Roll-on deo", "Xịt khử mùi": "Spray deo", "Khử mùi": "Deodorant", "Lăn": "Roll-on", "Xịt": "Spray", "3in1": "3in1", "EC mua": "Buying EC", "Số chai": "Pieces", "% mua lại cùng SKU": "% same-SKU repurchase", "Drop size theo loại sản phẩm": "Drop size by product type", "chai / EC": "pcs / EC", "Độ phủ": "Reach", "Bảng hiệu quả theo": "Performance table by", "Tổng": "Total", "Chai": "Pcs", "Mua lại": "Repurchase", "EC mua lại cùng SKU": "EC repurchasing same SKU", "% mua lại": "% rep.", "Gross.VNĐ và drop size theo": "Gross.VNĐ and drop size by", "Gross.VNĐ theo ngày đặt hàng": "Gross.VNĐ by order date", "Gross.VNĐ theo loại SP": "Gross.VNĐ by product type", " EC · ": " EC · ", " chai": " pcs", "Mua lại (repurchase)": "Repurchase", "Mua T11, mua lại cùng SKU T12": "Bought in Nov, same SKU again in Dec", "Mua lại cùng SKU ≥2 lần": "Same SKU ≥2x", "% EC mua T12 là khách T11": "% of Dec EC who bought in Nov", "Giá trị mua lại (T12)": "Repurchase value (Dec)", "Chai mua lại": "Repurchased pcs", "Chai / EC mua lại": "Pcs / repurchasing EC", "% trên EC mua T11": "% of Nov EC", "% trên EC mua": "% of buying EC", "Giá trị các lần mua lại": "Value of repeat purchases", "Tổng Gross.VNĐ của nhóm này": "Total Gross.VNĐ of this group", "Giá trị": "Value", "Chai/EC": "Pcs/EC", "Chi tiết EC": "EC detail", "Mã KH": "Customer code", "Loại EC": "EC class", "Lần mua": "Purchases", "Lần đầu": "First", "Gần nhất": "Latest", "T11 và T12": "Nov & Dec", "≥2 lần": "≥2 times", "Theo SKU": "By SKU", "Loại": "Type", "Gross.VNĐ T11": "Gross.VNĐ Nov", "Gross.VNĐ T12": "Gross.VNĐ Dec", "Gross.VNĐ Tổng": "Gross.VNĐ Total", "T11": "Nov", "T12": "Dec", "EC mới": "New EC", "EC mua lại": "Returning EC", "Mua lần đầu": "First purchase", "Mua lại cùng SKU": "Same-SKU rep.", "Mua T11": "Bought Nov", "Mở mới T12": "New in Dec", "EC T11 mua lại T12": "Nov EC back in Dec", "Mua lại cùng SKU T11→T12": "Same SKU Nov→Dec", "Bao phủ T12": "Cov. Dec", "Bao phủ YTD": "Cov. YTD", "Drop size theo loại": "Drop size by type", "Zone theo nhóm hàng": "Zone by product group", "Drop size": "Drop size", "% ML": "% Rep.", "Zone / NPP / NVBH": "Zone / Dist. / Rep", "Gross.VNĐ T11 ": "Gross.VNĐ Nov", "Tổng Gross.VNĐ": "Total Gross.VNĐ", "theo Zone → NPP → NVBH": "by Zone → Distributor → Sales rep", "Zone → NPP → NVBH": "Zone → Distributor → Sales rep", "Bấm để xem SKU này theo Zone → NPP → NVBH": "Click to see this SKU by Zone → Distributor → Sales rep", "Đang tải…": "Loading…", "Không tải được bảng này.": "Couldn't load this table.", "Không tải được biểu đồ này.": "Couldn't load this chart.", "Không tải được phần này.": "Couldn't load this section.", "Không tải được dữ liệu.": "Couldn't load the data.", "Lỗi": "Error", "Không có hoá đơn nào trong bộ lọc này.": "No invoices match these filters.", "Không có dữ liệu trong bộ lọc này.": "No data for these filters.", "Không có EC nào khớp.": "No matching EC.", "Mở ": "Expand ", "Đóng ": "Collapse ", "Phóng to khung này": "Expand this panel", "Thu nhỏ khung này": "Collapse this panel", "Cuộn bảng sang trái": "Scroll table left", "Cuộn bảng sang phải": "Scroll table right", "Cỡ chữ bảng": "Table text size", "Phóng to chữ": "Larger text", "Thu nhỏ chữ": "Smaller text", "Chỉ số": "Metric", "Chỉ số chính": "Key metrics", "Trang": "Pages", "Tìm EC": "Search EC", "Tìm NPP": "Search distributor", "Tìm giám sát": "Search supervisor", "Tìm nhà phân phối": "Search distributor", "Tìm nhân viên bán hàng": "Search sales rep", "Tìm tên hoặc mã EC": "Search EC name or code", "Tìm tên hoặc mã NVBH": "Search sales rep name or code", "Gross.VNĐ và drop size theo cấp đang xem": "Gross.VNĐ and drop size at the current level", "Gross.VNĐ và drop size": "Gross.VNĐ and drop size", "Gross.VNĐ theo ngày": "Gross.VNĐ by date", "Ngôn ngữ": "Language"};
   let LANG = 'vi';
   try { if (localStorage.getItem('mv-lang') === 'en') LANG = 'en'; } catch (e) { /* storage unavailable */ }
-  Object.assign(EN, { 'Hết': 'Out', 'Hết tồn': 'Out of stock', ' NPP hết tồn': ' distributors out', 'Tồn (tr)': 'Stock (m)', 'Ngày tồn': 'Days of stock', 'Nhóm hết tồn': 'Groups out', 'Tổng brand': 'Brand total', 'Xem tồn theo SKU': 'Show stock by SKU', 'Thu gọn SKU': 'Hide SKUs', 'Zone / NPP': 'Zone / Distributor', 'Dầu gội chai': 'Bottle shampoo', 'Dầu gội gói': 'Sachet shampoo', 'Tắm gội 2in1/3in1': '2in1/3in1 body & hair', 'Sữa tắm': 'Shower gel', 'Nước hoa': 'Fragrance', 'Sữa rửa mặt': 'Face wash', 'Tạo kiểu tóc': 'Hair styling', 'Dưới 1 thùng': 'Under 1 case', 'nhóm': 'groups' });
+  Object.assign(EN, { 'Hết': 'Out', 'Hết tồn': 'Out of stock', ' NPP hết tồn': ' distributors out', 'Tồn (tr)': 'Stock (m)', 'Ngày tồn': 'Days of stock', 'Nhóm hết tồn': 'Groups out', 'Tổng brand': 'Brand total', 'Tổng nhóm': 'Group total', 'Xem tồn theo SKU': 'Show stock by SKU', 'Thu gọn SKU': 'Hide SKUs', 'Zone / NPP': 'Zone / Distributor', 'Dầu gội chai': 'Bottle shampoo', 'Dầu gội gói': 'Sachet shampoo', 'Tắm gội 2in1/3in1': '2in1/3in1 body & hair', 'Sữa tắm': 'Shower gel', 'Nước hoa': 'Fragrance', 'Sữa rửa mặt': 'Face wash', 'Tạo kiểu tóc': 'Hair styling', 'Dưới 1 thùng': 'Under 1 case', 'nhóm': 'groups' });
   const T = (x) => (LANG === 'en' && typeof x === 'string' && Object.prototype.hasOwnProperty.call(EN, x) ? EN[x] : x);
   const nfx = (o) => { const f = { vi: new Intl.NumberFormat('vi-VN', o), en: new Intl.NumberFormat('en-US', o) }; return { format: (v) => f[LANG].format(v) }; };
   const nf0 = nfx({ maximumFractionDigits: 0 });
@@ -1980,8 +1998,18 @@ dash.calc('skus', {
     syncFs();
   });
 
+  // ---- filter bar: on desktop a row of dropdowns under the header
+  document.querySelectorAll('#slicers').forEach((p) => {
+    const nav = p.closest('.mv') && p.closest('.mv').querySelector('.mv-tabs');
+    if (nav) nav.before(p);
+    const bar = () => getComputedStyle(p).display === 'grid';
+    if (bar()) p.querySelectorAll('.sl[open]').forEach((d) => { d.open = false; });
+    p.querySelectorAll('.sl').forEach((d) => d.addEventListener('toggle', () => { if (d.open && bar()) p.querySelectorAll('.sl[open]').forEach((o) => { if (o !== d) o.open = false; }); }));
+    document.addEventListener('pointerdown', (e) => { if (bar()) p.querySelectorAll('.sl[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+  });
   // ---- filter pane toggle
   const setPane = (open) => {
+    document.querySelectorAll('#slicers').forEach((p) => p.classList.toggle('pane-off', !open));
     document.querySelectorAll('#mv-body').forEach((b) => b.classList.toggle('nopane', !open));
     document.querySelectorAll('#mv-pane-toggle').forEach((b) => b.setAttribute('aria-expanded', String(open)));
     document.querySelectorAll('#mv-pane-toggle .pt-hide').forEach((s) => { s.hidden = !open; });
@@ -2543,24 +2571,27 @@ dash.calc('skus', {
   };
   dash.draw('sa-head', (th) => {
     const br = saBr();
-    const g = el('tr', 'g'), c = el('tr', 'c');
-    const h = (t, cls, span) => { const e = el('th', cls || null, t); if (span) e.colSpan = span; return e; };
+    const g = el('tr', 'g'), c = el('tr', 'c'), sr = el('tr', 'c sa-sr');
+    const three = [...saOpenG].some((k) => saSk(k).length);
+    const h = (t, cls, span, rs) => { const e = el('th', cls || null, t); if (span) e.colSpan = span; if (rs && three) e.rowSpan = 2; return e; };
     g.append(h(''), h(T('Tổng'), 'gb', 3));
-    const nm = h(T('Zone / NPP')); nm.dataset.field = 'name';
-    c.append(nm, h(T('Tồn (tr)'), 'gb'), h(T('Ngày tồn')), h(T('Nhóm hết tồn')));
+    const nm = h(T('Zone / NPP'), null, 0, 1); nm.dataset.field = 'name';
+    c.append(nm, h(T('Tồn (tr)'), 'gb', 0, 1), h(T('Ngày tồn'), null, 0, 1), h(T('Nhóm hết tồn'), null, 0, 1));
     for (const [b, gs] of br) {
-      g.append(h(b, 'gb sa-bh', gs.reduce((a, x) => a + 1 + saSk(b + '|' + x).length, 1)));
-      c.append(h(T('Tổng brand'), 'gb sa-bt'));
+      const bh = h(null, 'gb sa-bh', gs.reduce((a, x) => a + 1 + saSk(b + '|' + x).length, 1)); bh.append(el('span', 'sa-stk', b)); g.append(bh);
+      c.append(h(T('Tổng brand'), 'gb sa-bt', 0, 1));
       for (const x of gs) {
-        const k = b + '|' + x, op = saOpenG.has(k), e = el('th', 'sa-gh' + (op ? ' sa-gopen' : ''));
+        const k = b + '|' + x, sk = saSk(k), op = saOpenG.has(k);
+        const e = el('th', 'sa-gh' + (op ? ' sa-gopen' : ''));
+        if (sk.length) e.colSpan = sk.length + 1; else if (three) e.rowSpan = 2;
         const bt = el('button', 'sa-gx', (op ? '▾ ' : '▸ ') + T(x)); bt.type = 'button';
         bt.setAttribute('aria-expanded', String(op)); bt.title = op ? T('Thu gọn SKU') : T('Xem tồn theo SKU');
         bt.addEventListener('click', () => { if (saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body'); dash.draw('sa-foot'); });
         e.append(bt); c.append(e);
-        for (const [, sn] of saSk(k)) c.append(h(skn(sn), 'sa-gh sa-skh'));
+        if (sk.length) { sr.append(h(T('Tổng nhóm'), 'sa-gh sa-gopen')); for (const [, sn] of sk) sr.append(h(skn(sn), 'sa-gh sa-skh')); }
       }
     }
-    th.replaceChildren(g, c);
+    th.replaceChildren(...(three ? [g, c, sr] : [g, c]));
   });
   dash.draw('sa-body', (tb) => { dash.draw('sa-head'); drawTree(tb, 'stockall', SACOLS, 4 + saBr().reduce((a, [, gs]) => a + gs.length + 1, 0), 'satree'); });
   dash.draw('sa-foot', (tf) => drawFoot(tf, SACOLS, 'satree'));
