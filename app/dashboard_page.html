@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204001852">
+<meta name="mv-version" content="20261204002844">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1101,6 +1101,10 @@ dash.calc('stocktree', {
         out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, zone, ...node(nr) });
       }
     }
+    // Totals = sum of the rounded NPP figures, so every Zone and the grand total add up to what the NPP rows show.
+    const rk = ['value_m', ...SG.map(([g]) => 'gv_' + g)], rd = (k, v) => (k === 'value_m' ? mv.r1(v) : Math.round(v / 1e5) * 1e5);
+    for (const x of out) if (x.level === 2) for (const k of rk) x[k] = rd(k, x[k]);
+    for (const x of out) if (x.level < 2) for (const k of rk) x[k] = rd(k, d3.sum(out, (y) => (y.level === 2 && (!x.level || y.parent === x.key) ? y[k] : 0)));
     return out;
   }
 });
@@ -1984,7 +1988,7 @@ dash.calc('skus', {
     const out = [td(nf1.format(x.value_m), 'gb'), td(x.doh == null ? '–' : nf0.format(x.doh)), (() => { const c = td(null, x.need ? 'nz' : 'zero'); if (x.level === 2 && x.need) { const p = el('span', 'pill-bad', nf0.format(x.need) + ' ' + T('nhóm')); p.title = T('Cần nhập'); c.append(p); } else if (x.level !== 2 && x.npp_need) c.append(el('span', 'pill-bad', nf0.format(x.npp_need) + T(' NPP'))); else c.textContent = '–'; return c; })()];
     mv.STOCK_GROUPS.forEach(([g], i) => {
       const v = x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, i ? 'nz' : 'gb nz');
-      c.append(document.createTextNode(v > 0 ? nf1.format(v / 1e6) : (has ? '0' : '–')));
+      c.append(document.createTextNode(v ? nf1.format(v / 1e6) : (has ? '0' : '–')));
       if (!(v > 0)) c.classList.add('zero');
       if (x.level === 2 && x['gs_' + g]) c.title = x['gs_' + g];
       if (x.level === 2 && n) { const dot = el('span', 'need'); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', T('Cần nhập')); c.title = T('Cần nhập') + (x['gs_' + g] ? ' · ' + T('còn ') + x['gs_' + g] : ''); c.append(dot); }
@@ -2577,7 +2581,7 @@ dash.calc('skus', {
       const th = !!tr.parentNode && tr.parentNode.tagName === 'THEAD', r = []; let k = 0;
       const skip = () => { while (occ[k] > 0) { occ[k]--; r.push('<c/>'); k++; } };
       if (lv) { const l = tr.querySelector('.lvl'); r.push(l ? cell(l.textContent, 0) : cell(th && !out.length ? (document.querySelector('.mv-en') ? 'Level' : 'Cấp') : '', 1)); }
-      for (const c of tr.cells) { skip(); const l = !th && c.querySelector('.lvl'); r.push(cell((th || c.querySelector('.l-vi') ? c.innerText : l ? l.nextSibling.textContent : c.textContent) || '', th, c.dataset.v)); for (let i = 0; i < c.colSpan; i++) { if (i) r.push('<c/>'); if (c.rowSpan > 1) occ[k] = c.rowSpan - 1; k++; } }
+      for (const c of tr.cells) { skip(); const l = !th && c.querySelector('.lvl'); r.push(cell((th || c.querySelector('.l-vi') ? c.innerText : l ? l.nextSibling.textContent : c.querySelector('.needz,.need') ? c.firstChild.textContent : c.textContent) || '', th, c.dataset.v)); for (let i = 0; i < c.colSpan; i++) { if (i) r.push('<c/>'); if (c.rowSpan > 1) occ[k] = c.rowSpan - 1; k++; } }
       skip(); out.push(r);
     }
     return out;
