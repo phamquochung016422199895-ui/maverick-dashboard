@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261204000807">
+<meta name="mv-version" content="20261204001331">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1117,19 +1117,19 @@ dash.loader('focus', {
 
 dash.calc('focustree', {
   inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → NPP → NVBH',
-  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (Gross.VNĐ Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH), ps_mv / ps_dg = số EC Perfect Store đã mua Maverick / dầu gội chai T12, ps_any = đã mua ít nhất 1 trong 2; ps_nmv / ps_ndg = EC Perfect Store chưa mua Maverick / DG chai T12; ps_none = chưa mua cả hai; ps_open = ps_none / ps. Lọc theo Miền, Zone, SS, NPP, NVBH.',
+  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (Gross.VNĐ Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH). ps_nmv = Perfect Store chưa mua Maverick T12; ps_ndg = Perfect Store nằm trong mục tiêu bán thêm DG chai (cột R = 1) mà chưa mua DG chai T12; ps_none = cả hai; ps_opp = ít nhất một; ps_open = ps_opp / ps. Lọc theo Miền, Zone, SS, NPP, NVBH.',
   fn: (focus) => {
     const rows = mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
     const node = (rs) => {
-      const o = { mv_t: 0, mv_c: 0, mv_r: 0, dg_t: 0, dg_c: 0, dg_r: 0, ps: 0, ps_mv: 0, ps_dg: 0, ps_any: 0 };
+      const o = { mv_t: 0, mv_c: 0, mv_r: 0, dg_t: 0, dg_c: 0, dg_r: 0, ps: 0, ps_nmv: 0, ps_ndg: 0, ps_none: 0, ps_opp: 0 };
       for (const r of rs) {
         if (r.t_mv) { o.mv_t++; if (r.mv > 0) o.mv_c++; if (r.mv >= 700000) o.mv_r++; }
         if (r.t_dg) { o.dg_t++; if (r.dg > 0) o.dg_c++; if (r.dg >= 250000) o.dg_r++; }
-        if (r.perfect) { o.ps++; if (r.mv > 0) o.ps_mv++; if (r.dg > 0) o.ps_dg++; if (r.mv > 0 || r.dg > 0) o.ps_any++; }
+        if (r.perfect) { o.ps++; const nm = !(r.mv > 0), nd = r.t_dg && !(r.dg > 0); if (nm) o.ps_nmv++; if (nd) o.ps_ndg++; if (nm && nd) o.ps_none++; if (nm || nd) o.ps_opp++; }
       }
       o.mv_l = o.mv_t - o.mv_c; o.dg_l = o.dg_t - o.dg_c;
       o.mv_rate = o.mv_t ? o.mv_c / o.mv_t : null; o.dg_rate = o.dg_t ? o.dg_c / o.dg_t : null;
-      o.ps_nmv = o.ps - o.ps_mv; o.ps_ndg = o.ps - o.ps_dg; o.ps_none = o.ps - o.ps_any; o.ps_open = o.ps ? o.ps_none / o.ps : null;
+      o.ps_open = o.ps ? o.ps_opp / o.ps : null;
       o.revenue = o.mv_t + o.dg_t + o.ps / 1e6;
       return o;
     };
