@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205003651">
+<meta name="mv-version" content="20261205004226">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -227,6 +227,9 @@
 .mv-body, .mv-body.nopane { grid-template-columns: minmax(0, 1fr); }
 .mv-pane, .mv-pane.pane-off { display: grid; grid-template-columns: auto 1.25fr repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; top: auto; max-height: none; overflow: visible; padding: 7px; z-index: 40; background: color-mix(in srgb, var(--mv-gold) 9%, var(--color-bg)); border-color: color-mix(in srgb, var(--mv-gold) 40%, var(--color-border-line)); }
 .mv-pane-btn { display: none !important; }
+.mv-pane, .mv-pane.pane-off { position: sticky; top: 0; z-index: 41; box-shadow: 0 6px 12px -10px rgba(0,0,0,0.4); }
+.mv-tabs { top: var(--mv-ph, 0px); }
+.mv-fab { display: none !important; }
 .mv-pane-h { flex-direction: column; justify-content: center; gap: 2px; padding: 0 8px 0 4px; color: var(--mv-gold); font-size: 11px; letter-spacing: 0.08em; }
 .mv-pane-h::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--mv-funnel) center / contain no-repeat; mask: var(--mv-funnel) center / contain no-repeat; }
 .mv-pane .sl { background: var(--color-bg); border: 1px solid color-mix(in srgb, var(--mv-gold) 45%, var(--color-border-line)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07); transition: border-color 0.15s, background 0.15s; }
@@ -264,37 +267,41 @@
 .tree tr.l4 td, .tree tr.l4 td:first-child { background: #fff; }
 .tree tr.l4 td:first-child { padding-left: 36px; }
 @media (prefers-color-scheme: dark) { .tree tr.l4 td, .tree tr.l4 td:first-child { background: var(--color-bg); } }
-#sa-npp .mt th:first-child, #sa-npp .mt td:first-child { min-width: 300px; max-width: 340px; white-space: normal; }
-#sa-npp .mt th.sa-gh { white-space: normal; min-width: 62px; max-width: 84px; line-height: 1.2; font-size: 11px; }
-#sa-npp .sa-gx { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; line-height: 1.2; }
-#sa-npp .sa-gx:hover { color: var(--mv-gold); text-decoration: underline; }
-#sa-npp .mt th.sa-skh { font-weight: 500; font-size: 10.5px; min-width: 70px; max-width: 110px; background: color-mix(in srgb, var(--mv-gold) 10%, var(--color-bg)); }
-#sa-npp .mt tr.c th.sa-gopen[colspan] { background: color-mix(in srgb, var(--mv-gold) 16%, var(--color-bg)); }
-#sa-npp .mt tr.sa-sr th:first-child { position: static; min-width: 62px; max-width: 84px; width: auto; text-align: right; box-shadow: none; border-right: 0; }
-#sa-npp .mt thead tr.g th.sa-bh, #sa-npp .mt tr.c th.sa-gopen[colspan] { text-align: left; }
-#sa-npp .sa-stk, #sa-npp th.sa-gopen[colspan] .sa-gx { position: sticky; left: 322px; display: inline-block; }
-@media (max-width: 640px) { #sa-npp .sa-stk, #sa-npp th.sa-gopen[colspan] .sa-gx { left: 180px; } }
-#sa-npp .mt th.sa-gopen, #sa-npp .tree tr td.sa-gopen:not(.sa-out):not(.sa-lo) { box-shadow: inset 2px 0 0 var(--mv-gold); }
-#sa-npp .tree tr td.sa-sku { font-size: 12px; }
-#sa-npp .mt thead tr.g th.sa-bh { font-size: 12px; font-weight: 700; color: var(--color-fg); }
-#sa-npp .tree tr.l2 td { background: #fff; }
-#sa-npp .tree tr.l1 td.sa-bt, #sa-npp tfoot td.sa-bt { font-weight: 700; }
-#sa-npp .tree tr.l2 td.sa-bt { font-weight: 600; background: color-mix(in srgb, var(--mv-gold) 5%, #fff); }
-#sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 16%, #fff); color: var(--color-bad); font-weight: 700; text-align: center; }
-#sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 16%, #fff); color: color-mix(in srgb, var(--color-warn) 75%, var(--color-fg)); font-weight: 600; }
-@media (prefers-color-scheme: dark) { #sa-npp .tree tr.l2 td { background: var(--color-bg); } #sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 22%, var(--color-bg)); } #sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 20%, var(--color-bg)); } #sa-npp .tree tr.l2 td.sa-bt { background: color-mix(in srgb, var(--mv-gold) 6%, var(--color-bg)); } }
-#sa-npp .tree td:first-child, #focus-sum .tree td:first-child { display: table-cell; }
+.sa-npp .mt th:first-child, .sa-npp .mt td:first-child { min-width: 300px; max-width: 340px; white-space: normal; }
+.sa-npp .mt th.sa-gh { white-space: normal; min-width: 62px; max-width: 84px; line-height: 1.2; font-size: 11px; }
+.sa-npp .sa-gx { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; line-height: 1.2; }
+.sa-npp .sa-gx:hover { color: var(--mv-gold); text-decoration: underline; }
+.sa-npp .mt th.sa-skh { font-weight: 500; font-size: 10.5px; min-width: 70px; max-width: 110px; background: color-mix(in srgb, var(--mv-gold) 10%, var(--color-bg)); }
+.sa-npp .mt tr.c th.sa-gopen[colspan] { background: color-mix(in srgb, var(--mv-gold) 16%, var(--color-bg)); }
+.sa-npp .mt tr.sa-sr th:first-child { position: static; min-width: 62px; max-width: 84px; width: auto; text-align: right; box-shadow: none; border-right: 0; }
+.sa-npp .mt thead tr.g th.sa-bh, .sa-npp .mt tr.c th.sa-gopen[colspan] { text-align: left; }
+.sa-npp .sa-stk, .sa-npp th.sa-gopen[colspan] .sa-gx { position: sticky; left: 322px; display: inline-block; }
+@media (max-width: 640px) { .sa-npp .sa-stk, .sa-npp th.sa-gopen[colspan] .sa-gx { left: 180px; } }
+.sa-npp .mt th.sa-gopen, .sa-npp .tree tr td.sa-gopen:not(.sa-out):not(.sa-lo) { box-shadow: inset 2px 0 0 var(--mv-gold); }
+.sa-npp .tree tr td.sa-sku { font-size: 12px; }
+.sa-npp .mt thead tr.g th.sa-bh { font-size: 12px; font-weight: 700; color: var(--color-fg); }
+.sa-npp .tree tr.l2 td { background: #fff; }
+.sa-npp .tree tr.l1 td.sa-bt, .sa-npp tfoot td.sa-bt { font-weight: 700; }
+.sa-npp .tree tr.l2 td.sa-bt { font-weight: 600; background: color-mix(in srgb, var(--mv-gold) 5%, #fff); }
+.sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 16%, #fff); color: var(--color-bad); font-weight: 700; text-align: center; }
+.sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 16%, #fff); color: color-mix(in srgb, var(--color-warn) 75%, var(--color-fg)); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .sa-npp .tree tr.l2 td { background: var(--color-bg); } .sa-npp .tree tr td.sa-out { background: color-mix(in srgb, var(--color-bad) 22%, var(--color-bg)); } .sa-npp .tree tr td.sa-lo { background: color-mix(in srgb, var(--color-warn) 20%, var(--color-bg)); } .sa-npp .tree tr.l2 td.sa-bt { background: color-mix(in srgb, var(--mv-gold) 6%, var(--color-bg)); } }
+.sa-npp .tree td:first-child, #focus-sum .tree td:first-child { display: table-cell; }
 #focus-sum .tree td:first-child .tg { margin-right: 6px; vertical-align: -2px; }
-#sa-npp .tree td:first-child .tg { margin-right: 6px; vertical-align: -2px; }
-@media (max-width: 640px) { #sa-npp .mt th:first-child, #sa-npp .mt td:first-child { min-width: 170px; max-width: none; width: auto; } }
-#sa-npp .mt th.sa-bc { background: color-mix(in srgb, var(--bc) 18%, var(--color-bg)); }
-#sa-npp .mt thead tr.g th.sa-bc { background: var(--bc); color: #fff; }
-#sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 6%, #fff); }
-#sa-npp .tree tr.l2 td.sa-bt.sa-bc:not(.sa-out):not(.sa-lo), #sa-npp .tree tr.l1 td.sa-bt.sa-bc { background: color-mix(in srgb, var(--bc) 14%, #fff); }
-#sa-npp .mt th.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 34%, var(--color-bg)); }
-#sa-npp .tree tr.l2 td.sa-bc.sa-alt:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 15%, #fff); }
-#sa-npp .tree tr.l1 td.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); }
-@media (prefers-color-scheme: dark) { #sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); } }
+.sa-npp .tree td:first-child .tg { margin-right: 6px; vertical-align: -2px; }
+@media (max-width: 640px) { .sa-npp .mt th:first-child, .sa-npp .mt td:first-child { min-width: 170px; max-width: none; width: auto; } }
+.sa-npp .mt th.sa-bc { background: color-mix(in srgb, var(--bc) 18%, var(--color-bg)); }
+.sa-npp .mt thead tr.g th.sa-bc { background: var(--bc); color: #fff; }
+.sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 6%, #fff); }
+.sa-npp .tree tr.l2 td.sa-bt.sa-bc:not(.sa-out):not(.sa-lo), .sa-npp .tree tr.l1 td.sa-bt.sa-bc { background: color-mix(in srgb, var(--bc) 14%, #fff); }
+.sa-npp .mt th.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 34%, var(--color-bg)); }
+.sa-npp .tree tr.l2 td.sa-bc.sa-alt:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 15%, #fff); }
+.sa-npp .tree tr.l1 td.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); }
+@media (prefers-color-scheme: dark) { .sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); } }
+.mv-fab { position: fixed; right: 14px; bottom: 18px; z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--mv-gold); background: #17171a; color: var(--mv-gold); box-shadow: 0 4px 14px rgba(0,0,0,0.3); display: grid; place-items: center; cursor: pointer; }
+.mv-fab[hidden] { display: none; }
+@media (max-width: 900px) { .mv-pane { position: static; max-height: none; } }
+.mv-fab svg { width: 22px; height: 22px; }
 .sa-low { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 10%, transparent); }
 .tree tr.l4 td:first-child { padding-left: 34px; }
 .tree tr.l5 td:first-child { padding-left: 44px; }
@@ -476,7 +483,7 @@
     <button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button>
     
     <button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button>
-    <button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho Male</span><span class="l-en">Male Stock</span><sup class="mv-new">NEW</sup></button><button type="button" class="mv-tab" role="tab" data-page="stockfe" aria-selected="false"><span class="l-vi">Tồn kho Female</span><span class="l-en">Female Stock</span><sup class="mv-new">NEW</sup></button><button type="button" class="mv-tab" role="tab" data-page="stockfo" aria-selected="false"><span class="l-vi">Tồn kho Food</span><span class="l-en">Food Stock</span><sup class="mv-new">NEW</sup></button>
+    <button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho NPP</span><span class="l-en">Distributor Stock</span><sup class="mv-new">NEW</sup></button>
   </nav>
   <div class="mv-active" aria-live="polite" data-draw="active"></div>
 
@@ -888,10 +895,10 @@
         <div class="kpi"><span class="kpi-l"><span class="l-vi">NPP có nhóm hết tồn</span><span class="l-en">Distributors with a stock-out</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="sa-k-need"></span></div>
         <div class="kpi"><span class="kpi-l"><span class="l-vi">Lượt NPP × nhóm hết tồn</span><span class="l-en">Distributor × group stock-outs</span></span><span class="kpi-v dash-skeleton kpi-bad" data-draw="sa-k-out"></span></div>
       </section>
-      <section class="vis" id="sa-npp">
+      <section class="vis sa-npp" id="sa-npp" data-k="stockall">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
-          <h2><span class="l-vi">Tồn kho NPP theo Brand và nhóm sản phẩm (triệu đồng)</span><span class="l-en">Distributor stock by brand and product group (VND m)</span><span data-draw="sa-bz"></span> <span class="mv-chip" data-draw="sa-sync"></span></h2>
-          <div class="seg" id="sa-f" role="group" aria-label="Lọc NPP" data-en-aria-label="Distributor filter">
+          <h2><span class="l-vi">Tồn kho NPP Male (X-Men, X-Men for Boss) theo Brand và nhóm sản phẩm (triệu đồng)</span><span class="l-en">Male distributor stock (X-Men, X-Men for Boss) by brand and product group (VND m)</span> <span class="mv-chip" data-draw="sa-sync"></span></h2>
+          <div class="seg sa-f" role="group" aria-label="Lọc NPP" data-en-aria-label="Distributor filter">
             <button type="button" data-f="all" aria-pressed="true"><span class="l-vi">Tất cả NPP</span><span class="l-en">All distributors</span></button>
             <button type="button" data-f="need" aria-pressed="false"><span class="l-vi">NPP có nhóm hết tồn</span><span class="l-en">With a stock-out</span></button>
           </div>
@@ -1211,21 +1218,21 @@ dash.loader('stockall', {
   }
 });
 
-dash.calc('satree', {
+for (const [CK, BZ0] of [['satree', 'Male'], ['satree_fe', 'Female'], ['satree_fo', 'Food']]) dash.calc(CK, {
   inputs: ['stockall'], title: 'Tồn kho NPP theo Zone → NPP, cột theo Brand → nhóm sản phẩm',
   description: 'value_m = giá trị tồn có thể bán (triệu đồng, số lượng × giá mua lẻ có VAT theo file Item). Cột bv_<brand> = tồn của brand; v_<brand>|<nhóm> = tồn của nhóm; s_<brand>|<nhóm>|<hương> = tồn theo hương. Ở NPP, một nhóm "hết tồn" khi giá trị tồn ≤ 0 (NPP không có dòng tồn nào của nhóm chỉ tính là hết khi nhóm đó có ở ≥ 50% NPP); "dưới 1 thùng" khi còn tồn nhưng < 1 thùng mà NPP có bán nhóm đó trong 90 ngày. o_<brand>|<nhóm> = số NPP hết tồn nhóm đó (ở Zone, Tổng) hoặc 1/0 (ở NPP); l_ = dưới 1 thùng. out0 = tổng số lượt NPP × nhóm hết tồn; npp_need = số NPP có ít nhất 1 nhóm hết tồn. doh = Σ(ngày tồn × bán/ngày) / Σ bán/ngày.',
   fn: (st0) => {
-    const s = mv.sel(dash.params()), bz = dash.params().biz || 'Male';
+    const s = mv.sel(dash.params()), bz = BZ0;
     const st = st0.filter((r) => (r.biz || 'Male') === bz);
     const rows = st.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
     const GO = ['Dầu gội chai', 'Dầu gội gói', 'Tắm gội 2in1/3in1', 'Sữa tắm', 'Lăn khử mùi', 'Sáp khử mùi', 'Xịt khử mùi', 'Nước hoa', 'Sữa rửa mặt', 'Tạo kiểu tóc', 'Dung dịch vệ sinh'];
     const go = (g) => { const i = bz === 'Male' ? GO.indexOf(g) : -1; return i < 0 ? 99 : i; };
     const BR = d3.groups(st, (r) => r.brand).map(([b, rs]) => { const gv = d3.rollup(rs, (x) => d3.sum(x, (r) => r.val || 0), (r) => r.group); return [b, [...gv.keys()].sort((a, c) => go(a) - go(c) || gv.get(c) - gv.get(a)), d3.sum(rs, (r) => r.val || 0)]; }).sort((a, b) => b[2] - a[2]).map(([b, g]) => [b, g]);
-    mv.SA_BRANDS = BR;
+    (mv.SA = mv.SA || {})[bz] = [BR];
     const SK = {};
     const vk = (r) => r.brand + '|' + r.group + '|' + (r.variant || 'Khác');
     for (const [k, rs] of d3.group(st, (r) => r.brand + '|' + r.group)) SK[k] = d3.groups(rs, vk).map(([c, xs]) => [c, xs[0].variant || 'Khác', d3.sum(xs, (r) => r.val || 0)]).sort((a, b) => b[2] - a[2]).map(([c, n]) => [c, n]);
-    mv.SA_SKUS = SK;
+    mv.SA[bz][1] = SK;
     const skus = Object.values(SK).flat().map(([c]) => c);
     const NN = new Set(st.map((r) => r.npp_code)).size, CORE = new Set();
     for (const [k, rs] of d3.group(st, (r) => r.brand + '|' + r.group)) if (new Set(rs.map((r) => r.npp_code)).size >= NN / 2) CORE.add(k);
@@ -1563,9 +1570,21 @@ dash.calc('skus', {
   const inv = () => dash.data('inv');
   let sortKey = 'revenue', sortDir = -1, lastDate = null;
   const LVNAME = ['', 'Zone', 'NPP', 'NVBH'];
-  const openSets = { ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set(), stock: new Set(), stockreg: new Set(), stockall: new Set(), focus: new Set() };
-  const LVN = { stockall: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
-  const BODY = { ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', focus: 'focus-body' };
+  const openSets = { ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set(), stock: new Set(), stockreg: new Set(), stockall: new Set(), stockfe: new Set(), stockfo: new Set(), focus: new Set() };
+  const LVN = { stockall: ['', 'Zone', 'NPP'], stockfe: ['', 'Zone', 'NPP'], stockfo: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
+  const BODY = { ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', stockfe: 'sa-body-fe', stockfo: 'sa-body-fo', focus: 'focus-body' };
+  document.querySelectorAll('#sa-npp').forEach((t) => {
+    let prev = t;
+    for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]) {
+      const c = t.cloneNode(true); c.id = 'sa-npp-' + sf; c.dataset.k = 'stock' + sf;
+      c.querySelectorAll('[data-draw^="sa-"]').forEach((e) => { if (/^sa-(head|body|foot)$/.test(e.dataset.draw)) e.dataset.draw += '-' + sf; });
+      c.querySelectorAll('[data-open]').forEach((e) => { e.dataset.open = 'stock' + sf; });
+      c.querySelectorAll('[data-source="satree"]').forEach((e) => { e.dataset.source = 'satree_' + sf; });
+      c.querySelector('h2 .l-vi').textContent = 'Tồn kho NPP ' + nm + ' theo Brand và nhóm sản phẩm (triệu đồng)';
+      c.querySelector('h2 .l-en').textContent = en + ' distributor stock by brand and product group (VND m)';
+      prev.after(c); prev = c;
+    }
+  });
   // Click a column title to sort high → low, click again for low → high (the Overview matrix keeps its own sort).
   const SORT = {};
   const srt = (name, list) => {
@@ -2050,13 +2069,20 @@ dash.calc('skus', {
   try { const v = localStorage.getItem('mv-pane2'); if (v != null) paneOpen = v === '1'; } catch (e) { /* default closed */ }
   setPane(paneOpen);
   document.querySelectorAll('#mv-pane-toggle').forEach((b) => b.addEventListener('click', () => { paneOpen = !paneOpen; setPane(paneOpen); }));
+  document.querySelectorAll('#slicers').forEach((p) => {
+    const root = p.closest('.mv') || document.body;
+    new ResizeObserver(() => root.style.setProperty('--mv-ph', (getComputedStyle(p).position === 'sticky' ? p.offsetHeight : 0) + 'px')).observe(p);
+    const f = el('button', 'mv-fab'); f.type = 'button'; f.hidden = true; f.setAttribute('aria-label', T('Bộ lọc'));
+    f.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    f.addEventListener('click', () => { paneOpen = true; setPane(true); p.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    root.append(f);
+    addEventListener('scroll', () => { f.hidden = scrollY < 500; }, { passive: true });
+  });
 
   // ---- pages (tabs)
-  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', stockfe: 'p-stockall', stockfo: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage' };
-  const BZ = { stockall: 'Male', stockfe: 'Female', stockfo: 'Food' };
+  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage' };
   const showPage = (name) => {
     if (!PAGES[name]) name = 'overview';
-    if (BZ[name] && (dash.params().biz || 'Male') !== BZ[name]) { openSets.stockall.clear(); if (mv.saReset) mv.saReset(); dash.setParams({ biz: BZ[name] }); }
     document.querySelectorAll('.mv-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.page === name)));
     document.querySelectorAll('.mv-tabs').forEach((nav) => { const at = nav.querySelector('.mv-tab[aria-selected="true"]'); if (at && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = at.offsetLeft - (nav.clientWidth - at.offsetWidth) / 2; });
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
@@ -2070,8 +2096,8 @@ dash.calc('skus', {
 
   // ---- hierarchy trees
   const treeRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
-  const SRCOF = { ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', focus: 'focustree' };
-  const MAXL = { ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2, focus: 4 };
+  const SRCOF = { ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', stockfe: 'satree_fe', stockfo: 'satree_fo', focus: 'focustree' };
+  const MAXL = { ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2, stockfe: 2, stockfo: 2, focus: 4 };
   // Drill down opens the next level everywhere; drill up closes the deepest open level; "all" opens every level.
   document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => {
     const page = b.dataset.open, rows = treeRows(SRCOF[page]), M = MAXL[page];
@@ -2564,13 +2590,15 @@ dash.calc('skus', {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
   dash.draw('stockreg-body', (tb) => drawTree(tb, 'stockreg', SRCOLS, 6, 'stockreg'));
   // ---- Tồn kho NPP (all brands)
-  let saF = 'all';
-  FILT.stockall = (x) => saF === 'all' || x.out0 > 0;
-  const saBr = () => mv.SA_BRANDS || [];
-  const saOpenG = new Set();
   const BCOL = ['#2f6fb5', '#b5472f', '#2e8b57', '#7a4fb0', '#c08a1e'];
   const bc = (e, i) => { e.classList.add('sa-bc'); e.style.setProperty('--bc', BCOL[i % BCOL.length]); return e; };
-  const saSk = (k) => (saOpenG.has(k) && mv.SA_SKUS && mv.SA_SKUS[k]) || [];
+  const SAI = [['stockall', 'Male', '', 'satree'], ['stockfe', 'Female', '-fe', 'satree_fe'], ['stockfo', 'Food', '-fo', 'satree_fo']];
+  for (const [PK, BZ, SF, SRC] of SAI) {
+  let saF = 'all';
+  FILT[PK] = (x) => saF === 'all' || x.out0 > 0;
+  const saBr = () => ((mv.SA || {})[BZ] || [])[0] || [];
+  const saOpenG = new Set();
+  const saSk = (k) => (saOpenG.has(k) && ((mv.SA || {})[BZ] || [])[1] || {})[k] || [];
   const SACOLS = (x) => {
     const n2 = x.level === 2;
     const c0 = td(nf1.format(x.value_m), 'gb');
@@ -2607,7 +2635,7 @@ dash.calc('skus', {
     });
     return out;
   };
-  dash.draw('sa-head', (th) => {
+  dash.draw('sa-head' + SF, (th) => {
     const br = saBr();
     const g = el('tr', 'g'), c = el('tr', 'c'), sr = el('tr', 'c sa-sr');
     const three = [...saOpenG].some((k) => saSk(k).length);
@@ -2624,17 +2652,24 @@ dash.calc('skus', {
         if (sk.length) e.colSpan = sk.length + 1; else if (three) e.rowSpan = 2;
         const bt = el('button', 'sa-gx', (op ? '▾ ' : '▸ ') + T(x)); bt.type = 'button';
         bt.setAttribute('aria-expanded', String(op)); bt.title = op ? T('Thu gọn hương') : T('Xem tồn theo hương');
-        bt.addEventListener('click', () => { if (saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body'); dash.draw('sa-foot'); });
+        bt.addEventListener('click', () => { if (saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body' + SF); dash.draw('sa-foot' + SF); });
         e.append(bt); c.append(e);
         if (sk.length) { sr.append(bc(h(T('Tổng nhóm'), 'sa-gh sa-gopen' + al), bi)); for (const [, sn] of sk) sr.append(bc(h(sn, 'sa-gh sa-skh' + al), bi)); }
       });
     });
     th.replaceChildren(...(three ? [g, c, sr] : [g, c]));
   });
-  dash.draw('sa-body', (tb) => { dash.data('satree'); dash.draw('sa-head'); drawTree(tb, 'stockall', SACOLS, 4 + saBr().reduce((a, [, gs]) => a + gs.length + 1, 0), 'satree'); });
-  dash.draw('sa-foot', (tf) => drawFoot(tf, SACOLS, 'satree'));
-  const saTot = () => { const d = dash.data('satree'); return d.status === 'ok' ? d.data.find((r) => r.level === 0) : null; };
-  const sak = (name, f) => dash.draw(name, (e) => { const t = saTot(); e.textContent = t ? f(t) : '—'; });
+  dash.draw('sa-body' + SF, (tb) => { dash.data(SRC); dash.draw('sa-head' + SF); drawTree(tb, PK, SACOLS, 4 + saBr().reduce((a, [, gs]) => a + gs.length + 1, 0), SRC); });
+  dash.draw('sa-foot' + SF, (tf) => drawFoot(tf, SACOLS, SRC));
+  document.querySelectorAll('.sa-npp[data-k="' + PK + '"] .sa-f').forEach((sg) => sg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    saF = b.dataset.f;
+    sg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (saF === 'need') { const d = dash.data(SRC); if (d.status === 'ok') openSets[PK] = new Set(d.data.filter((r) => r.level === 1 && r.out0 > 0).map((r) => r.key)); }
+    dash.draw('sa-body' + SF);
+  })));
+  }
+  const saAll = () => { const ds = SAI.map(([, , , c]) => dash.data(c)); if (!ds.every((d) => d.status === 'ok')) return null; const t = { value_m: 0, avg: 0, dv: 0, out0: 0 }, all = new Set(), need = new Set(); for (const d of ds) for (const r of d.data) { if (r.level === 0) { t.value_m += r.value_m; t.avg += r.avg; t.dv += r.dv; t.out0 += r.out0; } if (r.level === 2) { all.add(r.code || r.name); if (r.out0) need.add(r.code || r.name); } } t.doh = t.avg ? t.dv / t.avg : null; t.npp = all.size; t.npp_need = need.size; return t; };
+  const sak = (name, f) => dash.draw(name, (e) => { const t = saAll(); e.textContent = t ? f(t) : '—'; });
   sak('sa-k-cases', (t) => nf0.format(t.value_m));
   sak('sa-k-doh', (t) => (t.doh == null ? '–' : nf0.format(t.doh) + T(' ngày')));
   sak('sa-k-need', (t) => nf0.format(t.npp_need) + '/' + nf0.format(t.npp));
@@ -2645,14 +2680,6 @@ dash.calc('skus', {
     const t = m && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
     e.textContent = t ? T('Tồn kho cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] : '';
   });
-  mv.saReset = () => saOpenG.clear();
-  dash.draw('sa-bz', (e) => { dash.data('satree'); e.textContent = ' · ' + { Male: 'Male (X-Men, X-Men for Boss)', Female: 'Female', Food: 'Food' }[dash.params().biz || 'Male']; });
-  document.querySelectorAll('#sa-f button').forEach((b) => b.addEventListener('click', () => {
-    saF = b.dataset.f;
-    document.querySelectorAll('#sa-f button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    if (saF === 'need') { const d = dash.data('satree'); if (d.status === 'ok') openSets.stockall = new Set(d.data.filter((r) => r.level === 1 && r.out0 > 0).map((r) => r.key)); }
-    dash.draw('sa-body');
-  }));
 
   dash.draw('stockreg-foot', (tf) => drawFoot(tf, SRCOLS, 'stockreg'));
   const syncStockF = () => document.querySelectorAll('#stock-f button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === stockF)));
