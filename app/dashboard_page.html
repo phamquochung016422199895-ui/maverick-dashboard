@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205003538">
+<meta name="mv-version" content="20261205003651">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -291,6 +291,9 @@
 #sa-npp .mt thead tr.g th.sa-bc { background: var(--bc); color: #fff; }
 #sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 6%, #fff); }
 #sa-npp .tree tr.l2 td.sa-bt.sa-bc:not(.sa-out):not(.sa-lo), #sa-npp .tree tr.l1 td.sa-bt.sa-bc { background: color-mix(in srgb, var(--bc) 14%, #fff); }
+#sa-npp .mt th.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 34%, var(--color-bg)); }
+#sa-npp .tree tr.l2 td.sa-bc.sa-alt:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 15%, #fff); }
+#sa-npp .tree tr.l1 td.sa-bc.sa-alt { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); }
 @media (prefers-color-scheme: dark) { #sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); } }
 .sa-low { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 10%, transparent); }
 .tree tr.l4 td:first-child { padding-left: 34px; }
@@ -2578,7 +2581,9 @@ dash.calc('skus', {
     saBr().forEach(([b, gs], bi) => {
       const n0 = out.length;
       const cb = td(nf1.format(x['bv_' + b] || 0), 'gb sa-bt'); out.push(cb);
+      let gi = 0;
       for (const g of gs) {
+        const g0 = out.length, alt = gi++ % 2;
         const k = b + '|' + g, v = x['v_' + k] || 0, o = x['o_' + k], l = x['l_' + k];
         const c = td(null, 'nz');
         if (n2 && o) { c.textContent = T('Hết'); c.classList.add('sa-out'); c.title = T('Hết tồn') + ' · ' + T(g); }
@@ -2596,6 +2601,7 @@ dash.calc('skus', {
           else { e.append(document.createTextNode(nf1.format(sv))); if (!n2 && so) { const z = el('span', 'needz', String(so)); z.title = so + T(' NPP hết tồn'); e.append(z); } }
           out.push(e);
         }
+        if (alt) for (let i = g0; i < out.length; i++) out[i].classList.add('sa-alt');
       }
       for (let i = n0; i < out.length; i++) bc(out[i], bi);
     });
@@ -2612,16 +2618,16 @@ dash.calc('skus', {
     br.forEach(([b, gs], bi) => {
       const bh = bc(h(null, 'gb sa-bh', gs.reduce((a, x) => a + 1 + saSk(b + '|' + x).length, 1)), bi); bh.append(el('span', 'sa-stk', b)); g.append(bh);
       c.append(bc(h(T('Tổng brand'), 'gb sa-bt', 0, 1), bi));
-      for (const x of gs) {
-        const k = b + '|' + x, sk = saSk(k), op = saOpenG.has(k);
-        const e = bc(el('th', 'sa-gh' + (op ? ' sa-gopen' : '')), bi);
+      gs.forEach((x, gi) => {
+        const k = b + '|' + x, sk = saSk(k), op = saOpenG.has(k), al = gi % 2 ? ' sa-alt' : '';
+        const e = bc(el('th', 'sa-gh' + al + (op ? ' sa-gopen' : '')), bi);
         if (sk.length) e.colSpan = sk.length + 1; else if (three) e.rowSpan = 2;
         const bt = el('button', 'sa-gx', (op ? '▾ ' : '▸ ') + T(x)); bt.type = 'button';
         bt.setAttribute('aria-expanded', String(op)); bt.title = op ? T('Thu gọn hương') : T('Xem tồn theo hương');
         bt.addEventListener('click', () => { if (saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body'); dash.draw('sa-foot'); });
         e.append(bt); c.append(e);
-        if (sk.length) { sr.append(bc(h(T('Tổng nhóm'), 'sa-gh sa-gopen'), bi)); for (const [, sn] of sk) sr.append(bc(h(sn, 'sa-gh sa-skh'), bi)); }
-      }
+        if (sk.length) { sr.append(bc(h(T('Tổng nhóm'), 'sa-gh sa-gopen' + al), bi)); for (const [, sn] of sk) sr.append(bc(h(sn, 'sa-gh sa-skh' + al), bi)); }
+      });
     });
     th.replaceChildren(...(three ? [g, c, sr] : [g, c]));
   });
