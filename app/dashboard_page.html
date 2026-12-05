@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205005351">
+<meta name="mv-version" content="20261205012152">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -857,9 +857,9 @@
           </table>
         </div>
       </section>
-      <section class="vis" id="stock-npp">
+      <section class="vis sa-npp" id="stock-npp" style="--bc:#b5472f">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
-          <h2><span class="l-vi">Tồn kho Maverick theo NPP</span><span class="l-en">Maverick stock by distributor</span> <span class="mv-chip" data-draw="stock-sync"></span></h2>
+          <h2><span class="sa-bzt">MAVERICK<small>X-Men for Boss</small></span><span class="l-vi">Tồn kho Maverick theo NPP</span><span class="l-en">Maverick stock by distributor</span> <span class="mv-chip" data-draw="stock-sync"></span></h2>
           <span class="sk-pick" data-draw="stock-pick"></span>
           <div class="seg" id="stock-f" role="group" aria-label="Lọc NPP" data-en-aria-label="Distributor filter">
             <button type="button" data-f="all" aria-pressed="true"><span class="l-vi">Tất cả NPP</span><span class="l-en">All distributors</span></button>
@@ -874,16 +874,16 @@
               <tr class="g">
                 <th></th>
                 <th colspan="3" class="gb"><span class="l-vi">Tổng Maverick</span><span class="l-en">Total Maverick</span></th>
-                <th colspan="3" class="gb"><span class="l-vi">Tồn có thể bán theo nhóm hàng (triệu đồng)</span><span class="l-en">Sellable stock by product group (VND m)</span></th>
+                <th colspan="3" class="gb sa-bc sa-bh"><span class="l-vi">Tồn có thể bán theo nhóm hàng (triệu đồng)</span><span class="l-en">Sellable stock by product group (VND m)</span></th>
               </tr>
               <tr class="c">
                 <th data-field="name"><span class="l-vi">Zone / NPP</span><span class="l-en">Zone / Distributor</span></th>
                 <th data-field="value_m" class="gb"><span class="l-vi">Tồn có thể bán (tr)</span><span class="l-en">Sellable (m)</span></th>
                 <th data-field="doh"><span class="l-vi">Ngày tồn</span><span class="l-en">Days of stock</span></th>
                 <th data-field="need"><span class="l-vi">Cần nhập</span><span class="l-en">To restock</span></th>
-                <th data-field="gv_dg" class="gb"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
-                <th data-field="gv_g3"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i><span class="l-vi">Tắm gội 3in1</span><span class="l-en">3in1 body &amp; hair</span></span></th>
-                <th data-field="gv_km"><span class="gh"><i class="pkimg pk-lan gh-pk" aria-hidden="true"></i><i class="pkimg pk-xit gh-pk" aria-hidden="true"></i><span class="l-vi">Khử mùi</span><span class="l-en">Deodorant</span></span></th>
+                <th data-field="gv_dg" class="gb sa-bc"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
+                <th data-field="gv_g3" class="sa-bc sa-alt"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i><span class="l-vi">Tắm gội 3in1</span><span class="l-en">3in1 body &amp; hair</span></span></th>
+                <th data-field="gv_km" class="sa-bc"><span class="gh"><i class="pkimg pk-lan gh-pk" aria-hidden="true"></i><i class="pkimg pk-xit gh-pk" aria-hidden="true"></i><span class="l-vi">Khử mùi</span><span class="l-en">Deodorant</span></span></th>
               </tr>
             </thead>
             <tbody data-draw="stock-body"></tbody>
@@ -2213,7 +2213,7 @@ dash.calc('skus', {
   const STCOLS = (x) => {
     const out = [td(nf1.format(x.value_m), 'gb'), td(x.doh == null ? '–' : nf0.format(x.doh)), (() => { const c = td(null, x.need ? 'nz' : 'zero'); if (x.level === 2 && x.need) { const p = el('span', 'pill-bad', nf0.format(x.need) + ' ' + T('nhóm')); p.title = T('Cần nhập'); c.append(p); } else if (x.level !== 2 && x.npp_need) c.append(el('span', 'pill-bad', nf0.format(x.npp_need) + T(' NPP'))); else c.textContent = '–'; return c; })()];
     mv.STOCK_GROUPS.forEach(([g], i) => {
-      const v = x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, i ? 'nz' : 'gb nz');
+      const v = x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, (i ? 'nz' : 'gb nz') + ' sa-bc' + (i % 2 ? ' sa-alt' : '') + (x.level === 2 && has && !(v > 0) ? ' sa-out' : x.level === 2 && n ? ' sa-lo' : ''));
       c.append(document.createTextNode(v ? nf1.format(v / 1e6) : (has ? '0' : '–')));
       if (!(v > 0)) c.classList.add('zero');
       if (x.level === 2 && x['gs_' + g]) c.title = x['gs_' + g];
