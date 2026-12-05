@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205013809">
+<meta name="mv-version" content="20261205014515">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1174,7 +1174,7 @@ dash.calc('stocktree', {
   description: 'value = tồn kho có thể bán (giá mua, VND); value_m = value / 1 triệu; doh = value / bán bình quân 1 ngày (AVG 90 ngày); gv_<nhóm> = tồn theo nhóm hàng; gn_<nhóm> = số NPP cần nhập nhóm đó (NPP có bán nhóm trong kỳ mà tồn có thể bán < 1 thùng, quy đổi theo quy cách thùng từng SKU); need = tổng số nhóm cần nhập. Lọc theo Miền, Zone, NPP.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
-    const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
+    const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)) && (!s.ss || (r.ss || '').split('|').some((x) => s.ss.has(x))));
     const SG = mv.STOCK_GROUPS;
     const node = (rs) => {
       const o = { value: 0, avg: 0 };
@@ -1347,7 +1347,7 @@ dash.calc('stockreg', {
   description: 'npp = số NPP; npp_need = số NPP cần nhập ≥1 nhóm hàng; gn_<nhóm> (dg = Dầu gội, g3 = Tắm gội 3in1, km = Khử mùi) = số NPP có bán nhóm đó trong kỳ mà tồn có thể bán < 1 thùng; gc_<nhóm> = số thùng tồn (ở dòng NPP). Lọc theo Miền, Zone, NPP.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
-    const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
+    const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)) && (!s.ss || (r.ss || '').split('|').some((x) => s.ss.has(x))));
     const SG = mv.STOCK_GROUPS;
     const node = (rs) => {
       const o = { npp: 0, npp_need: 0 };
