@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205004713">
+<meta name="mv-version" content="20261205005351">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1229,7 +1229,7 @@ for (const [CK, BZ0] of [['satree', 'Male'], ['satree_fe', 'Female'], ['satree_f
   fn: (st0) => {
     const s = mv.sel(dash.params()), bz = BZ0;
     const st = st0.filter((r) => (r.biz || 'Male') === bz);
-    const rows = st.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)));
+    const rows = st.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)) && (!s.ss || (r.ss || '').split('|').some((x) => s.ss.has(x))));
     const GO = ['Dầu gội chai', 'Dầu gội gói', 'Tắm gội 2in1/3in1', 'Sữa tắm', 'Lăn khử mùi', 'Sáp khử mùi', 'Xịt khử mùi', 'Nước hoa', 'Sữa rửa mặt', 'Tạo kiểu tóc', 'Dung dịch vệ sinh'];
     const go = (g) => { const i = bz === 'Male' ? GO.indexOf(g) : -1; return i < 0 ? 99 : i; };
     const BR = d3.groups(st, (r) => r.brand).map(([b, rs]) => { const gv = d3.rollup(rs, (x) => d3.sum(x, (r) => r.val || 0), (r) => r.group); return [b, [...gv.keys()].sort((a, c) => go(a) - go(c) || gv.get(c) - gv.get(a)), d3.sum(rs, (r) => r.val || 0)]; }).sort((a, b) => b[2] - a[2]).map(([b, g]) => [b, g]);
