@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261205004226">
+<meta name="mv-version" content="20261205004713">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -300,6 +300,11 @@
 @media (prefers-color-scheme: dark) { .sa-npp .tree tr.l2 td.sa-bc:not(.sa-out):not(.sa-lo) { background: color-mix(in srgb, var(--bc) 12%, var(--color-bg)); } }
 .mv-fab { position: fixed; right: 14px; bottom: 18px; z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--mv-gold); background: #17171a; color: var(--mv-gold); box-shadow: 0 4px 14px rgba(0,0,0,0.3); display: grid; place-items: center; cursor: pointer; }
 .mv-fab[hidden] { display: none; }
+.sa-npp h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.sa-bzt { display: inline-flex; align-items: baseline; gap: 10px; padding: 6px 16px; border-radius: 8px; background: #17171a; color: var(--mv-gold); font-size: 24px; font-weight: 800; letter-spacing: 0.08em; border-left: 5px solid var(--mv-gold); }
+.sa-bzt small { font-size: 12px; font-weight: 600; letter-spacing: 0; color: #e8e2d4; }
+.sa-npp + .sa-npp { margin-top: 18px; }
+@media (max-width: 640px) { .sa-bzt { font-size: 20px; padding: 5px 12px; } }
 @media (max-width: 900px) { .mv-pane { position: static; max-height: none; } }
 .mv-fab svg { width: 22px; height: 22px; }
 .sa-low { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 10%, transparent); }
@@ -897,7 +902,7 @@
       </section>
       <section class="vis sa-npp" id="sa-npp" data-k="stockall">
         <div class="vis-h"><span class="vis-zoom" role="group" aria-label="Cỡ chữ bảng" data-en-aria-label="Table text size"><button type="button" class="vz" data-z="-1" aria-label="Thu nhỏ chữ" data-en-aria-label="Smaller text">A−</button><button type="button" class="vz" data-z="1" aria-label="Phóng to chữ" data-en-aria-label="Larger text">A+</button></span><button type="button" class="vis-max" aria-label="Phóng to khung này" data-en-aria-label="Expand this panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="vm-on"><span class="l-vi">Phóng to</span><span class="l-en">Expand</span></span><span class="vm-off" hidden><span class="l-vi">Thu nhỏ</span><span class="l-en">Collapse</span></span></button>
-          <h2><span class="l-vi">Tồn kho NPP Male (X-Men, X-Men for Boss) theo Brand và nhóm sản phẩm (triệu đồng)</span><span class="l-en">Male distributor stock (X-Men, X-Men for Boss) by brand and product group (VND m)</span> <span class="mv-chip" data-draw="sa-sync"></span></h2>
+          <h2><span class="sa-bzt">MALE<small>X-Men · X-Men for Boss</small></span><span class="l-vi">Tồn kho NPP theo Brand và nhóm sản phẩm (triệu đồng)</span><span class="l-en">Distributor stock by brand and product group (VND m)</span> <span class="mv-chip" data-draw="sa-sync"></span></h2>
           <div class="seg sa-f" role="group" aria-label="Lọc NPP" data-en-aria-label="Distributor filter">
             <button type="button" data-f="all" aria-pressed="true"><span class="l-vi">Tất cả NPP</span><span class="l-en">All distributors</span></button>
             <button type="button" data-f="need" aria-pressed="false"><span class="l-vi">NPP có nhóm hết tồn</span><span class="l-en">With a stock-out</span></button>
@@ -1580,8 +1585,7 @@ dash.calc('skus', {
       c.querySelectorAll('[data-draw^="sa-"]').forEach((e) => { if (/^sa-(head|body|foot)$/.test(e.dataset.draw)) e.dataset.draw += '-' + sf; });
       c.querySelectorAll('[data-open]').forEach((e) => { e.dataset.open = 'stock' + sf; });
       c.querySelectorAll('[data-source="satree"]').forEach((e) => { e.dataset.source = 'satree_' + sf; });
-      c.querySelector('h2 .l-vi').textContent = 'Tồn kho NPP ' + nm + ' theo Brand và nhóm sản phẩm (triệu đồng)';
-      c.querySelector('h2 .l-en').textContent = en + ' distributor stock by brand and product group (VND m)';
+      const bt = c.querySelector('.sa-bzt'); bt.firstChild.textContent = en.toUpperCase(); bt.lastChild.textContent = nm.replace(/^\w+ \((.*)\)$/, '$1').replace(/, /g, ' · ');
       prev.after(c); prev = c;
     }
   });
