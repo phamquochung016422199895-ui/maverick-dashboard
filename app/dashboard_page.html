@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261206144537">
+<meta name="mv-version" content="20261206144949">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -458,18 +458,19 @@
 .mv-tab:hover { border-color: var(--color-border-line); }
 .mv-tab[aria-selected="true"] { color: var(--mv-gold); background: #17171a; border-color: var(--mv-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-gold) 25%, transparent); }
 .mv-tab-hot { margin-left: 0; border-radius: 999px; box-shadow: none; border-color: #b8913f; }
-.mv-tabs { gap: 10px; padding: 8px 2px 10px; }
-.tg-grp { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; padding: 4px 6px 4px 4px; border: 1.5px solid var(--mv-gold); border-radius: 999px; background: color-mix(in srgb, var(--mv-gold) 10%, var(--color-bg)); }
-.tg-st { border-color: #2f6fb5; background: color-mix(in srgb, #2f6fb5 8%, var(--color-bg)); }
-.tg-lb { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; background: #17171a; color: var(--mv-gold); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
-.tg-st .tg-lb { background: #2f6fb5; color: #fff; }
-.tg-fc { border: 2px solid #c8372d; background: color-mix(in srgb, #c8372d 9%, var(--color-bg)); box-shadow: 0 0 0 3px color-mix(in srgb, #c8372d 15%, transparent); }
-.tg-fc .tg-lb { background: #c8372d; color: #fff; display: flex; flex-direction: column; line-height: 1.15; padding: 5px 12px; }
-@container (min-width: 901px) { .mv-tabs { flex-wrap: wrap; overflow: visible; } }
-.tg-lb small { font-size: 9.5px; font-weight: 600; letter-spacing: 0; opacity: .9; }
-.mv-tabs .mv-tab { font-size: 14px; font-weight: 700; color: var(--color-fg); padding: 7px 14px; }
-.mv-tabs .mv-tab[aria-selected="true"] { color: var(--mv-gold); }
-.mv-tabs .mv-tab-hot { color: #17171a; }
+.mv-tabs { flex-wrap: wrap; overflow: visible; gap: 6px; padding: 6px 0 8px; }
+.mv-tabs::before { content: ""; order: 1; flex-basis: 100%; }
+.tg-grp { display: contents; }
+.tg-grp > .mv-tab { order: 2; display: none; font-size: 13.5px; font-weight: 700; padding: 5px 13px; }
+.tg-grp.on > .mv-tab { display: inline-flex; align-items: center; gap: 5px; }
+.tg-lb { order: 0; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: center; line-height: 1.15; padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--mv-gold); background: var(--color-bg); color: #17171a; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+.tg-lb small { font-size: 9.5px; font-weight: 600; letter-spacing: 0; opacity: .85; }
+.tg-fc .tg-lb { border-color: #c8372d; color: #c8372d; }
+.tg-st .tg-lb { border-color: #2f6fb5; color: #2f6fb5; }
+.tg-grp.on .tg-lb { background: #17171a; color: var(--mv-gold); border-color: #17171a; }
+.tg-fc.on .tg-lb { background: #c8372d; color: #fff; border-color: #c8372d; }
+.tg-st.on .tg-lb { background: #2f6fb5; color: #fff; border-color: #2f6fb5; }
+@media (max-width: 640px) { .tg-lb { padding: 6px 10px; font-size: 11.5px; letter-spacing: .02em; } .tg-lb small { display: none; } .tg-grp > .mv-tab { font-size: 12px; padding: 4px 9px; } }
 .mv-tab-hot[aria-selected="true"] { color: #f1d595; background: #17171a; border-color: var(--mv-gold) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-gold) 30%, transparent); filter: none; }
 @container (max-width: 600px) { .mv-tab { padding: 6px 12px; } }
 .mv .mt thead th:not(:first-child), #sku .mt thead th:nth-child(2), #sku-perf .mt thead th:nth-child(2), #focus-list thead tr.c th:nth-child(-n+5):not(:first-child) { text-align: center; vertical-align: middle; }
@@ -495,9 +496,9 @@
   </header>
 
   <nav class="mv-tabs" role="tablist" aria-label="Trang" data-en-aria-label="Pages">
-<div class="tg-grp"><span class="tg-lb">MAVERICK PERFORMANCE</span><button type="button" class="mv-tab" role="tab" data-page="overview" aria-selected="true"><span class="l-vi">Tổng quan</span><span class="l-en">Overview</span></button><button type="button" class="mv-tab" role="tab" data-page="zone" aria-selected="false"><span class="l-vi">Performance theo Zone</span><span class="l-en">Performance by Zone</span></button><button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button></div>
-<div class="tg-grp tg-fc"><span class="tg-lb">FOCUS T12<small><span class="l-vi">Bao gồm dầu gội chai &amp; mở mới Maverick</span><span class="l-en">Bottle shampoo &amp; new Maverick coverage</span></small></span><button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button><button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button></div>
-<div class="tg-grp tg-st"><span class="tg-lb"><span class="l-vi">TỒN KHO</span><span class="l-en">STOCK</span></span><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho NPP</span><span class="l-en">Distributor Stock</span><sup class="mv-new">NEW</sup></button></div>
+<div class="tg-grp"><button type="button" class="tg-lb">PERFORMANCE</button><button type="button" class="mv-tab" role="tab" data-page="overview" aria-selected="true"><span class="l-vi">Tổng quan</span><span class="l-en">Overview</span></button><button type="button" class="mv-tab" role="tab" data-page="zone" aria-selected="false"><span class="l-vi">Performance theo Zone</span><span class="l-en">Performance by Zone</span></button><button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button></div>
+<div class="tg-grp tg-fc"><button type="button" class="tg-lb">FOCUS T12<small><span class="l-vi">Bao gồm dầu gội chai &amp; mở mới Maverick</span><span class="l-en">Bottle shampoo &amp; new Maverick coverage</span></small></button><button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button><button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button></div>
+<div class="tg-grp tg-st"><button type="button" class="tg-lb"><span class="l-vi">TỒN KHO</span><span class="l-en">STOCK</span></button><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho NPP</span><span class="l-en">Distributor Stock</span><sup class="mv-new">NEW</sup></button></div>
   </nav>
   <div class="mv-active" aria-live="polite" data-draw="active"></div>
 
@@ -1234,7 +1235,7 @@ dash.loader('stockall', {
 
 for (const [CK, BZ0] of [['satree', 'Male'], ['satree_fe', 'Female'], ['satree_fo', 'Food']]) dash.calc(CK, {
   inputs: ['stockall'], title: 'Tồn kho NPP theo Zone → NPP, cột theo Brand → nhóm sản phẩm',
-  description: 'value_m = giá trị tồn có thể bán (triệu đồng, số lượng × giá mua lẻ có VAT theo file Item). Cột bv_<brand> = tồn của brand; v_<brand>|<nhóm> = tồn của nhóm; s_<brand>|<nhóm>|<hương> = tồn theo hương. Ở NPP, một nhóm "hết tồn" khi giá trị tồn ≤ 0 (NPP không có dòng tồn nào của nhóm chỉ tính là hết khi nhóm đó có ở ≥ 50% NPP); "dưới 1 thùng" khi còn tồn nhưng < 1 thùng mà NPP có bán nhóm đó trong 90 ngày. o_<brand>|<nhóm> = số NPP hết tồn nhóm đó (ở Zone, Tổng) hoặc 1/0 (ở NPP); l_ = dưới 1 thùng. out0 = tổng số lượt NPP × nhóm hết tồn; npp_need = số NPP có ít nhất 1 nhóm hết tồn. doh = Σ(ngày tồn × bán/ngày) / Σ bán/ngày.',
+  description: 'Tồn kho NPP (triệu đồng) theo Zone → NPP × brand → nhóm → hương; o_ = hết tồn, l_ = dưới 1 thùng.',
   fn: (st0) => {
     const s = mv.sel(dash.params()), bz = BZ0;
     const st = st0.filter((r) => (r.biz || 'Male') === bz);
@@ -2104,8 +2105,10 @@ dash.calc('skus', {
     document.querySelectorAll('.mv').forEach((m) => m.classList.toggle('pg-focus', name === 'focus'));
     if ((was === 'focus') !== (name === 'focus')) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k) => { dash.draw('sl-' + k); dash.draw('st-' + k); });
   };
-  document.querySelectorAll('.mv-tab').forEach((t) => t.addEventListener('click', () => showPage(t.dataset.page)));
-  showPage((location.hash || '').replace('#p-', ''));
+  const tgSync = () => document.querySelectorAll('.tg-grp').forEach((g) => g.classList.toggle('on', !!g.querySelector('[aria-selected="true"]')));
+  document.querySelectorAll('.mv-tab').forEach((t) => t.addEventListener('click', () => { showPage(t.dataset.page); tgSync(); }));
+  document.querySelectorAll('.tg-lb').forEach((b) => b.addEventListener('click', () => { b.parentNode.querySelector('.mv-tab').click(); }));
+  showPage((location.hash || '').replace('#p-', '')); tgSync();
 
   // ---- hierarchy trees
   const treeRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
