@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261206160105">
+<meta name="mv-version" content="20261206161817">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -464,7 +464,7 @@
 .tg-grp.on>.mv-tab{display:inline-flex}
 .mv-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--mv-gold)}
 #sc-if{width:100%;min-height:80vh;border:0;display:block}
-.mv.pg-sc #slicers,.mv.pg-sc .mv-active{display:none}
+.mv.pg-sc #slicers,.mv.pg-sc .mv-active,.mv.pg-sc .mv-fab{display:none!important}
 @media (max-width:640px){.tg-lb{padding:6px 4px;font-size:11px;letter-spacing:.03em}.tg-lb small{display:none}.tg-grp>.mv-tab{padding:7px 9px;font-size:12px}}
 @container (max-width: 600px) { .mv-tab { padding: 6px 12px; } }
 .mv .mt thead th:not(:first-child), #sku .mt thead th:nth-child(2), #sku-perf .mt thead th:nth-child(2), #focus-list thead tr.c th:nth-child(-n+5):not(:first-child) { text-align: center; vertical-align: middle; }
@@ -2088,12 +2088,32 @@ dash.calc('skus', {
     addEventListener('scroll', () => { f.hidden = scrollY < 500; }, { passive: true });
   });
 
+
+  // ---- column-group colour bands on every table (stock tables keep their brand colours)
+  const CGC = ['#3c4f6b', '#2f8a55', '#b5472f', '#6a4fb0', '#8a7a1e'];
+  const cgMap = (t) => {
+    const H = t.tHead && t.tHead.rows, m = [], k = []; if (!H || !H.length || t.querySelector('.sa-bc,.sa-gh')) return m;
+    let c = 0, g = -1, n = 0;
+    const add = (th) => { g++; const i = th.querySelector('.gh i'); k[g] = i && i.style.background || CGC[n++ % CGC.length]; };
+    if (H.length > 1) { for (const th of H[0].cells) { const lab = th.textContent.trim(); if (lab) add(th); for (let x = 0; x < th.colSpan; x++) m[c++] = lab ? g : -1; } }
+    else for (const th of H[0].cells) { if (th.classList.contains('gb')) add(th); m[c++] = g; }
+    m.k = k; return m;
+  };
+  const cgRow = (tr, m, top) => { tr._cg = 1; let c = 0; const a = tr.parentNode.tagName == 'THEAD' ? 22 : 10; for (const td of tr.cells) { const g = m[c]; c += td.colSpan; if (g == null || g < 0) continue; const k = m.k[g];
+    if (top) { td.style.background = k; td.style.color = '#fff'; } else { const t = 'color-mix(in srgb,' + k + ' ' + a + '%,transparent)'; td.style.backgroundImage = 'linear-gradient(' + t + ',' + t + ')'; } } };
+  const cgPaint = () => document.querySelectorAll('.mv table').forEach((t) => {
+    const H = t.tHead ? [...t.tHead.rows] : []; if (!t._cg || H.some((tr) => !tr._cg)) t._cg = cgMap(t); const m = t._cg; if (!m.length) return;
+    H.forEach((tr, i) => tr._cg || cgRow(tr, m, i == 0 && H.length > 1));
+    for (const b of [...t.tBodies, t.tFoot]) if (b) for (const tr of b.rows) tr._cg || cgRow(tr, m);
+  });
+  let cgQ = 0; new MutationObserver(() => { if (!cgQ) cgQ = requestAnimationFrame(() => { cgQ = 0; cgPaint(); }); }).observe(document.body, { childList: true, subtree: true });
+
   // ---- pages (tabs)
   const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage', sachet: 'p-sachet' };
   const scLoad = () => {
     const f = document.getElementById('sc-if'); if (!f || f.dataset.ok) return; f.dataset.ok = 1;
     f.onload = () => { const d = f.contentDocument; if (!d || !d.body) return; const h = () => { f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); };
-    const U = ['/_blob/00fd82aa16629bd55b8a78c9fb805695', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
+    const U = ['/_blob/5767723906bae2a8398992b88a1d2f42', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
     const go = (i) => i < U.length && fetch(U[i]).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => { f.srcdoc = t; }).catch(() => go(i + 1));
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
