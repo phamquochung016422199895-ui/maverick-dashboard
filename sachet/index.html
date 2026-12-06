@@ -82,11 +82,12 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .rr .bar{height:26px;border-radius:4px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;white-space:nowrap;font-size:12.5px}
 .rr .bar span{margin-left:auto;padding-left:10px;font-weight:600}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.ch2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .fig{position:relative;height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#18181b;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none;z-index:3}
-@media(max-width:600px){.rr .r{grid-template-columns:1fr}.fig{height:300px}.fc{max-width:none}.btn .lb{display:none}}
+@media(max-width:600px){.rr .r{grid-template-columns:1fr}.fig{height:280px}.ch2{gap:6px}.fc{max-width:none}.btn .lb{display:none}}
 </style>
 </head>
 <body>
@@ -108,11 +109,13 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 
 <section class="vis" id="p-s"><div class="vis-h"><h2 id="sh"></h2><div class="bar-r"><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
 <div class="leg" id="leg"></div>
+<div class="ch2">
+<div><div class="vis-h" style="margin-bottom:4px"><h2 id="h1"></h2></div><div class="fig" id="c1"><svg></svg><div class="tip"></div></div></div>
+<div><div class="vis-h" style="margin-bottom:4px"><h2 id="h2"></h2></div><div class="fig" id="c2"><svg></svg><div class="tip"></div></div></div>
+</div>
 <div class="grid2">
-<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h1"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="fig" id="c1"><svg></svg><div class="tip"></div></div>
-<div class="tw short" style="margin-top:10px"><table class="mt" id="t1"></table></div></div>
-<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h2"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="fig" id="c2"><svg></svg><div class="tip"></div></div>
-<div class="tw short" style="margin-top:10px"><table class="mt" id="t2"></table></div></div>
+<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h1b"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t1"></table></div></div>
+<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
 </div></section>
 
 <section class="vis" id="p-n"><div class="vis-h"><h2>Performance theo Zone / SS / NPP</h2>
@@ -182,7 +185,7 @@ function render(){
  // slabs
  let best=-1,bv=-Infinity,worst=-1,wv=Infinity;for(let s=0;s<NS-1;s++){const d=A.srm[DEC][s]-A.srm[DEC-1][s];if(d>bv){bv=d;best=s}if(d<wv){wv=d;worst=s}}
  document.getElementById('sh').textContent=`Theo slab Gross.VNĐ/EC/tháng (BQ T6–T11) · vs MTD T11 tăng nhiều nhất ${SL[best]} (${bv>=0?'+':''}${fv(bv)})${wv<0?', giảm nhiều nhất '+SL[worst]+' ('+fv(wv)+')':''}`;
- document.getElementById('h1').textContent=`Gross.VNĐ MTD 1–${CUT}`;document.getElementById('h2').textContent=`EC mua MTD 1–${CUT}`;
+ for(const[i,t]of[['h1',`Gross.VNĐ MTD 1–${CUT}`],['h2',`EC mua MTD 1–${CUT}`],['h1b',`Gross.VNĐ MTD 1–${CUT} theo slab`],['h2b',`EC mua MTD 1–${CUT} theo slab`]])document.getElementById(i).textContent=t;
  document.getElementById('leg').innerHTML=SL.map((s,i)=>`<span><i style="background:${COL[i]}"></i>${esc(s)}</span>`).join('');
  chart('c1',A.srm,fv);chart('c2',A.sem,fi);
  slabTable('t1',A.srm,fv,'Gross.VNĐ');slabTable('t2',A.sem,fi,'EC mua');
@@ -192,14 +195,14 @@ const draws={};
 function chart(id,data,fmt){
  const box=document.getElementById(id),s=box.querySelector('svg'),tip=box.querySelector('.tip');
  draws[id]=()=>{const W=s.clientWidth,H=s.clientHeight,ml=4,mr=4,mt=34,mb=26,iw=W-ml-mr,ih=H-mt-mb;
-  const tots=data.map(r=>r.reduce((a,b)=>a+b,0)),mx=Math.max(...tots)*1.02||1,bw=iw/NM;
+  const tots=data.map(r=>r.reduce((a,b)=>a+b,0)),mx=Math.max(...tots)*1.02||1,bw=iw/NM,cp=bw<46,F=cp?(v=>fmt===fv?(v>=1e9?nf(v/1e9,1)+'tỷ':Math.round(v/1e6)+'tr'):(v>=1e4?nf(v/1e3,1)+'k':fi(v))):fmt;
   let o='';data.forEach((r,i)=>{let y=mt+ih;const x=ml+i*bw+bw*.14,w=bw*.72;
    r.forEach((v,sI)=>{if(v<=0)return;const hh=v/mx*ih;y-=hh;o+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(hh,.5)}" fill="${COL[sI]}" data-i="${i}" data-s="${sI}" stroke="#fff" stroke-width=".6"/>`;
-    if(hh>15&&w>40)o+=`<text x="${x+w/2}" y="${y+hh/2+4}" text-anchor="middle" font-size="10" fill="${sI>=3&&sI<9?'#fff':'#1f1e1c'}" pointer-events="none">${Math.round(v/tots[i]*100)}%</text>`});
+    if(hh>15&&w>26)o+=`<text x="${x+w/2}" y="${y+hh/2+4}" text-anchor="middle" font-size="${cp?8:10}" fill="${sI>=3&&sI<9?'#fff':'#1f1e1c'}" pointer-events="none">${Math.round(v/tots[i]*100)}%</text>`});
    const p=i?pc(tots[i],tots[i-1]):null;
-   o+=`<text x="${x+w/2}" y="${y-16}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f1e1c">${fmt(tots[i])}</text>`;
-   if(p!=null)o+=`<text x="${x+w/2}" y="${y-3}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${p>=0?'#2f8a55':'#c8372d'}">${p>=0?'+':''}${nf(p*100,1)}%</text>`;
-   o+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="${i===DEC?800:500}" fill="#1f1e1c">${mn(i)}</text>`});
+   o+=`<text x="${x+w/2}" y="${y-(bw>=30?16:4)}" text-anchor="middle" font-size="${cp?9:11.5}" font-weight="700" fill="#1f1e1c">${F(tots[i])}</text>`;
+   if(p!=null&&bw>=30)o+=`<text x="${x+w/2}" y="${y-3}" text-anchor="middle" font-size="${cp?8.5:10.5}" font-weight="600" fill="${p>=0?'#2f8a55':'#c8372d'}">${p>=0?'+':''}${nf(p*100,1)}%</text>`;
+   o+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="${cp?10:12}" font-weight="${i===DEC?800:500}" fill="#1f1e1c">${mn(i)}</text>`});
   o+=`<line x1="${ml}" x2="${W-mr}" y1="${mt+ih}" y2="${mt+ih}" stroke="#e2dfd8"/>`;s.innerHTML=o};
  draws[id]();
  s.onmousemove=e=>{const t=e.target;if(t.tagName!=='rect'){tip.style.display='none';return}const i=+t.dataset.i,sI=+t.dataset.s,v=data[i][sI],tot=data[i].reduce((a,b)=>a+b,0),p=i?pc(v,data[i-1][sI]):null;
@@ -246,9 +249,12 @@ document.addEventListener('click',e=>{const m=e.target.closest('.mx');if(m){cons
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/vnd.ms-excel'}));a.download=`Dau_goi_day_T12_${x.dataset.n}.xls`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vis.fs .mx').forEach(b=>b.click())});
 fb.onchange=render;fz.onchange=()=>{fs.value='';fn.value='';sync();render()};fs.onchange=()=>{fn.value='';sync();render()};fn.onchange=render;
-if(EMB){document.querySelector('.flt').hidden=true;const bt=document.getElementById('bt');bt.hidden=false;
+if(EMB){document.querySelector('.flt').hidden=true;const bt=document.getElementById('bt');
  bt.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;fb.value=t.dataset.b;bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));render()});
- window.addEventListener('message',e=>{if(!e.data||!('mvf' in e.data))return;PF=Array.isArray(e.data.mvf)?new Set(e.data.mvf.map(String)):null;render()});
+ window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!('mvf' in d||'mvb' in d))return;
+ if('mvf' in d)PF=Array.isArray(d.mvf)?new Set(d.mvf.map(String)):null;
+ if('mvb' in d){const m={'X-Men':'XM','X-Men for Boss':'XMB'};const v=Array.isArray(d.mvb)?(d.mvb.length===1?d.mvb[0]:null):d.mvb;fb.value=m[v]||'ALL'}
+ render()});
  try{parent.postMessage({mvready:1},'*')}catch(e){}}
 sync();setDepth(1);render();
 }

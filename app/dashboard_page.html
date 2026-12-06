@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261206163043">
+<meta name="mv-version" content="20261206163559">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -464,7 +464,7 @@
 .tg-grp.on>.mv-tab{display:inline-flex}
 .mv-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--mv-gold)}
 #sc-if{width:100%;min-height:80vh;border:0;display:block}
-.mv.pg-sc #sl-nvbh{display:none}
+.mv.pg-sc #sl-nvbh,.mv:not(.pg-sc) #sl-br{display:none}
 @media (max-width:640px){.tg-lb{padding:6px 4px;font-size:11px;letter-spacing:.03em}.tg-lb small{display:none}.tg-grp>.mv-tab{padding:7px 9px;font-size:12px}}
 @container (max-width: 600px) { .mv-tab { padding: 6px 12px; } }
 .mv .mt thead th:not(:first-child), #sku .mt thead th:nth-child(2), #sku-perf .mt thead th:nth-child(2), #focus-list thead tr.c th:nth-child(-n+5):not(:first-child) { text-align: center; vertical-align: middle; }
@@ -520,6 +520,7 @@
         <summary>Zone <span class="sl-state" data-draw="st-zone"></span></summary>
         <div class="sl-inner"><div class="sl-list" data-draw="sl-zone"></div></div>
       </details>
+      <details class="sl" id="sl-br"><summary>Nhãn <span class="sl-state" id="st-br">Tất cả</span></summary><div class="sl-inner"><div class="sl-list" id="scbr"><label class="sl-opt"><input type="radio" name="scbr" value="" checked>Tất cả</label><label class="sl-opt"><input type="radio" name="scbr" value="X-Men">X-Men</label><label class="sl-opt"><input type="radio" name="scbr" value="X-Men for Boss">X-Men for Boss</label></div></div></details>
       <details class="sl" id="sl-ss">
         <summary><span class="l-vi">Giám sát (SS)</span><span class="l-en">Supervisor (SS)</span> <span class="sl-state" data-draw="st-ss"></span></summary>
         <div class="sl-inner"><input type="search" class="sl-search" id="q-ss" placeholder="Tìm giám sát" data-en-placeholder="Search supervisor" aria-label="Tìm giám sát" data-en-aria-label="Search supervisor"><div class="sl-list" data-draw="sl-ss"></div></div>
@@ -1176,7 +1177,7 @@ dash.loader('stock', {
 
 dash.calc('stocktree', {
   inputs: ['stock'], title: 'Tồn kho Maverick theo Zone → NPP',
-  description: 'value = tồn kho có thể bán (giá mua, VND); value_m = value / 1 triệu; doh = value / bán bình quân 1 ngày (AVG 90 ngày); gv_<nhóm> = tồn theo nhóm hàng; gn_<nhóm> = số NPP cần nhập nhóm đó (NPP có bán nhóm trong kỳ mà tồn có thể bán < 1 thùng, quy đổi theo quy cách thùng từng SKU); need = tổng số nhóm cần nhập. Lọc theo Miền, Zone, NPP.',
+  description: 'Tồn kho có thể bán theo NPP (giá mua), doh = ngày tồn.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
     const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)) && (!s.ss || (r.ss || '').split('|').some((x) => s.ss.has(x))));
@@ -1219,7 +1220,7 @@ dash.calc('stocktree', {
 });
 
 dash.loader('stockall', {
-  description: 'Tồn kho thời điểm (số lượng) ở kho chính theo NPP, cột biz = ngành hàng (Male: X-Men, X-Men for Boss; Female: Oliv, Purite, Lashe; Food: Thuận Phát). Brand, nhóm sản phẩm (Sub-Category) và hương (Variant) map theo file Item; avg = bán bình quân/ngày 90 ngày (VND); days = số ngày tồn của SKU.',
+  description: 'Tồn kho NPP theo ngành hàng (biz).',
   fn: ({ answer }) => {
     const cols = answer.columns, dict = answer.dict;
     const rows = answer.rows.map((r) => { const o = {}; cols.forEach((c, i) => { o[c] = dict[c] ? dict[c][r[i]] : r[i]; }); return o; });
@@ -1314,7 +1315,7 @@ dash.loader('focus', {
 
 dash.calc('focustree', {
   inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → SS → NPP → NVBH',
-  description: 'mv_t = EC trong list cần bao phủ Maverick, mv_c = số EC đó đã mua Maverick T12, mv_r = số EC đạt thưởng (Gross.VNĐ Maverick T12 ≥ 700.000), mv_l = mv_t − mv_c. dg_* tương tự cho dầu gội chai (đạt thưởng ≥ 250.000). ps = số EC Perfect Store (theo DSKH). ps_nmv = Perfect Store chưa mua Maverick T12; ps_ndg = Perfect Store nằm trong mục tiêu bán thêm DG chai (cột R = 1) mà chưa mua DG chai T12; ps_none = cả hai; ps_opp = ít nhất một; ps_open = ps_opp / ps. Lọc theo Miền, Zone, SS, NPP, NVBH.',
+  description: 'Focus T12 theo cây: mv_* Maverick, dg_* dầu gội chai, ps_* Perfect Store.',
   fn: (focus) => {
     const rows = mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
     const node = (rs) => {
@@ -2113,15 +2114,17 @@ dash.calc('skus', {
   const scLoad = () => {
     const f = document.getElementById('sc-if'); if (!f || f.dataset.ok) return; f.dataset.ok = 1;
     f.onload = () => { const d = f.contentDocument; if (!d || !d.body) return; const h = () => { f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); scPost(); };
-    const U = ['/_blob/3385d66c03bc72d8955f4729a4da1064', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
+    const U = ['/_blob/1da52fffd45c3b77420ba4d98c5c3155', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
     const go = (i) => i < U.length && fetch(U[i]).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => { f.srcdoc = t; }).catch(() => go(i + 1));
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
   const scPost = () => {
     const f = document.getElementById('sc-if'), d = dash.data('focus'); if (!f || !f.contentWindow || d.status !== 'ok') return;
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
-    f.contentWindow.postMessage({ mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r) => String(r.distributor).trim()))] : null }, '*');
+    f.contentWindow.postMessage({ mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r) => String(r.distributor).trim()))] : null }, '*');
   };
+  let scB = null;
+  document.querySelectorAll('#scbr').forEach((l) => l.addEventListener('change', (e) => { scB = e.target.value || null; document.getElementById('st-br').textContent = scB || 'Tất cả'; document.getElementById('sl-br').classList.toggle('on', !!scB); scPost(); }));
   addEventListener('message', (e) => { if (e.data && e.data.mvready) scPost(); });
   dash.draw('scf', () => scPost());
   const showPage = (name) => {
