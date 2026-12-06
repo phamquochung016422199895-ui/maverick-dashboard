@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261206134212">
+<meta name="mv-version" content="20261206134511">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -463,6 +463,10 @@
 .tg-st { border-color: #2f6fb5; background: color-mix(in srgb, #2f6fb5 8%, var(--color-bg)); }
 .tg-lb { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; background: #17171a; color: var(--mv-gold); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
 .tg-st .tg-lb { background: #2f6fb5; color: #fff; }
+.tg-fc { border: 2px solid #c8372d; background: color-mix(in srgb, #c8372d 9%, var(--color-bg)); box-shadow: 0 0 0 3px color-mix(in srgb, #c8372d 15%, transparent); }
+.tg-fc .tg-lb { background: #c8372d; color: #fff; display: flex; flex-direction: column; line-height: 1.15; padding: 5px 12px; }
+@container (min-width: 901px) { .mv-tabs { flex-wrap: wrap; overflow: visible; } }
+.tg-lb small { font-size: 9.5px; font-weight: 600; letter-spacing: 0; opacity: .9; }
 .mv-tabs .mv-tab { font-size: 14px; font-weight: 700; color: var(--color-fg); padding: 7px 14px; }
 .mv-tabs .mv-tab[aria-selected="true"] { color: var(--mv-gold); }
 .mv-tabs .mv-tab-hot { color: #17171a; }
@@ -491,14 +495,9 @@
   </header>
 
   <nav class="mv-tabs" role="tablist" aria-label="Trang" data-en-aria-label="Pages">
-    <div class="tg-grp"><span class="tg-lb">MAVERICK</span>
-    <button type="button" class="mv-tab" role="tab" data-page="overview" aria-selected="true"><span class="l-vi">Tổng quan</span><span class="l-en">Overview</span></button>
-    <button type="button" class="mv-tab" role="tab" data-page="zone" aria-selected="false"><span class="l-vi">Performance theo Zone</span><span class="l-en">Performance by Zone</span></button>
-    <button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button>
-    
-    <button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button>
-    <button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button></div>
-    <div class="tg-grp tg-st"><span class="tg-lb"><span class="l-vi">TỒN KHO</span><span class="l-en">STOCK</span></span><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho NPP</span><span class="l-en">Distributor Stock</span><sup class="mv-new">NEW</sup></button></div>
+<div class="tg-grp"><span class="tg-lb">MAVERICK PERFORMANCE</span><button type="button" class="mv-tab" role="tab" data-page="overview" aria-selected="true"><span class="l-vi">Tổng quan</span><span class="l-en">Overview</span></button><button type="button" class="mv-tab" role="tab" data-page="zone" aria-selected="false"><span class="l-vi">Performance theo Zone</span><span class="l-en">Performance by Zone</span></button><button type="button" class="mv-tab" role="tab" data-page="sku" aria-selected="false"><span class="l-vi">Performance theo SKU</span><span class="l-en">Performance by SKU</span></button></div>
+<div class="tg-grp tg-fc"><span class="tg-lb">FOCUS T12<small><span class="l-vi">Bao gồm dầu gội chai &amp; mở mới Maverick</span><span class="l-en">Bottle shampoo &amp; new Maverick coverage</span></small></span><button type="button" class="mv-tab mv-tab-hot" role="tab" data-page="focus" aria-selected="false"><span class="hot-dot" aria-hidden="true"></span><span class="l-vi">Hoạt động Focus T12</span><span class="l-en">Focus activities Dec</span></button><button type="button" class="mv-tab" role="tab" data-page="onepage" aria-selected="false"><span class="l-vi">One Page T12</span><span class="l-en">Dec one-pagers</span></button></div>
+<div class="tg-grp tg-st"><span class="tg-lb"><span class="l-vi">TỒN KHO</span><span class="l-en">STOCK</span></span><button type="button" class="mv-tab" role="tab" data-page="stock" aria-selected="false"><span class="l-vi">Tồn kho Maverick</span><span class="l-en">Maverick Stock</span></button><button type="button" class="mv-tab" role="tab" data-page="stockall" aria-selected="false"><span class="l-vi">Tồn kho NPP</span><span class="l-en">Distributor Stock</span><sup class="mv-new">NEW</sup></button></div>
   </nav>
   <div class="mv-active" aria-live="polite" data-draw="active"></div>
 
