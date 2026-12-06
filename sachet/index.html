@@ -12,6 +12,7 @@
    LAYOUT: filter cards, KPI row, run-rate panel, monthly panel, slab panels, Zone/SS/NPP panel */
 :root{--bg:#faf9f7;--fg:#1f1e1c;--mut:#6b6862;--panel:#f2f0ec;--line:#e2dfd8;--gold:#c9a55c;--th:color-mix(in srgb,#c9a55c 13%,#faf9f7);--thg:color-mix(in srgb,#c9a55c 24%,#faf9f7);--ok:#2f8a55;--bad:#c8372d;--zero:color-mix(in srgb,#c8372d 11%,#faf9f7)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .wrap{display:flex;flex-direction:column;gap:16px;padding:12px}
 .ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -90,7 +91,7 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
-<div class="ttl"><h1>Dầu gội dây X-Men &amp; X-Men for Boss</h1><span class="chip" id="hd"></span></div>
+<div class="ttl"><h1>Dầu gội dây X-Men &amp; X-Men for Boss</h1><span class="chip" id="hd"></span><div class="seg" id="bt" hidden><button type="button" data-b="ALL" class="on">Tất cả</button><button type="button" data-b="XM">X-Men</button><button type="button" data-b="XMB">X-Men for Boss</button></div></div>
 <div class="flt">
 <label class="fc"><span>Nhãn</span><select id="fb"><option value="ALL">Tất cả</option><option value="XM">X-Men</option><option value="XMB">X-Men for Boss</option></select></label>
 <label class="fc"><span>Zone</span><select id="fz"></select></label>
@@ -150,7 +151,8 @@ const ord=(x,y)=>x===OUT?1:y===OUT?-1:x.localeCompare(y,'vi');
 const uniq=a=>[...new Set(a)].sort(ord);
 function opts(sel,vals){const cur=sel.value;sel.innerHTML=`<option value="">Tất cả (${vals.length})</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');sel.value=vals.includes(cur)?cur:''}
 function sync(){opts(fz,uniq(U.map(u=>u[0])));opts(fs,uniq(U.filter(u=>!fz.value||u[0]===fz.value).map(u=>u[1])));opts(fn,uniq(U.filter(u=>(!fz.value||u[0]===fz.value)&&(!fs.value||u[1]===fs.value)).map(u=>u[2])))}
-const sel=()=>U.map((u,i)=>i).filter(i=>(!fz.value||U[i][0]===fz.value)&&(!fs.value||U[i][1]===fs.value)&&(!fn.value||U[i][2]===fn.value));
+const EMB=window.parent!==window;let PF=null;
+const sel=()=>U.map((u,i)=>i).filter(i=>EMB?(!PF||PF.has(U[i][2])):(!fz.value||U[i][0]===fz.value)&&(!fs.value||U[i][1]===fs.value)&&(!fn.value||U[i][2]===fn.value));
 const dd=s=>{const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 document.getElementById('hd').textContent=`T6–T12/2026 · MTD 1–${CUT} · dữ liệu T12 đến ${dd(D.data_to)}`;
 const open=new Set();
@@ -244,6 +246,10 @@ document.addEventListener('click',e=>{const m=e.target.closest('.mx');if(m){cons
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/vnd.ms-excel'}));a.download=`Dau_goi_day_T12_${x.dataset.n}.xls`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vis.fs .mx').forEach(b=>b.click())});
 fb.onchange=render;fz.onchange=()=>{fs.value='';fn.value='';sync();render()};fs.onchange=()=>{fn.value='';sync();render()};fn.onchange=render;
+if(EMB){document.querySelector('.flt').hidden=true;const bt=document.getElementById('bt');bt.hidden=false;
+ bt.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;fb.value=t.dataset.b;bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));render()});
+ window.addEventListener('message',e=>{if(!e.data||!('mvf' in e.data))return;PF=Array.isArray(e.data.mvf)?new Set(e.data.mvf.map(String)):null;render()});
+ try{parent.postMessage({mvready:1},'*')}catch(e){}}
 sync();setDepth(1);render();
 }
 </script>
