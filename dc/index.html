@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tồn kho DC</title>
 <style>
-:root{--bg:#faf9f7;--fg:#1f1e1c;--mut:#6b6862;--line:#e2dfd8;--gold:#c9a55c;--th:color-mix(in srgb,#c9a55c 13%,#faf9f7);--co:#fff4d6;--cob:#b8860b;--pb:#1f6fb2;--bad:#c0392b;--badbg:#fde8e6}
+:root{--bg:#f7fbff;--fg:#14283c;--mut:#5b6b7b;--line:#dbe6f0;--gold:#38bdf8;--sky:#cdeafd;--sky2:#a9dbfb;--skyd:#0b4f7a;--th:#eaf6ff;--co:#fff4d6;--cob:#b8860b;--pb:#1f6fb2;--bad:#c0392b;--badbg:#fde8e6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .wrap{display:flex;flex-direction:column;gap:14px;padding:12px}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .ttl h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.02em}
-.badge{display:inline-block;background:#1f1e1c;color:var(--gold);font-weight:800;font-size:12px;padding:3px 10px;border-radius:4px;letter-spacing:.08em}
+.badge{display:inline-block;background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:4px;letter-spacing:.08em}
 .chip{font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff}
 .chip.on{color:#1f1e1c;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,#fff)}
 .flt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-app
 .seg{display:inline-flex}
 .seg button{font:inherit;font-size:12px;padding:4px 10px;min-height:30px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer;margin-left:-1px}
 .seg button:first-child{border-radius:5px 0 0 5px;margin-left:0}.seg button:last-child{border-radius:0 5px 5px 0}
-.seg button[aria-pressed=true]{background:#1f1e1c;color:var(--gold);border-color:#1f1e1c;font-weight:700}
+.seg button[aria-pressed=true]{background:#0284c7;color:#fff;border-color:#0284c7;font-weight:700}
 .seg button:disabled{opacity:.35;cursor:default}
 select,input[type=search]{font:inherit;font-size:12.5px;padding:4px 8px;min-height:30px;border:1px solid var(--line);border-radius:5px;background:#fff}
 input[type=search]{width:190px}
@@ -42,13 +42,15 @@ input[type=search]{width:190px}
 .tw{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 th,td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:center}
-th{position:sticky;top:0;z-index:2;background:#1f1e1c;color:#fff;font-weight:700}
-th.dc{background:#3c4f6b}
+th{position:sticky;top:0;z-index:2;background:var(--sky);color:var(--skyd);font-weight:700;border-bottom:2px solid var(--sky2)}
+th.dc{background:var(--sky2)}
 td.l,th.l{text-align:left}
 td.nm{white-space:normal;min-width:220px;max-width:340px}
 td.nm small{display:block;color:var(--mut);font-size:11px}
 td.num{font-variant-numeric:tabular-nums;text-align:right}
 td.zero{color:#bbb}
+th.so{cursor:pointer;user-select:none}th.so::after{content:' ' attr(data-s);font-size:10px;opacity:.55}th.so:hover{filter:brightness(.95)}
+td.fx{cursor:pointer}td.fx:hover{text-decoration:underline;color:var(--pb)}td.fx.on{font-weight:700}
 tr.co td{background:var(--co)}
 tr.co td:first-child{box-shadow:inset 4px 0 0 var(--cob)}
 tr.over td{background:var(--badbg)}
@@ -66,7 +68,7 @@ tr.tot td{font-weight:700;background:var(--th)}
 .skus button{font:inherit;font-size:11.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
 .skus button[aria-pressed=true]{background:var(--pb);border-color:var(--pb);color:#fff;font-weight:700}
 .note{font-size:12px;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1f1e1c;color:#fff;padding:7px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b4f7a;color:#fff;padding:7px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:640px){.wrap{padding:8px}input[type=search]{width:100%}.fl{flex-wrap:wrap}td.nm{min-width:180px}}
 </style>
@@ -93,7 +95,7 @@ tr.tot td{font-weight:700;background:var(--th)}
   <section class="vis">
     <div class="vis-h"><h2>Tồn kho DC có thể lấy cho GT</h2>
       <div class="bar-r"><button class="btn" id="cp1">📋 Copy danh sách</button><button class="btn" id="xl1">⤓ Tải Excel</button></div></div>
-    <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm vào mã SP để copy</span></div>
+    <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm mã SP: copy mã, mã có phân bổ thì lọc luôn bảng phân bổ bên dưới. Bấm Nhãn / Nhóm hàng / Mùi hương để lọc theo, bấm lại để bỏ lọc</span></div>
     <div class="tw"><table id="t1"></table></div>
   </section>
   <section class="vis" id="sec-m">
@@ -151,6 +153,18 @@ tr.tot td{font-weight:700;background:var(--th)}
     $('dcseg').replaceChildren(...['', ...DCS].map((d) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d ? DCV[d] : 'Tất cả'; b.setAttribute('aria-pressed', String(st.dc === d)); b.disabled = !!d && !avail.has(d); b.onclick = () => { st.dc = d; draw(); }; return b; }));
     const f = $('fnpp'); f.hidden = !PF; if (PF) { const n = scopeNpp(); f.textContent = 'Theo bộ lọc app: ' + n.length + ' NPP → ' + [...new Set(n.map((x) => DCV[x.dc]))].join(', '); f.classList.add('on'); }
   };
+  const SO = {};
+  const val = (td) => { const t = td ? td.textContent.trim() : ''; if (t === '–' || t === '—') return -Infinity; const n = t.replace(/\./g, '').replace('%', '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(n) ? +n : t; };
+  const sortT = (id) => {
+    const T = $(id), o = SO[id], tb = T.tBodies[0];
+    T.querySelectorAll('thead th').forEach((th, i) => { th.dataset.i = i; th.classList.add('so'); th.dataset.s = o && o.i === i ? (o.d > 0 ? '▲' : '▼') : '↕'; });
+    if (!o || !tb) return;
+    const rs = [...tb.rows], top = rs.filter((r) => r.classList.contains('tot') || r.cells.length < 2), body = rs.filter((r) => !top.includes(r));
+    const ci = (r) => { let k = 0; for (const c of r.cells) { if (k >= o.i) return c; k += c.colSpan; } return null; };
+    body.sort((x, y) => { const a = val(ci(x)), b = val(ci(y)); return o.d * (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), 'vi')); });
+    tb.replaceChildren(...top, ...body);
+  };
+  document.addEventListener('click', (e) => { const th = e.target.closest('th.so'); if (!th) return; const id = th.closest('table').id, i = +th.dataset.i, o = SO[id]; const d0 = /^(Mã|Tên|Nhãn|Nhóm|Mùi|Loại|DC$|Zone|Nhà|Tỉnh|SS)/.test(th.textContent) ? 1 : -1; SO[id] = !o || o.i !== i ? { i, d: d0 } : o.d === d0 ? { i, d: -d0 } : null; sortT(id); });
   let rows1 = [], dcs1 = [];
   const draw1 = () => {
     dcs1 = scopeDcs();
@@ -159,8 +173,9 @@ tr.tot td{font-weight:700;background:var(--th)}
       .map((i) => ({ i, v: dcs1.map((d) => i.gt[DCS.indexOf(d)]) })).map((r) => ({ ...r, t: r.v.reduce((x, y) => x + y, 0) })).filter((r) => r.t > 0)
       .sort((x, y) => y.i.co - x.i.co || x.i.brand.localeCompare(y.i.brand) || y.t - x.t);
     const h = '<thead><tr><th class="l">Mã SP</th><th class="l">Tên sản phẩm</th><th>Nhãn</th><th>Nhóm hàng</th><th>Mùi hương</th><th>Loại</th>' + dcs1.map((d) => '<th class="dc">' + DCV[d] + '<br><small>Tồn GT</small></th>').join('') + (dcs1.length > 1 ? '<th class="dc">Tổng</th>' : '') + '</tr></thead>';
-    const b = rows1.map((r) => '<tr class="' + (r.i.co ? 'co' : '') + '"><td class="l"><span class="code" data-c="' + r.i.code + '">' + r.i.code + '</span></td><td class="l nm">' + esc(r.i.name) + '<small>' + esc(r.i.dp) + '</small></td><td>' + esc(r.i.brand) + '</td><td>' + esc(r.i.cat) + '</td><td>' + esc(r.i.vr) + '</td><td>' + (r.i.co ? '<span class="tag t-co">CO</span>' : '') + (r.i.pb ? '<span class="tag t-pb" data-pb="' + r.i.code + '">PHÂN BỔ</span>' : '') + '</td>' + r.v.map((v) => '<td class="num' + (v ? '' : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>').join('') + (dcs1.length > 1 ? '<td class="num"><b>' + nf.format(r.t) + '</b></td>' : '') + '</tr>').join('');
+    const b = rows1.map((r) => '<tr class="' + (r.i.co ? 'co' : '') + '"><td class="l"><span class="code" data-c="' + r.i.code + '">' + r.i.code + '</span></td><td class="l nm">' + esc(r.i.name) + '<small>' + esc(r.i.dp) + '</small></td><td class="fx' + (st.br ? ' on' : '') + '" data-f="br" data-c="' + r.i.code + '">' + esc(r.i.brand) + '</td><td class="fx' + (st.cat ? ' on' : '') + '" data-f="cat" data-c="' + r.i.code + '">' + esc(r.i.cat) + '</td><td class="fx' + (st.vr ? ' on' : '') + '" data-f="vr" data-c="' + r.i.code + '">' + esc(r.i.vr) + '</td><td>' + (r.i.co ? '<span class="tag t-co">CO</span>' : '') + (r.i.pb ? '<span class="tag t-pb" data-pb="' + r.i.code + '">PHÂN BỔ</span>' : '') + '</td>' + r.v.map((v) => '<td class="num' + (v ? '' : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>').join('') + (dcs1.length > 1 ? '<td class="num"><b>' + nf.format(r.t) + '</b></td>' : '') + '</tr>').join('');
     $('t1').innerHTML = h + '<tbody>' + (b || '<tr><td colspan="10" class="note">Không có mã nào khớp bộ lọc.</td></tr>') + '</tbody>';
+    sortT('t1');
     $('k1').textContent = nf.format(rows1.length); $('k2').textContent = nf.format(rows1.filter((r) => r.i.co).length);
     $('k3').textContent = nf.format(rows1.filter((r) => r.i.pb).length);
   };
@@ -183,6 +198,7 @@ tr.tot td{font-weight:700;background:var(--th)}
     const tot = R.length ? '<tr class="tot"><td colspan="8" class="l">Tổng ' + nf.format(new Set(R.map((r) => r.n.code)).size) + ' NPP</td>' + (F ? num(s('a11')) + num(s('a12')) : '') + num(s('al')) + num(s('t11')) + num(s('t12')) + num(s('used')) + num(s('rem')) + '<td class="l">' + bar(pct(s('used'), s('al'))) + '</td></tr>' : '';
     const b = R.map((r) => '<tr class="' + (r.rem < 0 ? 'over' : '') + '"><td>' + DCV[r.n.dc] + '</td><td>' + esc(r.n.zone) + '</td><td>' + r.n.code + '</td><td class="l">' + esc(r.n.name) + '</td><td>' + esc(r.n.prov) + '</td><td class="l">' + esc(r.n.ss) + '</td><td><span class="code" data-c="' + r.sku + '">' + r.sku + '</span></td><td class="l nm">' + esc(r.sname) + '</td>' + (F ? num(r.a11) + num(r.a12) : '') + num(r.al) + num(r.t11) + num(r.t12) + num(r.used) + num(r.rem, r.rem < 0 ? ' neg' : '') + '<td class="l">' + bar(pct(r.used, r.al)) + '</td></tr>').join('');
     $('t-' + g).innerHTML = h + '<tbody>' + tot + (b || '<tr><td colspan="16" class="note">Không có NPP nào trong bộ lọc.</td></tr>') + '</tbody>';
+    sortT('t-' + g);
     if (!F) { const nod = pbSkus.filter((c) => !alloc.some((r) => r.sku === c)); $('pbnote').textContent = nod.length ? 'Mã đi theo phân bổ nhưng file chưa có chi tiết theo NPP: ' + nod.map((c) => c + ' (' + NAME[c] + ')').join(', ') + '.' : ''; }
   };
   const kpi4 = () => { $('k4').textContent = nf.format(rows2.m.concat(rows2.f).filter((r) => r.rem < 0).length); };
@@ -194,10 +210,15 @@ tr.tot td{font-weight:700;background:var(--th)}
   $('onlyco').onchange = (e) => { st.co = e.target.checked; draw(); };
   $('onlypb').onchange = (e) => { st.pb = e.target.checked; draw(); };
   $('q').oninput = (e) => { st.q = e.target.value; draw1(); };
+  const goPb = (code) => { const has = alloc.some((r) => r.sku === code), g = alloc.some((r) => r.g === 'f' && r.sku === code) ? 'f' : 'm'; st.sku[g] = has ? code : ''; draw2(); const t = $('sec-' + g); try { parent.scrollTo({ top: frameElement.getBoundingClientRect().top + parent.scrollY + t.offsetTop - 70, behavior: 'smooth' }); } catch (x) { t.scrollIntoView({ behavior: 'smooth' }); } };
   document.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pb]');
-    if (p) { const g = alloc.some((r) => r.g === 'f' && r.sku === p.dataset.pb) ? 'f' : 'm'; st.sku[g] = alloc.some((r) => r.sku === p.dataset.pb) ? p.dataset.pb : ''; draw2(); const t = $('sec-' + g); try { const fr = frameElement; parent.scrollTo(0, fr.getBoundingClientRect().top + parent.scrollY + t.offsetTop - 70); } catch (x) { t.scrollIntoView(); } return; }
-    const c = e.target.closest('.code'); if (c) copy(c.dataset.c, 'Đã copy mã ' + c.dataset.c);
+    if (p) { goPb(p.dataset.pb); return; }
+    const f = e.target.closest('[data-f]');
+    if (f) { const i = IT[f.dataset.c], k = f.dataset.f, v = k === 'br' ? i.brand : i[k]; if (st[k] === v) { st[k] = ''; if (k === 'br') st.cat = st.vr = ''; if (k === 'cat') st.vr = ''; } else { st[k] = v; st.biz = i.biz; if (k !== 'br') st.br = i.brand; if (k === 'vr') st.cat = i.cat; } draw(); toast(st[k] ? 'Đã lọc: ' + v : 'Đã bỏ lọc ' + v); return; }
+    const c = e.target.closest('.code'); if (!c) return;
+    copy(c.dataset.c, 'Đã copy mã ' + c.dataset.c);
+    if (c.closest('#t1') && alloc.some((r) => r.sku === c.dataset.c)) goPb(c.dataset.c);
   });
   $('cp1').onclick = () => copy(['Mã SP\tTên sản phẩm\t' + dcs1.map((d) => DCV[d]).join('\t')].concat(rows1.map((r) => r.i.code + '\t' + r.i.name + '\t' + r.v.join('\t'))).join('\n'), 'Đã copy ' + rows1.length + ' mã');
   $('xl1').onclick = () => csv('Ton_kho_DC_GT', [['Mã SP', 'Tên sản phẩm', 'DP Name', 'Ngành hàng', 'Nhãn', 'Nhóm hàng', 'Mùi hương', 'CO', 'Phân bổ', ...dcs1.map((d) => DCV[d] + ' tồn GT')]].concat(rows1.map((r) => [r.i.code, r.i.name, r.i.dp, r.i.biz, r.i.brand, r.i.cat, r.i.vr, r.i.co ? 'CO' : '', r.i.pb ? 'Phân bổ' : '', ...r.v])));
