@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207001659">
+<meta name="mv-version" content="20261207001806">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2105,7 +2105,6 @@ dash.calc('skus', {
   const cgPaint = () => document.querySelectorAll('.mv table').forEach((t) => {
     const H = t.tHead ? [...t.tHead.rows] : []; if (!t._cg || H.some((tr) => !tr._cg)) t._cg = cgMap(t); const m = t._cg; if (!m.length) return;
     H.forEach((tr, i) => tr._cg || cgRow(tr, m, i == 0 && H.length > 1));
-    for (const b of [...t.tBodies, t.tFoot]) if (b) for (const tr of b.rows) tr._cg || cgRow(tr, m);
   });
   let cgQ = 0; new MutationObserver(() => { if (!cgQ) cgQ = requestAnimationFrame(() => { cgQ = 0; cgPaint(); }); }).observe(document.body, { childList: true, subtree: true });
 
