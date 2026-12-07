@@ -49,6 +49,7 @@ td.nm{white-space:normal;min-width:220px;max-width:340px}
 td.nm small{display:block;color:var(--mut);font-size:11px}
 td.num{font-variant-numeric:tabular-nums;text-align:right}
 td.zero{color:#bbb}
+.vis:fullscreen{overflow:auto;padding:16px;background:#fff}.vis:fullscreen .tw{max-height:calc(100vh - 150px)}.vis.big{position:fixed;inset:0;z-index:50;overflow:auto;border-radius:0}.vis.big .tw{max-height:calc(100vh - 150px)}
 th.so{cursor:pointer;user-select:none}th.so::after{content:' ' attr(data-s);font-size:10px;opacity:.55}th.so:hover{filter:brightness(.95)}
 td.fx{cursor:pointer}td.fx:hover{text-decoration:underline;color:var(--pb)}td.fx.on{font-weight:700}
 tr.co td{background:var(--co)}
@@ -94,13 +95,13 @@ tr.tot td{font-weight:700;background:var(--th)}
   </div>
   <section class="vis">
     <div class="vis-h"><h2>Tồn kho DC có thể lấy cho GT</h2>
-      <div class="bar-r"><button class="btn" id="cp1">📋 Copy danh sách</button><button class="btn" id="xl1">⤓ Tải Excel</button></div></div>
+      <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="cp1">📋 Copy danh sách</button><button class="btn" id="xl1">⤓ Tải Excel</button></div></div>
     <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm mã SP: copy mã, mã có phân bổ thì lọc luôn bảng phân bổ bên dưới. Bấm Nhãn / Nhóm hàng / Mùi hương để lọc theo, bấm lại để bỏ lọc</span></div>
     <div class="tw"><table id="t1"></table></div>
   </section>
   <section class="vis" id="sec-m">
     <div class="vis-h"><span class="badge">MALE</span><h2>Chi tiết phân bổ theo NPP (đã đi T11 + T12)</h2>
-      <div class="bar-r"><button class="btn" data-xl="m">⤓ Tải Excel</button></div></div>
+      <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" data-xl="m">⤓ Tải Excel</button></div></div>
     <div class="skus" id="skus-m"></div>
     <div class="lg"><span><i style="background:var(--badbg);border:1px solid var(--bad)"></i>NPP đi vượt phân bổ của mã</span><span>Còn lại = Phân bổ − Tổng đã đi</span></div>
     <div class="tw"><table id="t-m"></table></div>
@@ -108,7 +109,7 @@ tr.tot td{font-weight:700;background:var(--th)}
   </section>
   <section class="vis" id="sec-f">
     <div class="vis-h"><span class="badge">FOOD</span><h2>Phân bổ hàng CO Food theo NPP (số thùng, T11 + T12)</h2>
-      <div class="bar-r"><button class="btn" data-xl="f">⤓ Tải Excel</button></div></div>
+      <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" data-xl="f">⤓ Tải Excel</button></div></div>
     <div class="skus" id="skus-f"></div>
     <div class="lg"><span><i style="background:var(--badbg);border:1px solid var(--bad)"></i>NPP nhập vượt phân bổ của mã</span><span>Còn lại = (Phân bổ T11 + T12) − Tổng đã nhập</span></div>
     <div class="tw"><table id="t-f"></table></div>
@@ -210,6 +211,17 @@ tr.tot td{font-weight:700;background:var(--th)}
   $('onlyco').onchange = (e) => { st.co = e.target.checked; draw(); };
   $('onlypb').onchange = (e) => { st.pb = e.target.checked; draw(); };
   $('q').oninput = (e) => { st.q = e.target.value; draw1(); };
+  const fsOn = () => document.fullscreenElement || document.querySelector('.vis.big');
+  const fsSync = () => document.querySelectorAll('[data-fs]').forEach((b) => { b.textContent = b.closest('.vis') === fsOn() ? '✕ Thu nhỏ' : '⛶ Phóng to'; });
+  document.addEventListener('fullscreenchange', fsSync);
+  document.addEventListener('click', (e) => {
+    const z = e.target.closest('[data-zm]');
+    if (z) { const t = z.closest('.vis').querySelector('table'), f = Math.min(18, Math.max(10, (parseFloat(t.style.fontSize) || 12.5) + +z.dataset.zm)); t.style.fontSize = f + 'px'; return; }
+    const b = e.target.closest('[data-fs]'); if (!b) return;
+    const v = b.closest('.vis');
+    if (fsOn()) { if (document.fullscreenElement) document.exitFullscreen(); v.classList.remove('big'); try { parent.postMessage({ mvbig: 0 }, '*'); } catch (x) {} fsSync(); return; }
+    if (v.requestFullscreen && document.fullscreenEnabled) v.requestFullscreen().catch(() => { v.classList.add('big'); fsSync(); }); else { v.classList.add('big'); fsSync(); }
+  });
   const goPb = (code) => { const has = alloc.some((r) => r.sku === code), g = alloc.some((r) => r.g === 'f' && r.sku === code) ? 'f' : 'm'; st.sku[g] = has ? code : ''; draw2(); const t = $('sec-' + g); try { parent.scrollTo({ top: frameElement.getBoundingClientRect().top + parent.scrollY + t.offsetTop - 70, behavior: 'smooth' }); } catch (x) { t.scrollIntoView({ behavior: 'smooth' }); } };
   document.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pb]');

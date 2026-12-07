@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207155933">
+<meta name="mv-version" content="20261207160235">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -999,7 +999,7 @@
      </div>
 
      <div class="mv-page" id="p-sachet" hidden><iframe id="sc-if" title="Dầu gội dây T12"></iframe><i data-draw="scf" hidden></i></div>
-     <div class="mv-page" id="p-dc" hidden><iframe id="dc-if" title="Tồn kho DC"></iframe></div>
+     <div class="mv-page" id="p-dc" hidden><iframe id="dc-if" title="Tồn kho DC" allowfullscreen></iframe></div>
 <div class="mv-page" id="p-pivot" hidden><iframe id="pv-if" title="Tự tạo bảng"></iframe></div>
      <div class="mv-page" id="p-onepage" hidden>
       <section class="vis" id="op">
@@ -2144,7 +2144,7 @@ dash.calc('skus', {
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
-    if (name === 'dc') ifLoad('dc-if', ['/_blob/eb88c97fc1bca138dcaeea37c6f07a36', GH + 'dc/index.html'], () => scPost());
+    if (name === 'dc') ifLoad('dc-if', ['/_blob/996ac886b410d7f45ed0877bfa3253d3', GH + 'dc/index.html'], () => scPost());
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/a75eba90f2c79baa2d7259679dbc5fdd', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
