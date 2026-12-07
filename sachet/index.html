@@ -114,9 +114,9 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 <div class="bx ec"><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
 </div></section>
 
-<section class="vis" id="p-r"><div class="vis-h"><h2>Performance theo Region / slab</h2>
+<section class="vis" id="p-r"><div class="vis-h"><h2>Performance theo Zone / slab</h2>
 <div class="seg" id="rseg"><button type="button" data-r="0">Thu gọn</button><button type="button" data-r="1">⌄ Mở hết</button></div>
-<div class="bar-r"><button class="btn xl" data-t="tr" data-n="Region_Slab" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
+<div class="bar-r"><button class="btn xl" data-t="tr" data-n="Zone_Slab" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
 <div class="tw"><table class="mt" id="tr"></table></div></section>
 
 <section class="vis" id="p-n"><div class="vis-h"><h2>Performance theo Zone / SS / NPP</h2>
@@ -255,16 +255,16 @@ function nppTable(pu,ids){
 const ropen=new Set();
 function regTable(pus,ids){
  const G=colsG(),node=(n,a)=>({n,a,m:met(a)});
- const regs=uniq(ids.map(i=>U[i][3]));
- let h=head('Region / Slab',G)+'<tbody>';const all=[];
- for(const r of regs){const us=ids.filter(i=>U[i][3]===r);const sl=SL.map((s,k)=>node(s,merge(us.map(i=>pus[i][k]))));const R=node(r,merge(sl.map(x=>x.a)));all.push(R);const k='r|'+r;
+ const regs=uniq(ids.map(i=>U[i][0]));
+ let h=head('Zone / Slab',G)+'<tbody>';const all=[];
+ for(const r of regs){const us=ids.filter(i=>U[i][0]===r);const sl=SL.map((s,k)=>node(s,merge(us.map(i=>pus[i][k]))));const R=node(r,merge(sl.map(x=>x.a)));all.push(R);const k='r|'+r;
   h+=`<tr class="lz"><td><button type="button" class="tg" data-k="${esc(k)}">${ropen.has(k)?'▼':'▶'}</button>${esc(r)}</td>${cells(G,R)}</tr>`;
   if(ropen.has(k))sl.forEach((x,si)=>{if(!x.a.rf.some(v=>v)&&!x.a.rm.some(v=>v))return;h+=`<tr><td style="padding-left:30px"><span class="gh"><i style="background:${COL[si]}"></i>${esc(x.n)}</span></td>${cells(G,x)}</tr>`})}
  h+=`</tbody><tfoot><tr><td>Tổng</td>${cells(G,node('Tổng',merge(all.map(x=>x.a))))}</tr></tfoot>`;
  document.getElementById('tr').innerHTML=h;
 }
 document.getElementById('tr').addEventListener('click',e=>{const t=e.target.closest('button.tg');if(!t)return;const k=t.dataset.k;ropen.has(k)?ropen.delete(k):ropen.add(k);render()});
-document.getElementById('rseg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ropen.clear();if(t.dataset.r==='1')for(const u of U)ropen.add('r|'+u[3]);render()});
+document.getElementById('rseg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ropen.clear();if(t.dataset.r==='1')for(const u of U)ropen.add('r|'+u[0]);render()});
 function setDepth(d){depth=Math.max(0,Math.min(2,d));open.clear();for(const u of U){if(depth>=1)open.add('z|'+u[0]);if(depth>=2)open.add('s|'+u[0]+'|'+u[1])}}
 document.querySelector('#p-n .seg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=+t.dataset.d;setDepth(d===9?2:depth+d);render()});
 document.getElementById('tn').addEventListener('click',e=>{const t=e.target.closest('button.tg');if(!t)return;const k=t.dataset.k;open.has(k)?open.delete(k):open.add(k);render()});
