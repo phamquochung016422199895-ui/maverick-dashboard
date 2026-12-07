@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207001848">
+<meta name="mv-version" content="20261207021821">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2113,7 +2113,7 @@ dash.calc('skus', {
   const scLoad = () => {
     const f = document.getElementById('sc-if'); if (!f || f.dataset.ok) return; f.dataset.ok = 1;
     f.onload = () => { const d = f.contentDocument; if (!d || !d.body) return; const h = () => { f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); scPost(); };
-    const U = ['/_blob/2d63971349e62c43e546e6ac08043be6', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
+    const U = ['/_blob/681d07af17c6c42d9993d0260e403e21', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
     const go = (i) => i < U.length && fetch(U[i]).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => { f.srcdoc = t; }).catch(() => go(i + 1));
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
