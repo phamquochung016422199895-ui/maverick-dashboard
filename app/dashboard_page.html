@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207113938">
+<meta name="mv-version" content="20261207131208">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -478,7 +478,7 @@
     <div class="mv-brand">
       <div>
       <h1><span class="l-vi">App theo dõi hoạt động <span class="gold">Focus</span> Male GT tháng 12</span><span class="l-en">Male GT <span class="gold">Focus</span> activities tracker · December</span></h1>
-      <p>GT Pre-Order · 02/11 – 05/12/2026 · 7 SKU <span class="mv-sync" data-draw="sync"></span></p>
+      <p>GT Pre-Order · <span data-draw="period">02/11 – 07/12/2026</span> · 7 SKU <span class="mv-sync" data-draw="sync"></span></p>
       </div>
     </div>
     <div class="mv-top-r">
@@ -508,7 +508,7 @@
         <div class="sl-inner">
           <div class="sl-actions">
             <button type="button" class="sl-link" id="d-nov"><span class="l-vi">Cả tháng 11</span><span class="l-en">All of Nov</span></button>
-            <button type="button" class="sl-link" id="d-dec">01 – 05/12</button>
+            <button type="button" class="sl-link" id="d-dec" data-draw="decl">01 – 07/12</button>
             <button type="button" class="sl-link" id="d-all"><span class="l-vi">Tất cả ngày</span><span class="l-en">All dates</span></button>
           </div>
           <div class="cal" data-draw="sl-date"></div>
@@ -1736,7 +1736,7 @@ dash.calc('skus', {
     const chosen = new Set(list('date'));
     const all = allDates();
     const nodes = [];
-    const months = [['2026-11', T('Tháng 11/2026'), 30], ['2026-12', T('Tháng 12/2026'), 3]];
+    const months = [['2026-11', T('Tháng 11/2026'), 30], ['2026-12', T('Tháng 12/2026'), 31]];
     for (const [ym, title, days] of months) {
       nodes.push(el('div', 'cal-m', title));
       ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((w) => nodes.push(el('div', 'cal-h', T(w))));
@@ -1812,6 +1812,9 @@ dash.calc('skus', {
   });
 
   // ---- matrix
+  const dmy = (x) => x.slice(8, 10) + '/' + x.slice(5, 7);
+  dash.draw('period', (e) => { const a = allDates(); if (a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]) + '/' + a[a.length - 1].slice(0, 4); });
+  dash.draw('decl', (e) => { const a = allDates().filter((d) => d.slice(5, 7) === '12'); if (a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]); });
   dash.draw('sync', (e) => {
     const d = dash.data('inv');
     const m = d && d.status === 'ok' && Array.isArray(d.meta) ? d.meta.find((x) => x.label === 'Dữ liệu cập nhật lúc') : null;
