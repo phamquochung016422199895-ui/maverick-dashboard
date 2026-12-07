@@ -83,11 +83,14 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .rr .bar span{margin-left:auto;padding-left:10px;font-weight:600}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
 .ch2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bx{border:1px solid #d9d2c3;border-radius:8px;padding:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.bx.gv{border-top:4px solid #1f6fb2}.bx.ec{border-top:4px solid #2a9d8f}
+.bx.gv h2{color:#1f6fb2}.bx.ec h2{color:#1d7a6f}
 .fig{position:relative;height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#18181b;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none;z-index:3}
-@media(max-width:600px){.rr .r{grid-template-columns:1fr}.fig{height:280px}.ch2{gap:6px}.fc{max-width:none}.btn .lb{display:none}}
+@media(max-width:600px){.rr .r{grid-template-columns:1fr}.fig{height:280px}.ch2{gap:6px}.bx{padding:6px}.fc{max-width:none}.btn .lb{display:none}}
 </style>
 </head>
 <body>
@@ -104,12 +107,12 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 <section class="vis" id="p-s"><div class="vis-h"><h2 id="sh"></h2><div class="bar-r"><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
 <div class="leg" id="leg"></div>
 <div class="ch2">
-<div><div class="vis-h" style="margin-bottom:4px"><h2 id="h1"></h2></div><div class="fig" id="c1"><svg></svg><div class="tip"></div></div></div>
-<div><div class="vis-h" style="margin-bottom:4px"><h2 id="h2"></h2></div><div class="fig" id="c2"><svg></svg><div class="tip"></div></div></div>
+<div class="bx gv"><div class="vis-h" style="margin-bottom:4px"><h2 id="h1"></h2></div><div class="fig" id="c1"><svg></svg><div class="tip"></div></div></div>
+<div class="bx ec"><div class="vis-h" style="margin-bottom:4px"><h2 id="h2"></h2></div><div class="fig" id="c2"><svg></svg><div class="tip"></div></div></div>
 </div>
 <div class="grid2">
-<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h1b"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t1"></table></div></div>
-<div><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
+<div class="bx gv"><div class="vis-h" style="margin-bottom:6px"><h2 id="h1b"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t1"></table></div></div>
+<div class="bx ec"><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
 </div></section>
 
 <section class="vis" id="p-r"><div class="vis-h"><h2>Performance theo Region / slab</h2>
