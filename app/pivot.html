@@ -74,7 +74,7 @@ tbody tr:hover td{background:#fbf8f1}
     </div>
   </div>
   <div class="card">
-    <div class="bar"><div class="flt" id="flt"></div><div style="display:flex;gap:8px"><button class="btn" id="clr">Xoá bảng</button><button class="btn pri" id="xl">⤓ Tải Excel</button></div></div>
+    <div class="bar"><div class="flt" id="flt"></div><div style="display:flex;gap:8px"><button class="btn" id="clr">Xoá bảng</button><button class="btn" id="raw">⤓ Tải data gốc</button><button class="btn pri" id="xl">⤓ Tải Excel</button></div></div>
     <div class="tw" id="out"></div>
   </div>
 </div>
@@ -100,6 +100,10 @@ tbody tr:hover td{background:#fbf8f1}
       ['region', 'Miền'], ['zone', 'Zone'], ['ss', 'Giám sát (SS)'], ['npp_code', 'Mã NPP'], ['distributor', 'Nhà phân phối'], ['sku_code', 'Mã SP'],
       ['qty', 'Tồn có thể bán (SL)', null, 1], ['value', 'Giá trị tồn (VNĐ)', null, 1], ['avg_day', 'Bán BQ/ngày (VNĐ)', null, 1]],
       def: { rows: ['zone', 'distributor'], cols: [], vals: [['value', 'sum']] } },
+    sachet: { name: 'Dầu gội dây', file: 'Dau_goi_day', src: ['/_blob/481c3c0410261f2a563ae52615a9108b', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/pivot.json'], f: [
+      ['region', 'Miền'], ['zone', 'Zone'], ['supervisor', 'Giám sát (SS)'], ['distributor', 'Nhà phân phối'], ['salesrep', 'NVBH'], ['slab', 'Slab'], ['brand', 'Nhãn'], ['month', 'Tháng'],
+      ['value', 'Gross.VNĐ cả tháng', null, 1], ['value_mtd', 'Gross.VNĐ MTD (1–5)', null, 1], ['ec', 'EC mua cả tháng', null, 1], ['ec_mtd', 'EC mua MTD (1–5)', null, 1]],
+      def: { rows: ['zone'], cols: ['month'], vals: [['value_mtd', 'sum'], ['ec_mtd', 'sum']] }, note: 'EC cộng 2 nhãn có thể trùng EC mua cả 2 nhãn.' },
     stockall: { name: 'Tồn kho NPP (tất cả)', file: 'Ton_kho_NPP', f: [
       ['region', 'Miền'], ['zone', 'Zone'], ['ss', 'Giám sát (SS)'], ['npp_code', 'Mã NPP'], ['distributor', 'Nhà phân phối'], ['biz', 'Ngành'], ['brand', 'Nhãn'], ['group', 'Nhóm SP'], ['variant', 'Hương'], ['sku_code', 'Mã SP'], ['sku_name', 'Tên SP'],
       ['qty', 'Tồn có thể bán (SL)', null, 1], ['case', 'Quy cách (chai/thùng)', null, 1], ['avg', 'AVG 90 ngày (SL)', null, 1], ['val', 'Giá trị tồn (VNĐ)', null, 1]],
@@ -116,9 +120,19 @@ tbody tr:hover td{background:#fbf8f1}
   const F = () => Object.fromEntries(DS[cur].f.map(([k, n, fn, num]) => [k, { k, n, fn, num }]));
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const get = (f, r) => f.fn ? f.fn(r) : r[f.k];
+  const EXT = {};
+  const extData = (k) => {
+    const S = DS[k].src; if (!S) return P ? P.dash.data(k) : null;
+    if (EXT[k]) return EXT[k]; EXT[k] = { status: 'loading' };
+    const A = P && P.location.protocol === 'https:' && !/github|raw\./.test(P.location.host);
+    const go = (i) => i >= S.length ? (EXT[k] = { status: 'error' }, render()) : fetch(S[i]).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => {
+      const C = j.columns, D = j.dict || {}; EXT[k] = { status: 'ok', data: j.rows.map((r) => { const o = {}; C.forEach((c, x) => { o[c] = D[c] ? D[c][r[x]] : r[x]; }); return o; }) }; render();
+    }).catch(() => go(i + 1));
+    go(A && !S[0].includes('__') ? 0 : 1); return EXT[k];
+  };
   const rowsOf = () => {
     if (!P) return { rows: [], note: 'Mở trang này trong app để dùng dữ liệu.' };
-    const d = P.dash.data(cur); if (!d || d.status !== 'ok') return { rows: null, note: 'Đang tải dữ liệu…' };
+    const d = extData(cur); if (!d || d.status !== 'ok') return { rows: null, note: d && d.status === 'error' ? 'Chưa tải được dữ liệu nguồn này.' : 'Đang tải dữ liệu…' };
     let rows = d.data; const p = P.dash.params(), act = [];
     for (const k in FMAP) {
       const v = p[k]; if (!Array.isArray(v) || !v.length) continue;
@@ -154,7 +168,7 @@ tbody tr:hover td{background:#fbf8f1}
   const MAXC = 80;
   const render = () => {
     const out = document.getElementById('out'), b = build(), flt = document.getElementById('flt');
-    flt.innerHTML = b.res.note; out.replaceChildren();
+    flt.innerHTML = b.res.note + (DS[cur].note ? ' · ' + DS[cur].note : ''); out.replaceChildren();
     if (!b.R) { out.append(el('div', 'empty', b.res.note)); return; }
     if (!b.R.length && !b.C.length && !lay().vals.length) { out.append(el('div', 'empty', 'Kéo ít nhất một trường vào Hàng hoặc Giá trị để tạo bảng.')); return; }
     const cols = b.cols.slice(0, MAXC), multi = b.C.length > 0, V = b.V;
@@ -196,6 +210,16 @@ tbody tr:hover td{background:#fbf8f1}
     ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8"?><styleSheet ' + M + '><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf/><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="3" applyNumberFormat="1"/></cellXfs></styleSheet>'],
     ['xl/worksheets/sheet1.xml', '<?xml version="1.0" encoding="UTF-8"?><worksheet ' + M + '><sheetData>' + rows.map((r, i) => '<row>' + r.map((v) => cs(v, i < 2 && typeof v === 'string')).join('') + '</row>').join('') + '</sheetData></worksheet>']
   ]);
+  const saveX = async (blob, fname) => {
+    if (P && P.mvSave) { try { await P.mvSave(blob, fname); return; } catch (e) {} }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.append(a); a.click(); a.remove();
+  };
+  const stamp = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
+  document.getElementById('raw').addEventListener('click', async () => {
+    const res = rowsOf(); if (!res.rows) return; const fs = Object.values(F());
+    const rows = [fs.map((f) => f.n), ...res.rows.map((r) => fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }))];
+    await saveX(xlsx(DS[cur].name.slice(0, 31), rows), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
+  });
   document.getElementById('xl').addEventListener('click', async () => {
     const pv = window.__pv; if (!pv) return; const { b, V, vv, multi } = pv, rows = [];
     const lab = (v) => vLab(v);
@@ -263,7 +287,7 @@ tbody tr:hover td{background:#fbf8f1}
   for (const k in DS) { const b = el('button', null, DS[k].name); b.dataset.k = k; b.addEventListener('click', () => { cur = k; L._ = k; save(); draw(); }); dsb.append(b); }
   addEventListener('message', (e) => { if (e.data && e.data.mvp) render(); });
   draw();
-  if (P) { let n = 0; const w = () => { const d = P.dash.data(cur); if ((!d || d.status !== 'ok') && n++ < 60) setTimeout(w, 500); else render(); }; w(); }
+  if (P) { let n = 0; const w = () => { const d = extData(cur); if ((!d || d.status !== 'ok') && n++ < 60) setTimeout(w, 500); else render(); }; w(); }
 })();
 </script>
 </body>
