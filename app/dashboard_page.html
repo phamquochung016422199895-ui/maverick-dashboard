@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207035303">
+<meta name="mv-version" content="20261207041155">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -463,7 +463,7 @@
 .tg-grp>.mv-tab{order:2;display:none;align-items:center;gap:6px;padding:8px 14px;font-size:13.5px}
 .tg-grp.on>.mv-tab{display:inline-flex}
 .mv-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--mv-gold)}
-#sc-if{width:100%;min-height:80vh;border:0;display:block}
+#sc-if,#pv-if{width:100%;min-height:80vh;border:0;display:block}
 .mv-dl{position:relative}.mv-dl summary{list-style:none}#mv-dl{position:fixed;z-index:60;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;padding:6px;display:grid;min-width:230px;box-shadow:0 8px 24px #0003}#mv-dl a{padding:7px 10px;color:var(--color-fg);text-decoration:none;font-size:13px;border-radius:6px}#mv-dl a:hover{background:var(--mv-sel-soft)}
 .mv.pg-sc #sl-nvbh,.mv:not(.pg-sc) #sl-br{display:none}
 @media (max-width:640px){.tg-lb{padding:6px 4px;font-size:11px;letter-spacing:.03em}.tg-lb small{display:none}.tg-grp>.mv-tab{padding:7px 9px;font-size:12px}}
@@ -998,6 +998,7 @@
      </div>
 
      <div class="mv-page" id="p-sachet" hidden><iframe id="sc-if" title="Dầu gội dây T12"></iframe><i data-draw="scf" hidden></i></div>
+     <div class="mv-page" id="p-pivot" hidden><iframe id="pv-if" title="Tự tạo bảng"></iframe></div>
      <div class="mv-page" id="p-onepage" hidden>
       <section class="vis" id="op">
         <div class="vis-h"><h2><span class="l-vi">One Page chương trình T12 cần focus</span><span class="l-en">December focus program one-pagers</span></h2></div>
@@ -1306,7 +1307,7 @@ for (const [CK, BZ0] of [['satree', 'Male'], ['satree_fe', 'Female'], ['satree_f
 
 
 dash.loader('focus', {
-  description: 'DSKH cần Focus T12 (file tracking Male), mỗi dòng 1 EC. t_mv = trong list cần bao phủ Maverick, t_dg = trong list DG dây cần bán thêm chai; mv / dg = Gross.VNĐ Maverick / dầu gội chai T12 (TT sau KM, hoá đơn) của EC đó.',
+  description: 'DSKH Focus T12, mỗi dòng 1 EC.',
   fn: ({ answer }) => {
     const cols = answer.columns, dict = answer.dict;
     const rows = answer.rows.map((r) => { const o = {}; cols.forEach((c, i) => { o[c] = dict[c] ? dict[c][r[i]] : r[i]; }); return o; });
@@ -1406,7 +1407,7 @@ dash.calc('bytype', {
 
 dash.calc('matrix', {
   inputs: ['inv'], title: 'Bảng hiệu quả Zone → NPP → NVBH',
-  description: 'Mỗi dòng là một Zone, NPP hoặc NVBH (level 1, 2, 3). Cột theo loại: EC mua loại đó, chai, drop size. % ≥2 lần = EC mua lại cùng một SKU ở ≥2 ngày khác nhau / EC mua.',
+  description: 'Ma trận Zone/NPP/NVBH theo loại SP.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
     const total = d3.sum(rows, (r) => r.value);
@@ -2111,24 +2112,25 @@ dash.calc('skus', {
   let cgQ = 0; new MutationObserver(() => { if (!cgQ) cgQ = requestAnimationFrame(() => { cgQ = 0; cgPaint(); }); }).observe(document.body, { childList: true, subtree: true });
 
   // ---- pages (tabs)
-  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage', sachet: 'p-sachet' };
-  const scLoad = () => {
-    const f = document.getElementById('sc-if'); if (!f || f.dataset.ok) return; f.dataset.ok = 1;
-    f.onload = () => { const d = f.contentDocument; if (!d || !d.body) return; const h = () => { f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); scPost(); };
-    const U = ['/_blob/551c7f0fb6e2d463bf8e18e3c45ff158', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/index.html'];
+  const PAGES = { overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage', sachet: 'p-sachet', pivot: 'p-pivot' };
+  const ifLoad = (id, U, cb) => {
+    const f = document.getElementById(id); if (!f || f.dataset.ok) return; f.dataset.ok = 1;
+    f.onload = () => { const d = f.contentDocument; if (!d || !d.body) return; const h = () => { f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); cb && cb(); };
     const go = (i) => i < U.length && fetch(U[i]).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => { f.srcdoc = t; }).catch(() => go(i + 1));
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
+  const GH = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
+  const scLoad = () => ifLoad('sc-if', ['/_blob/551c7f0fb6e2d463bf8e18e3c45ff158', GH + 'sachet/index.html'], () => scPost());
   const scPost = () => {
     const f = document.getElementById('sc-if'), d = dash.data('focus'); if (!f || !f.contentWindow || d.status !== 'ok') return;
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
     f.contentWindow.postMessage({ mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r) => String(r.distributor).trim()))] : null }, '*');
   };
-  document.querySelectorAll('#mv-dl').forEach((box) => { const d = box.parentNode; d.addEventListener('toggle', () => { const r = d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', () => { d.open = false; }, { passive: true }); return [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t]) => { const a = el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); });
+  document.querySelectorAll('#mv-dl').forEach((box) => { const d = box.parentNode; d.addEventListener('toggle', () => { const r = d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', () => { d.open = false; }, { passive: true }); [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t]) => { const a = el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); const p = el('a', null, '⚙ Tự tạo bảng (kéo thả trường)'); p.href = '#'; p.style.fontWeight = 700; p.addEventListener('click', (e) => { e.preventDefault(); d.open = false; showPage('pivot'); tgSync(); scrollTo(0, 0); }); box.prepend(p); });
   let scB = null;
   document.querySelectorAll('#scbr').forEach((l) => l.addEventListener('change', (e) => { scB = e.target.value || null; document.getElementById('st-br').textContent = scB || 'Tất cả'; document.getElementById('sl-br').classList.toggle('on', !!scB); scPost(); }));
   addEventListener('message', (e) => { if (e.data && e.data.mvready) scPost(); });
-  dash.draw('scf', () => scPost());
+  dash.draw('scf', () => { scPost(); const g = document.getElementById('pv-if'); if (g && g.contentWindow) g.contentWindow.postMessage({ mvp: 1 }, '*'); });
   const showPage = (name) => {
     if (!PAGES[name]) name = 'overview';
     document.querySelectorAll('.mv-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.page === name)));
@@ -2136,6 +2138,7 @@ dash.calc('skus', {
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
+    if (name === 'pivot') ifLoad('pv-if', ['/_blob/f55498e48d8b9fae0b106489d687eb26', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
     if (/^(focus|sachet)$/.test(was) !== /^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k) => { dash.draw('sl-' + k); dash.draw('st-' + k); });
