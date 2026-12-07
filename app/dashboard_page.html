@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207041155">
+<meta name="mv-version" content="20261207045816">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2138,7 +2138,7 @@ dash.calc('skus', {
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
-    if (name === 'pivot') ifLoad('pv-if', ['/_blob/f55498e48d8b9fae0b106489d687eb26', GH + 'app/pivot.html']);
+    if (name === 'pivot') ifLoad('pv-if', ['/_blob/369df9754c4c20859af9afb6c190de9f', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
     if (/^(focus|sachet)$/.test(was) !== /^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k) => { dash.draw('sl-' + k); dash.draw('st-' + k); });
