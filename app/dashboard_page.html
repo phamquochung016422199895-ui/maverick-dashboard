@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261207025449">
+<meta name="mv-version" content="20261207035303">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -464,6 +464,7 @@
 .tg-grp.on>.mv-tab{display:inline-flex}
 .mv-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--mv-gold)}
 #sc-if{width:100%;min-height:80vh;border:0;display:block}
+.mv-dl{position:relative}.mv-dl summary{list-style:none}#mv-dl{position:fixed;z-index:60;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;padding:6px;display:grid;min-width:230px;box-shadow:0 8px 24px #0003}#mv-dl a{padding:7px 10px;color:var(--color-fg);text-decoration:none;font-size:13px;border-radius:6px}#mv-dl a:hover{background:var(--mv-sel-soft)}
 .mv.pg-sc #sl-nvbh,.mv:not(.pg-sc) #sl-br{display:none}
 @media (max-width:640px){.tg-lb{padding:6px 4px;font-size:11px;letter-spacing:.03em}.tg-lb small{display:none}.tg-grp>.mv-tab{padding:7px 9px;font-size:12px}}
 @container (max-width: 600px) { .mv-tab { padding: 6px 12px; } }
@@ -484,6 +485,7 @@
       <div class="mv-lang" role="group" aria-label="Ngôn ngữ" data-en-aria-label="Language"><button type="button" data-lang="vi" aria-pressed="true">VI</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <button type="button" class="mv-btn mv-btn-navy mv-pane-btn" id="mv-pane-toggle" aria-expanded="true" aria-controls="slicers"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="pt-hide"><span class="l-vi">Ẩn bộ lọc</span><span class="l-en">Hide filters</span></span><span class="pt-show" hidden><span class="l-vi">Hiện bộ lọc</span><span class="l-en">Show filters</span></span></button>
       <button type="button" class="mv-btn mv-btn-navy mv-fs-btn" id="mv-fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="fs-on"><span class="l-vi">Toàn màn hình</span><span class="l-en">Full screen</span></span><span class="fs-off" hidden><span class="l-vi">Thoát toàn màn hình</span><span class="l-en">Exit full screen</span></span></button>
+      <details class="mv-dl"><summary class="mv-btn mv-btn-navy">⤓ Tải data raw</summary><div id="mv-dl"></div></details>
       <button type="button" class="mv-btn mv-btn-navy" id="mv-clear-all"><span class="l-vi">Xoá tất cả bộ lọc</span><span class="l-en">Clear all filters</span></button>
     </div>
       <span class="mv-live" id="mv-live" hidden title="Số người đang mở dashboard (ẩn danh, cập nhật vài phút một lần)" data-en-title="People with the dashboard open (anonymous, updates every few minutes)"><i></i><b></b> <span class="l-vi">đang xem</span><span class="l-en">viewing</span></span>
@@ -1350,7 +1352,7 @@ dash.calc('focustree', {
 
 dash.calc('stockreg', {
   inputs: ['stock'], title: 'NPP cần nhập theo Zone → NPP',
-  description: 'npp = số NPP; npp_need = số NPP cần nhập ≥1 nhóm hàng; gn_<nhóm> (dg = Dầu gội, g3 = Tắm gội 3in1, km = Khử mùi) = số NPP có bán nhóm đó trong kỳ mà tồn có thể bán < 1 thùng; gc_<nhóm> = số thùng tồn (ở dòng NPP). Lọc theo Miền, Zone, NPP.',
+  description: 'Số NPP cần nhập theo Zone và nhóm hàng.',
   fn: (stock) => {
     const p = dash.params(), s = mv.sel(p);
     const rows = stock.filter((r) => (!s.region || s.region.has(r.region)) && (!s.zone || s.zone.has(r.zone)) && (!s.npp || s.npp.has(r.distributor)) && (!s.ss || (r.ss || '').split('|').some((x) => s.ss.has(x))));
@@ -1448,7 +1450,7 @@ dash.calc('daily', {
 
 dash.calc('rep', {
   inputs: ['inv'], title: 'Mua lại (cùng SKU)',
-  description: 'Mua lại = cùng EC mua lại chính SKU đó. 2m: EC mua một SKU trong T11 và mua lại SKU đó trong T12 (giá trị = phần T12 của các SKU đó). 2x: EC mua một SKU ở ≥2 ngày khác nhau (giá trị = các lần sau lần đầu của SKU đó). Theo bộ lọc đang chọn.',
+  description: 'Mua lại cùng SKU theo loại sản phẩm.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
     const rp = mv.repeats(rows);
@@ -1500,7 +1502,7 @@ dash.calc('stores', {
 
 dash.calc('tree', {
   inputs: ['inv'], title: 'Cây Zone → SS → NPP → NVBH',
-  description: 'Mỗi dòng là một nút của cây (level 0 là Tổng). Gross.VNĐ T11/T12 theo ngày đặt; EC mới T12 = mua T12 mà chưa mua T11; EC mua lại = mua ở ≥2 ngày khác nhau; drop_* = chai loại đó / EC mua loại đó. Theo bộ lọc đang chọn.',
+  description: 'Cây performance theo Zone.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
     const LV = ['zone', 'supervisor', 'distributor', 'salesrep'];
@@ -1520,7 +1522,7 @@ dash.calc('tree', {
 
 dash.calc('zsku', {
   inputs: ['inv'], title: 'Zone → SS → NPP → NVBH theo nhóm hàng',
-  description: 'Mỗi dòng là một nút của cây (level 0 là Tổng). Nhóm n theo thứ tự Dầu gội, Tắm gội 3in1, Khử mùi: nr_n = Gross.VNĐ, ec_n = EC mua nhóm đó, drop_n = chai / EC, rep_n = EC mua lại cùng một SKU của nhóm ở ≥2 ngày / EC. Theo bộ lọc đang chọn.',
+  description: 'Cây Zone theo nhóm hàng.',
   fn: (inv) => {
     const rows = mv.filter(inv, dash.params());
     const LV = ['zone', 'supervisor', 'distributor', 'salesrep'];
@@ -2122,6 +2124,7 @@ dash.calc('skus', {
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
     f.contentWindow.postMessage({ mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r) => String(r.distributor).trim()))] : null }, '*');
   };
+  document.querySelectorAll('#mv-dl').forEach((box) => { const d = box.parentNode; d.addEventListener('toggle', () => { const r = d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', () => { d.open = false; }, { passive: true }); return [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t]) => { const a = el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); });
   let scB = null;
   document.querySelectorAll('#scbr').forEach((l) => l.addEventListener('change', (e) => { scB = e.target.value || null; document.getElementById('st-br').textContent = scB || 'Tất cả'; document.getElementById('sl-br').classList.toggle('on', !!scB); scPost(); }));
   addEventListener('message', (e) => { if (e.data && e.data.mvready) scPost(); });
