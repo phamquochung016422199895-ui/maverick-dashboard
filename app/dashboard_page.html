@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261210080738">
+<meta name="mv-version" content="20261210082717">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -926,7 +926,7 @@
           </table>
         </div>
       </section>
-<iframe id="rs-if" title="Kế hoạch nhập hàng NPP" allowfullscreen></iframe>
+<iframe id="rs-if" title="Data Raw tồn kho" allowfullscreen></iframe>
      </div>
      <div class="mv-page" id="p-focus" hidden>
       <section class="fk-grid" aria-label="Chỉ số DSKH Focus" data-en-aria-label="Focus outlet metrics">
@@ -2149,7 +2149,7 @@ dash.calc('skus', {
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
     if (name === 'dc') ifLoad('dc-if', ['/_blob/4a86b56259f72f397a0ddfa33bd62470', GH + 'dc/index.html'], () => scPost());
-    if (name === 'stockall') ifLoad('rs-if', ['/_blob/230d5c787986e00a11f944ba7b72d415', GH + 'rs/index.html'], () => scPost());
+    if (name === 'stockall') ifLoad('rs-if', ['/_blob/1cee0527b73ea207e6fc89b86850f8e3', GH + 'rs/index.html'], () => scPost());
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/9dfb27fe536f998417d86d867bd6697f', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
