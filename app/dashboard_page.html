@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261210022731">
+<meta name="mv-version" content="20261210080738">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -464,7 +464,7 @@
 .tg-grp.on>.mv-tab{display:inline-flex}
 .mv-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--mv-gold)}
 .sa-npp td:not(:first-child),.sa-npp th:not(:first-child),#stock-reg td:not(:first-child),#stock-reg th:not(:first-child){text-align:center!important}
-#sc-if,#pv-if,#dc-if{width:100%;min-height:80vh;border:0;display:block}
+#sc-if,#pv-if,#dc-if,#rs-if{width:100%;min-height:80vh;border:0;display:block}#rs-if{margin-top:16px}
 .mv-dl{position:relative}.mv-dl summary{list-style:none}#mv-dl{position:fixed;z-index:60;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;padding:6px;display:grid;min-width:230px;box-shadow:0 8px 24px #0003}#mv-dl a{padding:7px 10px;color:var(--color-fg);text-decoration:none;font-size:13px;border-radius:6px}#mv-dl a:hover{background:var(--mv-sel-soft)}
 .mv.pg-sc #sl-nvbh,.mv:not(.pg-sc) #sl-br{display:none}
 @media (max-width:640px){.tg-lb{padding:6px 4px;font-size:11px;letter-spacing:.03em}.tg-lb small{display:none}.tg-grp>.mv-tab{padding:7px 9px;font-size:12px}}
@@ -926,6 +926,7 @@
           </table>
         </div>
       </section>
+<iframe id="rs-if" title="Kế hoạch nhập hàng NPP" allowfullscreen></iframe>
      </div>
      <div class="mv-page" id="p-focus" hidden>
       <section class="fk-grid" aria-label="Chỉ số DSKH Focus" data-en-aria-label="Focus outlet metrics">
@@ -2133,7 +2134,7 @@ dash.calc('skus', {
     const d = dash.data('focus'); if (d.status !== 'ok') return;
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
     const m = { mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r) => String(r.distributor).trim()))] : null };
-    ['sc-if', 'dc-if'].forEach((i) => { const f = document.getElementById(i); if (f && f.contentWindow) f.contentWindow.postMessage(m, '*'); });
+    ['sc-if', 'dc-if', 'rs-if'].forEach((i) => { const f = document.getElementById(i); if (f && f.contentWindow) f.contentWindow.postMessage(m, '*'); });
   };
   document.querySelectorAll('#mv-dl').forEach((box) => { const d = box.parentNode; d.addEventListener('toggle', () => { const r = d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', () => { d.open = false; }, { passive: true }); [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t]) => { const a = el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); const p = el('a', null, '⚙ Tự tạo bảng (kéo thả trường)'); p.href = '#'; p.style.fontWeight = 700; p.addEventListener('click', (e) => { e.preventDefault(); d.open = false; showPage('pivot'); tgSync(); scrollTo(0, 0); }); box.prepend(p); });
   let scB = null;
@@ -2148,6 +2149,7 @@ dash.calc('skus', {
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
     if (name === 'dc') ifLoad('dc-if', ['/_blob/4a86b56259f72f397a0ddfa33bd62470', GH + 'dc/index.html'], () => scPost());
+    if (name === 'stockall') ifLoad('rs-if', ['/_blob/230d5c787986e00a11f944ba7b72d415', GH + 'rs/index.html'], () => scPost());
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/9dfb27fe536f998417d86d867bd6697f', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
