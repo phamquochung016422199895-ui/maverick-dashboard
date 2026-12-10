@@ -134,6 +134,11 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 <div class="bar-r"><button class="btn xl" data-t="tn" data-n="Zone_SS_NPP" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
 <div class="tw"><table class="mt" id="tn"></table></div></section>
 
+<section class="vis" id="p-ts"><div class="vis-h"><h2 id="tsh"></h2>
+<div class="seg" id="tsseg"><button type="button" data-d="-1">↑ Drill up</button><button type="button" data-d="1">↓ Drill down</button><button type="button" data-d="9">⌄ Mở hết</button></div>
+<div class="bar-r"><button class="btn xl" data-t="tts" data-n="Top1000_Zone_SS_NPP" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
+<div class="tw"><table class="mt" id="tts"></table></div></section>
+
 <section class="vis" id="p-t"><div class="vis-h"><h2 id="th1"></h2>
 <div class="seg" id="tseg"></div><input id="tq" class="tq" type="search" placeholder="Tìm EC, mã, NVBH, NPP">
 <div class="bar-r"><button class="btn xl" data-t="tt" data-n="Top1000_EC" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div>
@@ -225,21 +230,43 @@ function render(){
 const TOP=D.top,STN=['Chưa mua T12','Thấp hơn lịch sử','Bằng / cao hơn lịch sử'];let tst=-1;
 const tq=document.getElementById('tq');
 function topRows(b,ids){const ok=new Set(ids);const v=(r,i)=>b==='XM'?r[i]:b==='XMB'?r[i+1]:r[i]+r[i+1];
- return TOP.map((r,k)=>{const x={rk:k+1,c:r[0],n:r[1],nv:r[2],u:U[r[3]],sl:r[4],ds6:v(r,5),m6:v(r,7),m11:v(r,9),m12:v(r,11),nm:r[13],ld:r[14],ok:ok.has(r[3])};x.st=x.m12<=0?0:x.m12<x.m6?1:2;return x}).filter(x=>x.ok)}
-function topTable(b,ids){const all=topRows(b,ids),q=tq.value.trim().toLowerCase();
+ return TOP.map((r,k)=>{const x={rk:k+1,c:r[0],n:r[1],nv:r[2],u:U[r[3]],sl:r[4],ds6:v(r,5),m6:v(r,7),m11:v(r,9),m12:v(r,11),nm:r[13],ld:r[14],ok:ok.has(r[3])};x.st=x.m12<=0?0:x.m12<x.m6?1:2;x.tgp=x.ds6>0?x.m12/(x.ds6/6*TG):null;x.tg=x.tgp!=null&&x.tgp>=1;return x}).filter(x=>x.ok)}
+function topTable(b,ids){const all=topRows(b,ids),q=tq.value.trim().toLowerCase();topSum(all);
  const cnt=[0,0,0];for(const x of all)cnt[x.st]++;
  document.getElementById('tseg').innerHTML=[[-1,'Tất cả',all.length],...STN.map((s,i)=>[i,s,cnt[i]])].map(([i,s,n])=>`<button type="button" data-s="${i}" class="${i===tst?'on':''}">${s}<span class="n">${n}</span></button>`).join('');
  const S=a=>a.reduce((s,x)=>s+x,0),m12=S(all.map(x=>x.m12)),m6=S(all.map(x=>x.m6)),m11=S(all.map(x=>x.m11)),bought=cnt[1]+cnt[2];
  document.getElementById('th1').textContent=`Top 1000 EC theo Gross.VNĐ T6–T11 · MTD 1–${CUT}/12`;
- document.getElementById('tsum').innerHTML=all.length?`<span>EC trong top: <b>${fi(all.length)}</b></span><span>Đã mua T12: <b>${fi(bought)}</b> (${nf(bought/all.length*100,1)}%)</span><span>Chưa mua: <b>${fi(cnt[0])}</b></span><span>Gross.VNĐ MTD T12: <b>${fv(m12)}</b> · ${fp(pc(m12,m6))} vs BQ MTD 6T · ${fp(pc(m12,m11))} vs MTD T11</span>`:'<span>Không có EC top 1000 trong bộ lọc</span>';
+ document.getElementById('tsum').innerHTML=all.length?`<span>EC trong top: <b>${fi(all.length)}</b></span><span>Đã mua T12: <b>${fi(bought)}</b> (${nf(bought/all.length*100,1)}%)</span><span>Chưa mua: <b>${fi(cnt[0])}</b></span><span>Mua đạt timegone (${nf(TG*100,1)}%): <b>${fi(all.filter(x=>x.tg).length)}</b></span><span>Gross.VNĐ MTD T12: <b>${fv(m12)}</b> · ${fp(pc(m12,m6))} vs BQ MTD 6T · ${fp(pc(m12,m11))} vs MTD T11</span>`:'<span>Không có EC top 1000 trong bộ lọc</span>';
  const rows=all.filter(x=>(tst<0||x.st===tst)&&(!q||(x.c+' '+x.n+' '+x.nv+' '+x.u[2]+' '+x.u[1]).toLowerCase().includes(q)));
  const G=[['F','EC',[['Zone',x=>esc(x.u[0])],['NPP',x=>esc(x.u[2])],['NVBH',x=>esc(x.nv)],['Slab',x=>esc(SL[x.sl])]]],
   ['A','Lịch sử T6–T11',[['Gross.VNĐ 6T',x=>fv(x.ds6)],['BQ/tháng',x=>fv(x.ds6/6)],['Số tháng mua',x=>x.nm+'/6']]],
   ['B',`MTD ngày 1–${CUT}`,[['BQ 6T',x=>fv(x.m6)],['T11',x=>fv(x.m11),x=>!x.m11],['T12',x=>fv(x.m12),x=>!x.m12]]],
-  ['C','T12 so với',[['BQ MTD 6T',x=>fp(pc(x.m12,x.m6))],['MTD T11',x=>fp(pc(x.m12,x.m11))]]],
+  ['C','T12 so với',[['BQ MTD 6T',x=>fp(pc(x.m12,x.m6))],['MTD T11',x=>fp(pc(x.m12,x.m11))],['% đạt timegone',x=>x.tgp==null?'–':`<span class="${x.tg?'up':'dn'}">${nf(x.tgp*100,0)}%</span>`]]],
   ['D','Theo dõi',[['Trạng thái',x=>`<span class="st st${x.st}">${STN[x.st]}</span>`],['Mua gần nhất',x=>x.ld]]]];
  document.getElementById('tt').innerHTML=head('#  EC',G)+'<tbody>'+rows.map(x=>`<tr><td>${x.rk}. ${esc(x.n)} <small>${esc(x.c)}</small></td>${cells(G,x).replace(/<td class="F( o)?( gb)?">/g,(m)=>m.replace('class="F','class="F tl'))}</tr>`).join('')+'</tbody>';
 }
+
+const TGT=(()=>{let n=0;for(let d=1;d<=31;d++)if(new Date(2026,11,d).getDay()!==0)n++;return n})(),TG=D.dec_sell.filter(d=>d<=CUT).length/TGT;
+const topen=new Set();let tdepth=0;
+function tsDepth(d){tdepth=Math.max(0,Math.min(2,d));topen.clear();for(const x of TOP){const u=U[x[3]];if(tdepth>=1)topen.add('z|'+u[0]);if(tdepth>=2)topen.add('s|'+u[0]+'|'+u[1])}}
+function topSum(all){
+ const ag=l=>{const o={n:0,c:[0,0,0],tg:0,ds6:0,m6:0,m11:0,m12:0};for(const x of l){o.n++;o.c[x.st]++;o.tg+=x.tg;o.ds6+=x.ds6;o.m6+=x.m6;o.m11+=x.m11;o.m12+=x.m12}return o};
+ const grp=(l,f)=>{const m=new Map();for(const x of l){const k=f(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return[...m]};
+ const G=[['A','Số EC top 1000',[['Có trong top',x=>fi(x.n)],['Đã mua T12',x=>fi(x.c[1]+x.c[2])],['% đã mua',x=>x.n?nf((x.c[1]+x.c[2])/x.n*100,1)+'%':'–'],[`Mua đạt timegone`,x=>fi(x.tg)],['% đạt timegone',x=>x.n?nf(x.tg/x.n*100,1)+'%':'–'],['Chưa mua',x=>fi(x.c[0])]]],
+  ['B','Gross.VNĐ',[['BQ/tháng T6–T11',x=>fv(x.ds6/6)],[`MTD 1–${CUT} BQ 6T`,x=>fv(x.m6)],[`MTD 1–${CUT} T11`,x=>fv(x.m11)],[`MTD 1–${CUT} T12`,x=>fv(x.m12),x=>!x.m12]]],
+  ['C','T12 so với',[['BQ MTD 6T',x=>fp(pc(x.m12,x.m6))],['MTD T11',x=>fp(pc(x.m12,x.m11))],['Mục tiêu theo timegone',x=>fp(pc(x.m12,x.ds6/6*TG))]]]];
+ const row=(n,o,cls,key,ind,leaf)=>{o.nm=n;return`<tr class="${cls}"><td style="padding-left:${7+ind*16}px">${leaf?'<span class="tg sp"></span>':`<button type="button" class="tg" data-k="${esc(key)}">${topen.has(key)?'▼':'▶'}</button>`}${esc(n)}</td>${cells(G,o)}</tr>`};
+ const byN=(a,b)=>b[1].length-a[1].length;
+ let h=head('Zone / SS / NPP',G)+'<tbody>';
+ for(const[z,zl]of grp(all,x=>x.u[0]).sort((a,b)=>ord(a[0],b[0]))){const kz='z|'+z;h+=row(z,ag(zl),'lz',kz,0);if(!topen.has(kz))continue;
+  for(const[s,sl]of grp(zl,x=>x.u[1]).sort(byN)){const ks='s|'+z+'|'+s;h+=row(s,ag(sl),'ls',ks,1);if(!topen.has(ks))continue;
+   for(const[n,nl]of grp(sl,x=>x.u[2]).sort(byN))h+=row(n,ag(nl),'','',2,true)}}
+ h+=`</tbody><tfoot><tr><td>Tổng</td>${cells(G,ag(all))}</tr></tfoot>`;
+ document.getElementById('tsh').textContent=`Top 1000 EC theo Zone / SS / NPP · MTD 1–${CUT}/12 · Timegone ${nf(TG*100,1)}%`;
+ document.getElementById('tts').innerHTML=h;
+}
+document.getElementById('tsseg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=+t.dataset.d;tsDepth(d===9?2:tdepth+d);render()});
+document.getElementById('tts').addEventListener('click',e=>{const t=e.target.closest('button.tg');if(!t)return;const k=t.dataset.k;topen.has(k)?topen.delete(k):topen.add(k);render()});
 document.getElementById('tseg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;tst=+t.dataset.s;render()});
 let tqt;tq.addEventListener('input',()=>{clearTimeout(tqt);tqt=setTimeout(render,200)});
 const draws={};
@@ -322,7 +349,7 @@ if(EMB){document.querySelector('.flt').hidden=true;const bt=document.getElementB
  if('mvb' in d){const m={'X-Men':'XM','X-Men for Boss':'XMB'};const v=Array.isArray(d.mvb)?(d.mvb.length===1?d.mvb[0]:null):d.mvb;fb.value=m[v]||'ALL'}
  render()});
  try{parent.postMessage({mvready:1},'*')}catch(e){}}
-sync();setDepth(1);render();
+sync();setDepth(1);tsDepth(0);render();
 }
 </script>
 </body>
