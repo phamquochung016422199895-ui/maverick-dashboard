@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261211025803">
+<meta name="mv-version" content="20261211031346">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2950,17 +2950,18 @@ dash.calc('skus', {
     let v = +m[1]; const u = m[2]; v = /tỷ|B/.test(u) ? v * 1e9 : /tr|M/.test(u) ? v * 1e6 : u === 'k' ? v * 1e3 : u === '%' ? v / 100 : v; v = +v.toPrecision(12);
     return u === '%' ? [v, 0, 1] : v;
   };
+  const lt = (c) => { const x = c.cloneNode(true); x.querySelectorAll(document.querySelector('.mv-en') ? '.l-vi' : '.l-en').forEach((e) => e.remove()); return x.textContent; };
   const grab = (sec, ex) => {
     const tb = sec.querySelector('table'), lv = !!tb.querySelector('tbody .lvl'), head = [], rows = [], nh = tb.tHead ? tb.tHead.rows.length : 0;
     for (const tr of ex ? [...tb.tHead.rows, ...ex] : tb.rows) {
       if (tr.classList.contains('fl-more')) continue;
       const th = !!tr.parentNode && tr.parentNode.tagName === 'THEAD';
-      if (th) { const h = [...tr.cells].map((c) => ({ t: c.innerText.replace(/[▸▾▲▼↑↓]/g, '').replace(/\s+/g, ' ').trim(), cs: c.colSpan, rs: c.rowSpan })); if (lv && !head.length) h.unshift({ t: document.querySelector('.mv-en') ? 'Level' : 'Cấp', rs: nh }); head.push(h); continue; }
+      if (th) { const h = [...tr.cells].map((c) => ({ t: lt(c).replace(/[▸▾▲▼↑↓]/g, '').replace(/\s+/g, ' ').trim(), cs: c.colSpan, rs: c.rowSpan })); if (lv && !head.length) h.unshift({ t: document.querySelector('.mv-en') ? 'Level' : 'Cấp', rs: nh }); head.push(h); continue; }
       const c0 = tr.cells[0], tot = tr.closest('tfoot') || /tot|sum/.test(tr.className) || /^(Tổng|Total)/.test(c0 ? c0.textContent.trim() : '');
       const L = tot ? 3 : tr.classList.contains('l1') ? 1 : tr.classList.contains('l2') ? 2 : 0, r = [];
       if (lv) { const l = tr.querySelector('.lvl'); r.push(l ? l.textContent.trim() : ''); }
       for (const c of tr.cells) {
-        const l = c.querySelector('.lvl'); let v = val((c.querySelector('.l-vi') ? c.innerText : l ? l.nextSibling.textContent : c.querySelector('.needz,.need') ? c.firstChild.textContent : c.textContent) || '', c.dataset.v);
+        const l = c.querySelector('.lvl'); let v = val((c.querySelector('.l-vi') ? lt(c) : l ? l.nextSibling.textContent : c.querySelector('.needz,.need') ? c.firstChild.textContent : c.textContent) || '', c.dataset.v);
         const f = c.matches('.sa-out,.tg-bad,.bad,.need,.needz,.no') || c.querySelector('.need,.needz,.neg') ? 4 : c.matches('.sa-lo,.warn') ? 5 : 0;
         if (f) v = Array.isArray(v) ? [v[0], f, 1] : [v, f];
         r.push(v); for (let i = 1; i < c.colSpan; i++) r.push('');
@@ -2977,7 +2978,13 @@ dash.calc('skus', {
       const ex = !undo && sec.querySelector('.fl-more') && window.mvFlAll ? await window.mvFlAll() : null;
       if (undo) await new Promise((r) => setTimeout(r, 150));
       const rows = grab(sec, ex); if (undo) undo();
-      const h = sec.querySelector('h2'), ch = h && h.querySelector('.mv-chip'), name = ((h && h.innerText.replace(ch ? ch.innerText : '\0', '')) || 'Data').replace(/[\\\/?*\[\]:]/g, ' ').replace(/\s+/g, ' ').trim();
+      const kc = ((rows.rows.find((o) => o.c.some((v) => /^C\d{6,}$/.test(v))) || { c: [] }).c).findIndex((v) => /^C\d{6,}$/.test(v));
+      if (kc >= 0) {
+        const M = new Map(); for (const k of ['inv', 'focus']) { const d = dash.data(k); if (d && d.data) for (const r of d.data) M.set(r.store, r); }
+        rows.head[0].unshift(...['Zone', 'SS', 'NPP'].map((t) => ({ t, rs: rows.head.length })));
+        rows.rows.forEach((o) => { const r = M.get(o.c[kc]) || {}; o.c.unshift(r.zone || '', r.supervisor || '', r.distributor || ''); }); rows.fx += 3;
+      }
+      const h = sec.querySelector('h2'), ch = h && h.querySelector('.mv-chip'), name = ((h && lt(h).replace(ch ? lt(ch) : '\0', '')) || 'Data').replace(/[\\\/?*\[\]:]/g, ' ').replace(/\s+/g, ' ').trim();
       const d = new Date(), ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
       const f = 'Maverick_' + name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 60) + '_' + ds + '.xlsx', b = await xlBook([Object.assign(rows, { name, title: name, sub: [ch && ch.innerText, 'Tải lúc ' + d.toLocaleString('vi-VN')].filter(Boolean).join(' · ') })], ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']);
       if (window.mvSave) await window.mvSave(b, f); else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
