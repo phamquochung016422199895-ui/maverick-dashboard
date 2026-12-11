@@ -70,6 +70,8 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
   <div class="flt">
     <div class="fl">Ngành <span class="seg" id="biz"></span></div>
     <div class="fl">Nhãn <select id="br"></select></div>
+    <div class="fl">Nhóm hàng <select id="grp"></select></div>
+    <div class="fl">Mùi hương <select id="var"></select></div>
     <div class="fl">Mở đến cấp <span class="seg" id="dep"></span></div>
     <div class="fl"><input type="search" id="q" placeholder="Tìm NPP, SKU, mùi…"></div>
   </div>
@@ -99,7 +101,8 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
   let PF = null;
   $('biz').innerHTML = ['Male', 'Food', 'Female', ''].map((b) => `<button data-b="${b}">${b || 'Tất cả'}</button>`).join('');
   $('dep').innerHTML = LV.map((a, i) => `<button data-d="${i}">${a[1]}</button>`).join('');
-  const fbr = () => { const s = new Set(R.filter((r) => !st.biz || r.biz === st.biz).map((r) => r.brand)); if (st.br && !s.has(st.br)) st.br = ''; $('br').innerHTML = '<option value="">Tất cả</option>' + [...s].sort().map((b) => `<option${b === st.br ? ' selected' : ''}>${b}</option>`).join(''); };
+  const fsel = (id, k, key, pre) => { const s = new Set(R.filter(pre).map((r) => r[k])); if (st[key] && !s.has(st[key])) st[key] = ''; $(id).innerHTML = '<option value="">Tất cả</option>' + [...s].sort().map((b) => `<option${b === st[key] ? ' selected' : ''}>${b}</option>`).join(''); };
+  const fbr = () => { const z = (r) => !st.biz || r.biz === st.biz, b = (r) => z(r) && (!st.br || r.brand === st.br), g = (r) => b(r) && (!st.grp || r.grp === st.grp); fsel('br', 'brand', 'br', z); fsel('grp', 'grp', 'grp', b); fsel('var', 'var', 'vr', g); };
   const M1 = (v) => v / 1e6;
   const fm = (v, d = 1) => (v == null ? '' : v.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }));
   const COLS = [
@@ -116,7 +119,7 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
     const q = st.q.trim().toLowerCase();
     root = Z();
     R.forEach((r) => {
-      if ((st.biz && r.biz !== st.biz) || (st.br && r.brand !== st.br) || (PF && !PF.has(r.npp))) return;
+      if ((st.biz && r.biz !== st.biz) || (st.br && r.brand !== st.br) || (st.grp && r.grp !== st.grp) || (st.vr && r.var !== st.vr) || (PF && !PF.has(r.npp))) return;
       if (q && !(r.npp + ' ' + r.sku + ' ' + r.name + ' ' + r.var + ' ' + r.grp + ' ' + r.ss + ' ' + r.zone).toLowerCase().includes(q)) return;
       add(root, r); let n = root, id = '';
       LV.forEach(([k], i) => { id += '\u0001' + r[k]; let c = n.ch.get(r[k]); if (!c) { c = Object.assign(Z(), { k, v: r[k], lvl: i, id, r }); n.ch.set(r[k], c); } add(c, r); n = c; });
@@ -207,7 +210,7 @@ return zip([
     const tm = (v) => (v == null ? '' : Math.round(v / 1e5) / 10), TH = ['0B4F7A', 'FFFFFF', 'CDEAFD', 'EAF6FF'], d = new Date();
     const g = [1, 2, 3, 4].map((k) => ({ t: GN[k], cs: COLS.filter((c) => c[2] === k).length }));
     const met = (o) => [tm(o.rrm), o.rrd == null ? '' : Math.round(o.rrd / 1e4) / 100, '', tm(o.mtdv), '', '', tm(o.stock), o.dos == null ? '' : (o.lvl >= 2 && o.dos < (o.r && o.r.big ? 12 : 18) ? [Math.round(o.dos * 10) / 10, 5] : Math.round(o.dos * 10) / 10), tm(o.fc), tm(o.end), '', '', o.need > 0 ? [tm(o.need), 4] : tm(o.need)];
-    const sub = $('asof').textContent + (PF ? ' · ' + $('fnpp').textContent : '') + (st.biz ? ' · Ngành ' + st.biz : '') + (st.br ? ' · Nhãn ' + st.br : '') + ' · Tải lúc ' + d.toLocaleString('vi-VN') + ' · triệu đồng';
+    const sub = $('asof').textContent + (PF ? ' · ' + $('fnpp').textContent : '') + (st.biz ? ' · Ngành ' + st.biz : '') + (st.br ? ' · Nhãn ' + st.br : '') + (st.grp ? ' · ' + st.grp : '') + (st.vr ? ' · Mùi ' + st.vr : '') + ' · Tải lúc ' + d.toLocaleString('vi-VN') + ' · triệu đồng';
     const all = []; const rec = (n) => kids(n).forEach((c) => { all.push(c); if (c.lvl < 6 && isOpen(c)) rec(c); }); rec(root);
     const s1 = { name: 'Theo cấp', title: 'Data Raw tồn kho (Test)', sub, fx: 2, mw: 70, head: [[{ t: 'Cấp', rs: 2 }, { t: 'Zone / SS / NPP / Sản phẩm', rs: 2 }, ...g], COLS.map((c) => ({ t: c[1] }))],
       rows: [{ c: ['Tổng', 'Tổng', ...met(root)], L: 3 }, ...all.map((o) => ({ c: [LV[o.lvl][1], '   '.repeat(o.lvl) + (o.lvl === 6 ? o.v + ' · ' + o.r.name : o.lvl === 2 ? o.v + ' (' + (o.r.big ? 12 : 18) + ' ngày)' : o.v), ...met(o)], L: o.lvl === 0 ? 1 : o.lvl === 1 ? 2 : 0 }))] };
@@ -236,6 +239,8 @@ return zip([
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.querySelectorAll('[data-fs]').forEach((b) => { if (!b.closest('.vis').classList.contains('big')) b.textContent = '⛶ Phóng to'; }); });
   $('br').onchange = (e) => { st.br = e.target.value; draw(); };
+  $('grp').onchange = (e) => { st.grp = e.target.value; draw(); };
+  $('var').onchange = (e) => { st.vr = e.target.value; draw(); };
   $('q').oninput = (e) => { st.q = e.target.value; st.lim = 400; if (st.q.trim() && st.dep < 2) st.dep = 6; draw(); };
   addEventListener('message', (e) => { const d = e.data; if (!d || typeof d !== 'object' || !('mvf' in d)) return; PF = Array.isArray(d.mvf) ? new Set(d.mvf.map((x) => String(x).trim())) : null; $('fnpp').hidden = !PF; $('fnpp').textContent = PF ? 'Lọc ' + PF.size + ' NPP' : ''; draw(); });
   draw();
