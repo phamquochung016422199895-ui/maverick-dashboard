@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261211014109">
+<meta name="mv-version" content="20261211014823">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2148,8 +2148,8 @@ dash.calc('skus', {
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
-    if (name === 'dc') ifLoad('dc-if', ['/_blob/e73a35078f23afdbb906b5a18e17770d', GH + 'dc/index.html'], () => scPost());
-    if (name === 'stockall') ifLoad('rs-if', ['/_blob/7846e784562388f3913047f55a5ba646', GH + 'rs/index.html'], () => scPost());
+    if (name === 'dc') ifLoad('dc-if', ['/_blob/882f993db7d130bd1eb949977a3064b9', GH + 'dc/index.html'], () => scPost());
+    if (name === 'stockall') ifLoad('rs-if', ['/_blob/e8bd626b32af45448ae026535db04bbb', GH + 'rs/index.html'], () => scPost());
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/504db596ac42be4d25ee3eca323284d5', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
