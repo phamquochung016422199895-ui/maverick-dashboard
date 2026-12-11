@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261211015545">
+<meta name="mv-version" content="20261211020153">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -133,7 +133,7 @@
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--mv-navy); color: var(--mv-on-navy); }
 
-.tw { overflow: auto; max-height: 520px; border: 1px solid var(--color-border-line); border-radius: 6px; background: var(--color-bg); }
+.tw { overflow: auto; max-height: 360px; border: 1px solid var(--color-border-line); border-radius: 6px; background: var(--color-bg); }
 .tw.short { max-height: none; }
 .tw.drag { cursor: grab; }
 .tw.dragging { cursor: grabbing; user-select: none; }
@@ -341,7 +341,7 @@
 #focus-list .mt th:first-child, #focus-list .mt td:first-child { min-width: 0; width: 28px; text-align: center; }
 #focus-list .mt td.l { min-width: 90px; }
 #focus-list thead tr.c th:nth-child(-n+5) { text-align: left; }
-#focus-list .tw { max-height: 70vh; }
+#focus-list .tw { max-height: 420px; }
 .fl-more td { text-align: center !important; }
 .sk-pick:empty { display: none; }
 .mt td button.cnt { font: inherit; font-weight: 600; color: var(--color-bad); background: none; border: 0; padding: 0 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
@@ -2151,8 +2151,8 @@ dash.calc('skus', {
     for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s) => { s.hidden = id !== PAGES[name]; });
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
-    if (name === 'dc') ifLoad('dc-if', ['/_blob/882f993db7d130bd1eb949977a3064b9', GH + 'dc/index.html'], () => scPost());
-    if (name === 'stockall') ifLoad('rs-if', ['/_blob/4b08cd0aa5cbea94092817f2f2703b19', GH + 'rs/index.html'], () => scPost());
+    if (name === 'dc') ifLoad('dc-if', ['/_blob/6fa98893b4f338fd7c13a41e45c416a5', GH + 'dc/index.html'], () => scPost());
+    if (name === 'stockall') ifLoad('rs-if', ['/_blob/6b418c3979b314fb5d10fa9468b15473', GH + 'rs/index.html'], () => scPost());
     if (name === 'toc') ifLoad('tc-if', ['/_blob/aa9d80c138e19887a75e436785e25475', GH + 'app/toc.html']);
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/e5e33fddc24f22415db235a3337f85ba', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
