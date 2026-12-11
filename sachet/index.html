@@ -239,7 +239,7 @@ function topTable(b,ids){const all=topRows(b,ids),q=tq.value.trim().toLowerCase(
  document.getElementById('th1').textContent=`Top 1000 EC theo Gross.VNĐ T6–T11 · MTD 1–${CUT}/12`;
  document.getElementById('tsum').innerHTML=all.length?`<span>EC trong top: <b>${fi(all.length)}</b></span><span>Đã mua T12: <b>${fi(bought)}</b> (${nf(bought/all.length*100,1)}%)</span><span>Chưa mua: <b>${fi(cnt[0])}</b></span><span>Mua đạt timegone (${nf(TG*100,1)}%): <b>${fi(all.filter(x=>x.tg).length)}</b></span><span>Gross.VNĐ MTD T12: <b>${fv(m12)}</b> · ${fp(pc(m12,m6))} vs BQ MTD 6T · ${fp(pc(m12,m11))} vs MTD T11</span>`:'<span>Không có EC top 1000 trong bộ lọc</span>';
  const rows=all.filter(x=>(tst<0||x.st===tst)&&(!q||(x.c+' '+x.n+' '+x.nv+' '+x.u[2]+' '+x.u[1]).toLowerCase().includes(q)));
- const G=[['F','EC',[['Zone',x=>esc(x.u[0])],['NPP',x=>esc(x.u[2])],['NVBH',x=>esc(x.nv)],['Slab',x=>esc(SL[x.sl])]]],
+ const G=[['F','EC',[['Zone',x=>esc(x.u[0])],['SS',x=>esc(x.u[1])],['NPP',x=>esc(x.u[2])],['NVBH',x=>esc(x.nv)],['Slab',x=>esc(SL[x.sl])]]],
   ['A','Lịch sử T6–T11',[['Gross.VNĐ 6T',x=>fv(x.ds6)],['BQ/tháng',x=>fv(x.ds6/6)],['Số tháng mua',x=>x.nm+'/6']]],
   ['B',`MTD ngày 1–${CUT}`,[['BQ 6T',x=>fv(x.m6)],['T11',x=>fv(x.m11),x=>!x.m11],['T12',x=>fv(x.m12),x=>!x.m12]]],
   ['C','T12 so với',[['BQ MTD 6T',x=>fp(pc(x.m12,x.m6))],['MTD T11',x=>fp(pc(x.m12,x.m11))],['% đạt timegone',x=>x.tgp==null?'–':`<span class="${x.tg?'up':'dn'}">${nf(x.tgp*100,0)}%</span>`]]],
