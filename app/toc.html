@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mục lục</title>
+<style>
+:root{--ink:#17171a;--gold:#c9a55c;--gold2:#e2c27e;--red:#c8372d;--blue:#1f6fb2;--mut:#5f5a52;--line:#e6e1d6;--bg:#fbf9f5;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{display:flex;flex-direction:column;gap:16px;padding:14px 12px 20px;max-width:1180px;margin:0 auto}
+.hero{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.hero h1{margin:0;font-size:20px;color:var(--gold2);letter-spacing:.02em}
+.hero p{margin:0;color:#d9d4c8;font-size:13.5px}
+h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 46px;position:relative;counter-increment:s;font-size:13.5px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold2);font-weight:800;display:grid;place-items:center;font-size:13px}
+.steps b{display:block}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.ask button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.ask button:hover,.ask button:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px #c9a55c33}
+.ask span{color:var(--mut)}
+.ask span{flex:1}.ask em{font-style:normal;font-weight:700;flex-shrink:0;max-width:48%;text-align:center;line-height:1.3;font-size:12.5px;padding:3px 9px;border-radius:999px;color:#fff;background:var(--c,var(--ink))}
+.grp{display:flex;flex-direction:column;gap:10px}
+.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding-bottom:6px}
+.gh h2{margin:0;color:var(--c)}
+.gh small{color:var(--mut);font-size:12.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:15.5px}
+.card p{margin:0;font-size:13px;color:#3b3833}
+.card p b{color:var(--ink)}
+.card .use{background:#f6f2e9;border-radius:6px;padding:6px 9px;font-size:12.5px}
+.card button{all:unset;cursor:pointer;align-self:flex-start;margin-top:auto;background:var(--ink);color:var(--gold2);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:6px}
+.card button:hover,.card button:focus-visible{background:var(--c)}
+.new{font-size:10px;font-weight:800;color:#fff;background:var(--red);border-radius:3px;padding:1px 5px;vertical-align:3px;margin-left:4px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+@media (max-width:640px){.wrap{padding:10px 8px 16px}.hero h1{font-size:17px}.ask,.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>📖 Mục lục: tab nào xem gì</h1>
+    <p>Dành cho SS: bấm vào câu hỏi hoặc nút “Mở tab” là app chuyển thẳng tới đúng chỗ.</p>
+  </header>
+
+  <section>
+    <h2>Cách dùng nhanh</h2>
+    <ol class="steps">
+      <li><b>Lọc khu vực của mình</b>Ở thanh BỘ LỌC trên cùng, chọn Miền, Zone, Giám sát (SS) hoặc NPP. Mọi tab tự lọc theo.</li>
+      <li><b>Chọn nhóm, rồi chọn tab</b>Bấm PERFORMANCE, FOCUS T12 hoặc TỒN KHO, sau đó chọn tab ở hàng dưới.</li>
+      <li><b>Mở chi tiết trong bảng</b>Bấm ▸ để mở Zone → SS → NPP → NVBH. Bấm tiêu đề cột để sắp xếp.</li>
+      <li><b>Tải và xem to</b>Mỗi bảng có nút Tải Excel và Phóng to. File gốc nằm ở nút ⤓ Tải data raw góc trên.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tôi muốn…</h2>
+    <div class="ask">
+      <button data-go="focus" style="--c:var(--red)"><span>Biết NVBH nào chưa đạt Focus, còn bao nhiêu KH</span><em>Hoạt động Focus T12</em></button>
+      <button data-go="focus" style="--c:var(--red)"><span>Gửi danh sách KH cần bán cho NVBH (ảnh)</span><em>Hoạt động Focus T12</em></button>
+      <button data-go="sachet" style="--c:var(--red)"><span>Theo dõi dầu gội dây, Top 1000 cửa hàng</span><em>Dầu gội dây T12</em></button>
+      <button data-go="overview"><span>Nắm nhanh doanh số Maverick, EC, drop size</span><em>Tổng quan</em></button>
+      <button data-go="zone"><span>So sánh T12 với T11, tìm NVBH đang tụt</span><em>Performance theo Zone</em></button>
+      <button data-go="stockall" style="--c:var(--blue)"><span>Xem NPP sắp hết hàng, cần nhập bao nhiêu</span><em>Tồn kho NPP</em></button>
+      <button data-go="dc" style="--c:var(--blue)"><span>Kiểm tra DC còn hàng, hàng CO, phân bổ NPP</span><em>Tồn kho DC</em></button>
+      <button data-go="pivot"><span>Tự làm báo cáo theo ý mình</span><em>Tự tạo bảng</em></button>
+    </div>
+  </section>
+
+  <section class="grp" style="--c:var(--ink)">
+    <div class="gh"><h2>Performance</h2><small>Doanh số Maverick (X-Men for Boss) T11–T12</small></div>
+    <div class="cards">
+      <article class="card"><h3>Tổng quan</h3><p><b>Xem:</b> Gross.VNĐ, EC mua, drop size, VPO, % mua lại. Bảng hiệu quả Zone → NPP → NVBH, doanh số theo ngày, mua lại, chi tiết từng EC và theo SKU.</p><p class="use">Dùng khi cần nắm nhanh tình hình mỗi sáng.</p><button data-go="overview">Mở tab →</button></article>
+      <article class="card"><h3>Performance theo Zone</h3><p><b>Xem:</b> T12 so với T11, EC mới và EC mua lại theo Zone → SS → NPP → NVBH, cùng bảng Zone theo nhóm hàng.</p><p class="use">Dùng khi cần tìm NVBH, NPP đang tụt so với tháng trước.</p><button data-go="zone">Mở tab →</button></article>
+      <article class="card"><h3>Performance theo SKU</h3><p><b>Xem:</b> doanh số, EC của từng SKU Maverick, mở theo Zone → NPP → NVBH.</p><p class="use">Dùng khi cần xem SKU nào bán chậm, ở đâu.</p><button data-go="sku">Mở tab →</button></article>
+    </div>
+  </section>
+
+  <section class="grp" style="--c:var(--red)">
+    <div class="gh"><h2>Focus T12</h2><small>Dầu gội chai, dầu gội dây &amp; mở mới Maverick</small></div>
+    <div class="cards">
+      <article class="card"><h3>Hoạt động Focus T12</h3><p><b>Xem:</b> tiến độ bao phủ Maverick (thưởng từ 700k) và bán thêm dầu gội chai (thưởng từ 250k) theo Zone → SS → NPP → NVBH, kèm DSKH cần focus từng cửa hàng.</p><p class="use">Dùng để giao việc hằng ngày: nút xuất ảnh tạo list KH gửi từng NVBH.</p><button data-go="focus">Mở tab →</button></article>
+      <article class="card"><h3>Dầu gội dây T12<span class="new">NEW</span></h3><p><b>Xem:</b> doanh số dầu gội dây theo nhóm cửa hàng, run-rate, Top 1000 cửa hàng: đã mua chưa, so với lịch sử. Chọn Nhãn ở thanh lọc.</p><p class="use">Dùng để nhắc NVBH ghé lại cửa hàng lớn chưa mua.</p><button data-go="sachet">Mở tab →</button></article>
+      <article class="card"><h3>One Page T12</h3><p><b>Xem:</b> tóm tắt các chương trình T12 cần focus.</p><p class="use">Dùng khi họp đầu ngày, nhắc lại cơ chế cho NVBH.</p><button data-go="onepage">Mở tab →</button></article>
+    </div>
+  </section>
+
+  <section class="grp" style="--c:var(--blue)">
+    <div class="gh"><h2>Tồn kho</h2><small>Maverick · NPP · DC</small></div>
+    <div class="cards">
+      <article class="card"><h3>Tồn kho Maverick</h3><p><b>Xem:</b> tồn 7 SKU Maverick theo NPP, NPP cần nhập (dưới 1 thùng) và NPP hết tồn.</p><p class="use">Dùng khi nhắc NPP đặt Maverick.</p><button data-go="stock">Mở tab →</button></article>
+      <article class="card"><h3>Tồn kho NPP</h3><p><b>Xem:</b> tồn Male, Food, Female theo NPP × nhóm hàng. Cuối trang có bảng Data Raw tồn kho: run-rate 3 tháng, DS MTD, ngày tồn, cần nhập theo Zone → SS → NPP → SKU.</p><p class="use">Dùng khi lên đơn đặt hàng cho NPP.</p><button data-go="stockall">Mở tab →</button></article>
+      <article class="card"><h3>Tồn kho DC<span class="new">NEW</span></h3><p><b>Xem:</b> hàng DC còn cho GT lấy, hàng CO cần ưu tiên, phân bổ theo NPP.</p><p class="use">Dùng khi kiểm tra hàng trước khi NPP đặt.</p><button data-go="dc">Mở tab →</button></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Màu trong bảng</h2>
+    <div class="lg"><span><i style="background:#c8372d"></i>Đỏ: hết tồn, vượt phân bổ, chưa đạt</span><span><i style="background:#e0a526"></i>Vàng: sắp hết (dưới 1 thùng) hoặc hàng CO</span><span><i style="background:#efe3cb"></i>Dòng đậm: Zone / SS, dòng trắng: NVBH</span></div>
+  </section>
+</div>
+<script>
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) try { parent.postMessage({ mvgo: b.dataset.go }, '*'); } catch (x) {} });
+</script>
+</body>
+</html>
