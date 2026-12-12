@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261212041451">
+<meta name="mv-version" content="20261212042223">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2132,7 +2132,7 @@ dash.calc('skus', {
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
   const GH = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
-  const scLoad = () => ifLoad('sc-if', ['/_blob/5ce11116be3975771ba58eb90d08b4ed', GH + 'sachet/index.html'], () => scPost());
+  const scLoad = () => ifLoad('sc-if', ['/_blob/33e72af6ce85c0264b6ad6b65716d2f7', GH + 'sachet/index.html'], () => scPost());
   const scPost = () => {
     const d = dash.data('focus'); if (d.status !== 'ok') return;
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
@@ -2154,7 +2154,7 @@ dash.calc('skus', {
     if (name === 'dc') ifLoad('dc-if', ['/_blob/f6e766eb7ae91570eda0075bce4c5d1f', GH + 'dc/index.html'], () => scPost());
     if (name === 'stockall') ifLoad('rs-if', ['/_blob/ec09c9020d786d02ab1a05b9677a327f', GH + 'rs/index.html'], () => scPost());
     if (name === 'toc') ifLoad('tc-if', ['/_blob/aa9d80c138e19887a75e436785e25475', GH + 'app/toc.html']);
-    if (name === 'pivot') ifLoad('pv-if', ['/_blob/e5e33fddc24f22415db235a3337f85ba', GH + 'app/pivot.html']);
+    if (name === 'pivot') ifLoad('pv-if', ['/_blob/a261b5d583ee419bfb11c3f9857ba1ca', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
     if (/^(focus|sachet)$/.test(was) !== /^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k) => { dash.draw('sl-' + k); dash.draw('st-' + k); });
