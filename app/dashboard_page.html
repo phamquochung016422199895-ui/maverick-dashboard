@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261216060722">
+<meta name="mv-version" content="20261216060909">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2496,13 +2496,13 @@ dash.calc('skus', {
   // ---- One Page T12 by zone: artifact copies first, GitHub copies when the page runs outside claude.ai.
   const OP_GH = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/onepage/';
   const OP = [
-    ['NORTH 1', 'NORTH_1', '919268152d00d706e20fc32a313f38fc', '8b5f0999da48c514b69f71816c8cc309'],
-    ['NORTH 2', 'NORTH_2', '83cf74da897bb04527a30403d0637d69', '0b548a3c742ee5ae7278a7aead255d57'],
-    ['NORTH 3', 'NORTH_3', '516dffc0dec3dc873fad67a02a797cb4', '9e3e1cce9dd53dc57951fcc54d012e05'],
-    ['CENTRAL 1', 'CENTRAL_1', 'df20aa886f53942e7e893402b8ccfe77', 'be84314e24889708f187e198d98fcf96'],
-    ['CENTRAL 2', 'CENTRAL_2', 'df1206b1b1451ead03035fa9431677b8', '510a46c283a5643f2eaa76c7c2626e54'],
-    ['HCM', 'HCM', 'aa48d029bca82dc0e2bd67b610c39d18', 'c241a3d78626161cbd5c59bad950e651'],
-    ['MEKONG', 'MEKONG', '38fe3daff53abc53cda44ab8d84dddf6', 'efb4cf869e22e9d07362e9a89bd5c20f']
+    ['NORTH 1', 'NORTH_1', 'e1d61f7f719a4163de628adaac3e1670', '1f71d4a678101cd82f4e1b06432e1f12'],
+    ['NORTH 2', 'NORTH_2', 'cc9cee37b9860b53f7b413a3de686cf7', '78b93160e172bbe0cec4fe4f72d69b2b'],
+    ['NORTH 3', 'NORTH_3', '07c4e3243e28ba48adfe97fe370b2dcb', 'bd9765f9237966659757651982241544'],
+    ['CENTRAL 1', 'CENTRAL_1', '10bea963258481c7dfde4880ce487d01', '1a3978c868bd6fd9119b86f627fd8e7e'],
+    ['CENTRAL 2', 'CENTRAL_2', '44153cee6cff0208180f67d51aaf362a', 'cecea81efe8180b21ac237fe925b8978'],
+    ['HCM', 'HCM', 'c1660f369114e1ca4176be4757796514', 'a43576d06831689d124b35291454db9d'],
+    ['MEKONG', 'MEKONG', '0584e1435d84559450f86a63d33aa751', '6005d6540d595cb0b3b083c67cf4889a']
   ].map(([zone, f, full, thumb]) => ({ zone, file: 'OnePage_T12_' + f + '.jpg', full: ['/_blob/' + full, OP_GH + 'OnePage_T12_' + f + '.jpg'], thumb: ['/_blob/' + thumb, OP_GH + 'OnePage_T12_' + f + '_thumb.jpg'] }));
   const onArtifact = location.protocol === 'https:' && !/github|raw\./.test(location.host);
   const opSrc = (pair) => (onArtifact ? pair[0] : pair[1]);
