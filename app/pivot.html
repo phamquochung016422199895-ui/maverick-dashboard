@@ -20,7 +20,8 @@ h2{margin:0 0 2px;font-size:17px}
 .lay{display:grid;grid-template-columns:230px 1fr;gap:12px}
 @media (max-width:760px){.lay{grid-template-columns:1fr}}
 .lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
-.pool{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.pool{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:70vh;overflow:auto}
+.pg{flex-basis:100%;font-size:11px;font-weight:700;color:var(--mut);margin:6px 0 0;border-bottom:1px solid var(--line);padding-bottom:2px}.pg:first-child{margin-top:0}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;cursor:grab;user-select:none;font-weight:600;white-space:nowrap}
 .chip.num{border-color:#bcd3ea;background:#eef4fb}
 .chip:hover{border-color:var(--gold)}
@@ -59,7 +60,7 @@ tbody tr:hover td{background:#fbf8f1}
 <div class="wrap">
   <div class="card">
     <div class="top">
-      <div><h2>Tự tạo bảng</h2><div class="sub">Kéo các trường vào Hàng, Cột, Giá trị (hoặc bấm vào trường để chọn), xem trước rồi tải Excel.</div></div>
+      <div><h2>Tự tạo bảng</h2><div class="sub">Một nguồn chung: bán hàng Maverick, Focus T12, dầu gội dây, tồn kho NPP. Kéo các trường vào Hàng, Cột, Giá trị (hoặc bấm vào trường để chọn), xem trước rồi tải Excel.</div></div>
       <div class="seg" id="ds"></div>
     </div>
   </div>
@@ -84,61 +85,72 @@ tbody tr:hover td{background:#fbf8f1}
   if (P) { try { const cs = P.getComputedStyle(P.document.documentElement), bs = P.getComputedStyle(P.document.body); for (const v of ['--color-bg', '--color-fg', '--color-fg-muted', '--color-border-line', '--font-anthropic-sans']) { const x = cs.getPropertyValue(v) || bs.getPropertyValue(v); if (x) document.documentElement.style.setProperty(v, x.trim()); } } catch (e) {} }
   const CG = ['#3c4f6b', '#2f8a55', '#b5472f', '#6a4fb0', '#8a7a1e', '#1f6fb2'];
   const MON = (d) => d ? 'T' + (+String(d).slice(5, 7)) + '/' + String(d).slice(0, 4) : '';
+  const GS = 'Chung', GI = 'Bán hàng Maverick', GF = 'Focus T12', GD = 'Dầu gội dây', GK = 'Tồn kho NPP';
   const DS = {
-    inv: { name: 'Doanh số Maverick', file: 'Doanh_so_Maverick', f: [
-      ['region', 'Miền'], ['zone', 'Zone'], ['supervisor', 'Giám sát (SS)'], ['distributor', 'Nhà phân phối'], ['salesrep', 'NVBH'], ['store', 'Mã KH'], ['store_name', 'Tên KH'], ['outlet_class', 'Loại cửa hàng'],
-      ['month', 'Tháng', (r) => MON(r.order_date)], ['order_date', 'Ngày đặt'], ['invoice', 'Số chứng từ'], ['category', 'Ngành hàng'], ['product_type', 'Loại sản phẩm'], ['sku', 'SKU'],
-      ['value', 'Gross.VNĐ', null, 1], ['pcs', 'Số chai', null, 1]],
-      def: { rows: ['zone'], cols: ['month'], vals: [['value', 'sum'], ['store', 'dc']] } },
-    focus: { name: 'Focus T12 (DSKH)', file: 'Focus_T12', f: [
-      ['region', 'Miền'], ['zone', 'Zone'], ['supervisor', 'Giám sát (SS)'], ['distributor', 'Nhà phân phối'], ['salesrep', 'NVBH'], ['route_day', 'Ngày tuyến'], ['store', 'Mã KH'], ['store_name', 'Tên KH'],
-      ['perfect_l', 'Perfect Store', (r) => r.perfect ? 'Có' : 'Không'], ['t_mv_l', 'List bao phủ Maverick', (r) => r.t_mv ? 'Có' : 'Không'], ['t_dg_l', 'List bán thêm DG chai', (r) => r.t_dg ? 'Có' : 'Không'],
-      ['mv_ok', 'Đạt thưởng Maverick', (r) => r.t_mv && r.mv >= 700000 ? 'Đạt' : 'Chưa'], ['dg_ok', 'Đạt thưởng DG chai', (r) => r.t_dg && r.dg >= 250000 ? 'Đạt' : 'Chưa'],
-      ['mv', 'Gross.VNĐ Maverick T12', null, 1], ['dg', 'Gross.VNĐ DG chai T12', null, 1], ['t_mv', 'Số KH list Maverick', null, 1], ['t_dg', 'Số KH list DG chai', null, 1], ['perfect', 'Số Perfect Store', null, 1]],
-      def: { rows: ['zone'], cols: [], vals: [['t_mv', 'sum'], ['mv', 'sum'], ['t_dg', 'sum'], ['dg', 'sum']] } },
-    stock: { name: 'Tồn kho Maverick', file: 'Ton_kho_Maverick', f: [
-      ['region', 'Miền'], ['zone', 'Zone'], ['ss', 'Giám sát (SS)'], ['npp_code', 'Mã NPP'], ['distributor', 'Nhà phân phối'], ['sku_code', 'Mã SP'],
-      ['qty', 'Tồn có thể bán (SL)', null, 1], ['value', 'Giá trị tồn (VNĐ)', null, 1], ['avg_day', 'Bán BQ/ngày (VNĐ)', null, 1]],
-      def: { rows: ['zone', 'distributor'], cols: [], vals: [['value', 'sum']] } },
-    sachet: { name: 'Dầu gội dây', file: 'Dau_goi_day', src: ['/_blob/3701e879118c1b92dbd9861e26f39685', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/pivot.json'], f: [
-      ['region', 'Miền'], ['zone', 'Zone'], ['supervisor', 'Giám sát (SS)'], ['distributor', 'Nhà phân phối'], ['salesrep', 'NVBH'], ['slab', 'Slab'], ['brand', 'Nhãn'], ['month', 'Tháng'],
-      ['value', 'Gross.VNĐ cả tháng', null, 1], ['value_mtd', 'Gross.VNĐ MTD (1–5)', null, 1], ['ec', 'EC mua cả tháng', null, 1], ['ec_mtd', 'EC mua MTD (1–5)', null, 1]],
-      def: { rows: ['zone'], cols: ['month'], vals: [['value_mtd', 'sum'], ['ec_mtd', 'sum']] }, note: 'EC cộng 2 nhãn có thể trùng EC mua cả 2 nhãn.' },
-    stockall: { name: 'Tồn kho NPP (tất cả)', file: 'Ton_kho_NPP', f: [
-      ['region', 'Miền'], ['zone', 'Zone'], ['ss', 'Giám sát (SS)'], ['npp_code', 'Mã NPP'], ['distributor', 'Nhà phân phối'], ['biz', 'Ngành'], ['brand', 'Nhãn'], ['group', 'Nhóm SP'], ['variant', 'Hương'], ['sku_code', 'Mã SP'], ['sku_name', 'Tên SP'],
-      ['qty', 'Tồn có thể bán (SL)', null, 1], ['case', 'Quy cách (chai/thùng)', null, 1], ['avg', 'AVG 90 ngày (SL)', null, 1], ['val', 'Giá trị tồn (VNĐ)', null, 1]],
-      def: { rows: ['zone'], cols: ['biz'], vals: [['val', 'sum']] } }
+    all: { name: 'Tất cả dữ liệu', file: 'Tat_ca', f: [
+      ['_s', 'Nguồn dữ liệu', null, 0, GS], ['region', 'Miền', null, 0, GS], ['zone', 'Zone', null, 0, GS], ['ss', 'Giám sát (SS)', null, 0, GS], ['npp_code', 'Mã NPP', null, 0, GS], ['distributor', 'Nhà phân phối', null, 0, GS], ['salesrep', 'NVBH', null, 0, GS],
+      ['store', 'Mã KH', null, 0, GS], ['store_name', 'Tên KH', null, 0, GS], ['month', 'Tháng', null, 0, GS],
+      ['biz', 'Ngành', null, 0, GS], ['brand', 'Nhãn', null, 0, GS], ['group', 'Nhóm SP', null, 0, GS], ['variant', 'Hương', null, 0, GS], ['sku_code', 'Mã SP', null, 0, GS], ['sku_name', 'Tên SP', null, 0, GS],
+      ['outlet_class', 'Loại cửa hàng', null, 0, GI], ['order_date', 'Ngày đặt', null, 0, GI], ['invoice', 'Số chứng từ', null, 0, GI], ['category', 'Ngành hàng (SFA)', null, 0, GI],
+      ['s_val', 'Gross.VNĐ Maverick', null, 1, GI], ['s_pcs', 'Số chai Maverick', null, 1, GI], ['s_ec', 'EC mua Maverick', null, 0, GI],
+      ['route_day', 'Ngày tuyến', null, 0, GF], ['perfect_l', 'Perfect Store', null, 0, GF], ['t_mv_l', 'List bao phủ Maverick', null, 0, GF], ['t_dg_l', 'List bán thêm DG chai', null, 0, GF], ['mv_ok', 'Đạt thưởng Maverick', null, 0, GF], ['dg_ok', 'Đạt thưởng DG chai', null, 0, GF],
+      ['f_kh', 'KH trong DSKH Focus', null, 0, GF], ['f_tmv', 'Số KH list Maverick', null, 1, GF], ['f_mvok', 'Số KH đạt Maverick', null, 1, GF], ['f_mv', 'Gross.VNĐ Maverick T12 (Focus)', null, 1, GF], ['f_tdg', 'Số KH list DG chai', null, 1, GF], ['f_dgok', 'Số KH đạt DG chai', null, 1, GF], ['f_dg', 'Gross.VNĐ DG chai T12', null, 1, GF], ['f_perf', 'Số Perfect Store', null, 1, GF],
+      ['slab', 'Slab', null, 0, GD], ['g_val', 'Gross.VNĐ dầu gội dây cả tháng', null, 1, GD], ['g_mtd', 'Gross.VNĐ dầu gội dây MTD', null, 1, GD], ['g_ec', 'EC mua dầu gội dây cả tháng', null, 1, GD], ['g_ecm', 'EC mua dầu gội dây MTD', null, 1, GD],
+      ['k_qty', 'Tồn có thể bán (SL)', null, 1, GK], ['k_case', 'Quy cách (chai/thùng)', null, 1, GK], ['k_avg', 'AVG 90 ngày (SL/ngày)', null, 1, GK], ['k_val', 'Giá trị tồn (VNĐ)', null, 1, GK]],
+      def: { rows: ['zone'], cols: [], vals: [['s_val', 'sum'], ['s_ec', 'dc'], ['f_tmv', 'sum'], ['f_mvok', 'sum'], ['k_val', 'sum']] },
+      note: 'Mỗi dòng thuộc một nguồn (xem trường Nguồn dữ liệu): chỉ số của nguồn nào chỉ tính trên dòng của nguồn đó. Bộ lọc NVBH/Ngày/SKU của app chỉ áp cho nguồn có trường đó (tồn kho theo NPP). Focus và tồn kho tính vào tháng mới nhất; dầu gội dây có T6–T12, nên kéo Tháng vào Cột khi xem dầu gội dây. EC dầu gội dây cộng 2 nhãn có thể trùng.' }
   };
   const AG = { sum: 'Tổng', dc: 'Đếm (không trùng)', cnt: 'Đếm dòng', avg: 'Trung bình', min: 'Nhỏ nhất', max: 'Lớn nhất' };
-  const FMAP = { region: ['region'], zone: ['zone'], ss: ['supervisor', 'ss'], npp: ['distributor'], nvbh: ['salesrep'], date: ['order_date'], cat: ['category'], ptype: ['product_type'], sku: ['sku'] };
   const FN = { region: 'Miền', zone: 'Zone', ss: 'SS', npp: 'NPP', nvbh: 'NVBH', date: 'Ngày', cat: 'Ngành hàng', ptype: 'Loại SP', sku: 'SKU' };
-  let cur = 'inv', L = {};
+  let cur = 'all', L = {};
   const load = () => { try { L = JSON.parse(localStorage.getItem('mv-pivot') || '{}'); } catch (e) { L = {}; } };
   const save = () => { try { localStorage.setItem('mv-pivot', JSON.stringify(L)); } catch (e) {} };
   load(); if (L._ && DS[L._]) cur = L._;
   const lay = () => (L[cur] || (L[cur] = JSON.parse(JSON.stringify(DS[cur].def))));
-  const F = () => Object.fromEntries(DS[cur].f.map(([k, n, fn, num]) => [k, { k, n, fn, num }]));
+  const F = () => Object.fromEntries(DS[cur].f.map(([k, n, fn, num, g]) => [k, { k, n, fn, num, g }]));
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const get = (f, r) => f.fn ? f.fn(r) : r[f.k];
   const EXT = {};
-  const extData = (k) => {
-    const S = DS[k].src; if (!S) return P ? P.dash.data(k) : null;
-    if (EXT[k]) return EXT[k]; EXT[k] = { status: 'loading' };
+  const SACH = ['/_blob/3701e879118c1b92dbd9861e26f39685', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/sachet/pivot.json'];
+  let SD = null;
+  const sachet = () => {
+    if (SD) return SD; SD = { status: 'loading' };
     const A = P && P.location.protocol === 'https:' && !/github|raw\./.test(P.location.host);
-    const go = (i) => i >= S.length ? (EXT[k] = { status: 'error' }, render()) : fetch(S[i]).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => {
-      const C = j.columns, D = j.dict || {}; EXT[k] = { status: 'ok', data: j.rows.map((r) => { const o = {}; C.forEach((c, x) => { o[c] = D[c] ? D[c][r[x]] : r[x]; }); return o; }) }; render();
+    const go = (i) => i >= SACH.length ? (SD = { status: 'error' }, render()) : fetch(SACH[i]).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => {
+      const C = j.columns, D = j.dict || {}; SD = { status: 'ok', data: j.rows.map((r) => { const o = {}; C.forEach((c, x) => { o[c] = D[c] ? D[c][r[x]] : r[x]; }); return o; }) }; render();
     }).catch(() => go(i + 1));
-    go(A && !S[0].includes('__') ? 0 : 1); return EXT[k];
+    go(A ? 0 : 1); return SD;
   };
+  const PG = { 'Dầu gội': 'Dầu gội chai', 'Tắm gội 3in1': 'Tắm gội 2in1/3in1' };
+  const extData = () => {
+    if (EXT.all && EXT.all.status === 'ok') return EXT.all;
+    const g = (k) => P.dash.data(k), inv = g('inv'), fo = g('focus'), st = g('stockall'), sa = sachet();
+    const ok = (d) => d && d.status === 'ok';
+    if (sa.status === 'error') return { status: 'error' };
+    if (![inv, fo, st, sa].every(ok)) return { status: 'loading' };
+    const out = [];
+    let lm = ''; for (const r of inv.data) if (r.order_date > lm) lm = r.order_date; const LM = MON(lm);
+    for (const r of inv.data) out.push({ _s: GI, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, store: r.store, store_name: r.store_name, outlet_class: r.outlet_class,
+      order_date: r.order_date, month: MON(r.order_date), invoice: r.invoice, category: r.category, product_type: r.product_type, sku: r.sku,
+      biz: 'Male', brand: /boss/i.test(r.sku) ? 'X-Men for Boss' : 'X-Men', group: PG[r.product_type] || r.product_type, variant: 'Maverick', sku_name: r.sku, s_val: r.value, s_pcs: r.pcs, s_ec: r.store });
+    for (const r of fo.data) { const mo = r.t_mv && r.mv >= 700000, dk = r.t_dg && r.dg >= 250000; out.push({ _s: GF, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, store: r.store, store_name: r.store_name, month: LM,
+      route_day: r.route_day, perfect_l: r.perfect ? 'Có' : 'Không', t_mv_l: r.t_mv ? 'Có' : 'Không', t_dg_l: r.t_dg ? 'Có' : 'Không', mv_ok: mo ? 'Đạt' : 'Chưa', dg_ok: dk ? 'Đạt' : 'Chưa',
+      f_kh: r.store, f_tmv: r.t_mv, f_mvok: mo ? 1 : 0, f_mv: r.mv, f_tdg: r.t_dg, f_dgok: dk ? 1 : 0, f_dg: r.dg, f_perf: r.perfect }); }
+    for (const r of sa.data) out.push({ _s: GD, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, month: r.month, biz: 'Male', brand: r.brand, group: 'Dầu gội gói', slab: r.slab,
+      g_val: r.value, g_mtd: r.value_mtd, g_ec: r.ec, g_ecm: r.ec_mtd });
+    for (const r of st.data) out.push({ _s: GK, region: r.region, zone: r.zone, ss: r.ss, npp_code: r.npp_code, distributor: r.distributor, biz: r.biz, brand: r.brand, group: r.group, variant: r.variant, sku_code: r.sku_code, sku_name: r.sku_name,
+      month: LM, k_qty: r.qty, k_case: r.case, k_avg: r.avg, k_val: r.val });
+    return (EXT.all = { status: 'ok', data: out });
+  };
+  const FMAP = { region: 'region', zone: 'zone', ss: 'ss', npp: 'distributor', nvbh: 'salesrep', date: 'order_date', cat: 'category', ptype: 'product_type', sku: 'sku' };
   const rowsOf = () => {
     if (!P) return { rows: [], note: 'Mở trang này trong app để dùng dữ liệu.' };
-    const d = extData(cur); if (!d || d.status !== 'ok') return { rows: null, note: d && d.status === 'error' ? 'Chưa tải được dữ liệu nguồn này.' : 'Đang tải dữ liệu…' };
+    const d = extData(); if (!d || d.status !== 'ok') return { rows: null, note: d && d.status === 'error' ? 'Chưa tải được dữ liệu.' : 'Đang tải dữ liệu…' };
     let rows = d.data; const p = P.dash.params(), act = [];
     for (const k in FMAP) {
       const v = p[k]; if (!Array.isArray(v) || !v.length) continue;
-      const fld = FMAP[k].find((x) => x in rows[0]); if (!fld) continue;
-      const s = new Set(v); act.push(FN[k] + ': ' + (v.length > 2 ? v.length + ' mục' : v.join(', ')));
-      rows = rows.filter((r) => fld === 'ss' ? String(r.ss || '').split('|').some((x) => s.has(x)) : s.has(r[fld]));
+      const fld = FMAP[k], s = new Set(v); act.push(FN[k] + ': ' + (v.length > 2 ? v.length + ' mục' : v.join(', ')));
+      rows = rows.filter((r) => { const x = r[fld]; if (x === undefined) return true; return fld === 'ss' ? String(x || '').split('|').some((y) => s.has(y)) : s.has(x); });
     }
     return { rows, note: act.length ? 'Đang lọc theo bộ lọc chung: <b>' + act.map((x) => x.replace(/</g, '&lt;')).join(' · ') + '</b>' : 'Không có bộ lọc chung nào (lấy toàn bộ dữ liệu).' };
   };
@@ -164,7 +176,7 @@ tbody tr:hover td{background:#fbf8f1}
     const rows = [...rk.values()].sort((x, y) => cmp(x.k, y.k));
     return { res, R, C, V, cols, rows, val, tot, colTot };
   };
-  const vLab = (v) => v.a === 'dc' && v.f.k === 'store' ? 'Số EC' : (v.a === 'dc' ? 'Số ' : v.a === 'cnt' ? 'Số dòng ' : v.a === 'sum' ? '' : AG[v.a] + ' ') + v.f.n;
+  const vLab = (v) => v.a === 'dc' && v.f.k === 'store' ? 'Số EC' : v.a === 'dc' && /^(EC|KH) /.test(v.f.n) ? 'Số ' + v.f.n : (v.a === 'dc' ? 'Số ' : v.a === 'cnt' ? 'Số dòng ' : v.a === 'sum' ? '' : AG[v.a] + ' ') + v.f.n;
   const MAXC = 80;
   const render = () => {
     const out = document.getElementById('out'), b = build(), flt = document.getElementById('flt');
@@ -200,9 +212,10 @@ const E = new TextEncoder(), CT = [];
 for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CT[n] = c >>> 0; }
 const crc = (b) => { let c = -1; for (const x of b) c = CT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
 const u16 = (v) => [v & 255, (v >> 8) & 255], u32 = (v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, v >>> 24];
-const zip = (fs) => { const P = [], C = []; let off = 0;
-for (const [n, t] of fs) { const d = E.encode(t), nm = E.encode(n), h = [...u16(20), ...u16(0x800), 0, 0, 0, 0, ...u16(33), ...u32(crc(d)), ...u32(d.length), ...u32(d.length), ...u16(nm.length), 0, 0];
-P.push(new Uint8Array([80, 75, 3, 4, ...h]), nm, d); C.push(new Uint8Array([80, 75, 1, 2, 20, 0, ...h, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(off)]), nm); off += 30 + nm.length + d.length; }
+const zip = async (fs) => { const P = [], C = []; let off = 0;
+for (const [n, t] of fs) { const d = E.encode(t), nm = E.encode(n); let z = d, m = 0; if (typeof CompressionStream === 'function') { try { z = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); m = 8; } catch (e) { z = d; m = 0; } }
+const h = [...u16(20), ...u16(0x800), m, 0, 0, 0, ...u16(33), ...u32(crc(d)), ...u32(z.length), ...u32(d.length), ...u16(nm.length), 0, 0];
+P.push(new Uint8Array([80, 75, 3, 4, ...h]), nm, z); C.push(new Uint8Array([80, 75, 1, 2, 20, 0, ...h, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(off)]), nm); off += 30 + nm.length + z.length; }
 const cl = C.reduce((a, b) => a + b.length, 0);
 return new Blob([...P, ...C, new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, ...u16(fs.length), ...u16(fs.length), ...u32(cl), ...u32(off), 0, 0])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); };
 const x = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
@@ -242,9 +255,13 @@ return zip([
   };
   const stamp = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
   document.getElementById('raw').addEventListener('click', async () => {
-    const res = rowsOf(); if (!res.rows) return; const fs = Object.values(F());
-    const sh = { name: DS[cur].name, title: 'Data gốc · ' + DS[cur].name, sub: nf.format(res.rows.length) + ' dòng · Tải lúc ' + new Date().toLocaleString('vi-VN'), head: [fs.map((f) => ({ t: f.n }))], rows: res.rows.map((r) => ({ c: fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }) })), fx: 0, hh: 30 };
-    await saveX(xlBook([sh], ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
+    const res = rowsOf(); if (!res.rows) return; const all = Object.values(F()), shs = [];
+    for (const g of [GI, GF, GD, GK]) {
+      const rs = res.rows.filter((r) => r._s === g); if (!rs.length) continue;
+      const fs = all.filter((f) => f.k !== '_s' && (f.g === g || rs.some((r) => r[f.k] != null && r[f.k] !== '')) && (f.g === GS || f.g === g));
+      shs.push({ name: g, title: 'Data gốc · ' + g, sub: nf.format(rs.length) + ' dòng · Tải lúc ' + new Date().toLocaleString('vi-VN'), head: [fs.map((f) => ({ t: f.n }))], rows: rs.map((r) => ({ c: fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }) })), fx: 0, hh: 30 });
+    }
+    await saveX(await xlBook(shs, ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
   });
   document.getElementById('xl').addEventListener('click', async () => {
     const pv = window.__pv; if (!pv) return; const { b, V, vv, multi } = pv;
@@ -254,7 +271,7 @@ return zip([
     if (b.R.length) rows.push({ c: ['Tổng', ...b.R.slice(1).map(() => ''), ...(multi ? b.cols.flatMap(([ck]) => V.map((v, i) => vv(b.colTot.get(ck), i))) : []), ...V.map((v, i) => vv(b.tot, i))], L: 3 });
     for (const o of b.rows) rows.push({ c: [...o.k.map((x) => x === '' ? '(trống)' : x), ...(multi ? b.cols.flatMap(([ck]) => { const a = o.c.get(ck); return V.map((v, i) => a ? vv(a, i) : null); }) : []), ...V.map((v, i) => vv(o.t, i))] });
     const d = new Date(), ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']);
+    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = await xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']);
     if (P && P.mvSave) { try { await P.mvSave(blob, fname); return; } catch (e) {} }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.append(a); a.click(); a.remove();
   });
@@ -268,7 +285,9 @@ return zip([
     document.querySelectorAll('#ds button').forEach((b) => b.classList.toggle('on', b.dataset.k === cur));
     const f = F(), l = lay(), used = new Set([...l.rows, ...l.cols]);
     const pool = document.getElementById('pool'); pool.replaceChildren();
+    let pg = null;
     Object.values(f).forEach((x) => {
+      if (x.g !== pg) { pg = x.g; pool.append(el('div', 'pg', pg)); }
       const c = el('span', 'chip' + (x.num ? ' num' : ''), (x.num ? '∑ ' : '') + x.n); if (used.has(x.k)) c.style.opacity = .45;
       dragChip(c, x.k, null);
       c.addEventListener('click', (e) => {
@@ -310,10 +329,11 @@ return zip([
   document.getElementById('pool').addEventListener('drop', (e) => { e.preventDefault(); try { const d = JSON.parse(e.dataTransfer.getData('text/plain')); if (d.from) remove(d.k, d.from); } catch (x) {} });
   document.getElementById('clr').addEventListener('click', () => { L[cur] = { rows: [], cols: [], vals: [] }; save(); draw(); });
   const dsb = document.getElementById('ds');
+  dsb.style.display = 'none';
   for (const k in DS) { const b = el('button', null, DS[k].name); b.dataset.k = k; b.addEventListener('click', () => { cur = k; L._ = k; save(); draw(); }); dsb.append(b); }
   addEventListener('message', (e) => { if (e.data && e.data.mvp) render(); });
   draw();
-  if (P) { let n = 0; const w = () => { const d = extData(cur); if ((!d || d.status !== 'ok') && n++ < 60) setTimeout(w, 500); else render(); }; w(); }
+  if (P) { let n = 0; const w = () => { const d = extData(); if ((!d || d.status !== 'ok') && n++ < 240) setTimeout(w, 500); else render(); }; w(); }
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261216040342">
+<meta name="mv-version" content="20261216041748">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2154,7 +2154,7 @@ dash.calc('skus', {
     if (name === 'dc') ifLoad('dc-if', ['/_blob/ff42280816e4cb51af0e7d4a0fd15662', GH + 'dc/index.html'], () => scPost());
     if (name === 'stockall') ifLoad('rs-if', ['/_blob/dd8ef1fbfa4fee7a8998c41a0d9bbb09', GH + 'rs/index.html'], () => scPost());
     if (name === 'toc') ifLoad('tc-if', ['/_blob/aa9d80c138e19887a75e436785e25475', GH + 'app/toc.html']);
-    if (name === 'pivot') ifLoad('pv-if', ['/_blob/07039ec51e0628ded5dd3bdf3bf09334', GH + 'app/pivot.html']);
+    if (name === 'pivot') ifLoad('pv-if', ['/_blob/b967c4354fc5d7a1bb514be3396d2209', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
     document.querySelectorAll('.mv').forEach((m) => { m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name === 'sachet'); });
     if (/^(focus|sachet)$/.test(was) !== /^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k) => { dash.draw('sl-' + k); dash.draw('st-' + k); });
