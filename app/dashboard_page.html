@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261217010040">
+<meta name="mv-version" content="20261217113734">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -928,7 +928,7 @@
           </table>
         </div>
       </section>
-<iframe id="rs-if" title="Data Raw tồn kho" allowfullscreen></iframe>
+<iframe id="rs-if" title="Data Raw tồn kho" allowfullscreen style="display:none"></iframe>
      </div>
      <div class="mv-page" id="p-focus" hidden>
       <section class="fk-grid" aria-label="Chỉ số DSKH Focus" data-en-aria-label="Focus outlet metrics">
@@ -2156,7 +2156,7 @@ dash.calc('skus', {
     if (dash.setLink) dash.setLink(PAGES[name]);
     if (name === 'sachet') scLoad();
     if (name === 'dc') ifLoad('dc-if', ['/_blob/93332976e29a50a2d91a0bfed099a7af', GH + 'dc/index.html'], () => scPost());
-    if (name === 'stockall') ifLoad('rs-if', ['/_blob/5d2a833117981e73a40ff47bbf2673c8', GH + 'rs/index.html'], () => scPost());
+    if (window.mvRS && name === 'stockall') ifLoad('rs-if', ['/_blob/5d2a833117981e73a40ff47bbf2673c8', GH + 'rs/index.html'], () => scPost());
     if (name === 'toc') ifLoad('tc-if', ['/_blob/5bdab1e69e2ed26eb2ed210c4456ee13', GH + 'app/toc.html']);
     if (name === 'pivot') ifLoad('pv-if', ['/_blob/39a8a7cfe8bfe57b7ac0eceb9b14aa8f', GH + 'app/pivot.html']);
     const was = mv.page; mv.page = name;
