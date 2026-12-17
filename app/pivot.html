@@ -261,7 +261,7 @@ return zip([
       const fs = all.filter((f) => f.k !== '_s' && (f.g === g || rs.some((r) => r[f.k] != null && r[f.k] !== '')) && (f.g === GS || f.g === g));
       shs.push({ name: g, title: 'Data gốc · ' + g, sub: nf.format(rs.length) + ' dòng · Tải lúc ' + new Date().toLocaleString('vi-VN'), head: [fs.map((f) => ({ t: f.n }))], rows: rs.map((r) => ({ c: fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }) })), fx: 0, hh: 30 });
     }
-    await saveX(await xlBook(shs, ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
+    await saveX(await xlBook(shs, ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
   });
   document.getElementById('xl').addEventListener('click', async () => {
     const pv = window.__pv; if (!pv) return; const { b, V, vv, multi } = pv;
@@ -271,7 +271,7 @@ return zip([
     if (b.R.length) rows.push({ c: ['Tổng', ...b.R.slice(1).map(() => ''), ...(multi ? b.cols.flatMap(([ck]) => V.map((v, i) => vv(b.colTot.get(ck), i))) : []), ...V.map((v, i) => vv(b.tot, i))], L: 3 });
     for (const o of b.rows) rows.push({ c: [...o.k.map((x) => x === '' ? '(trống)' : x), ...(multi ? b.cols.flatMap(([ck]) => { const a = o.c.get(ck); return V.map((v, i) => a ? vv(a, i) : null); }) : []), ...V.map((v, i) => vv(o.t, i))] });
     const d = new Date(), ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = await xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['18181B', 'E3C88A', 'EFE3CB', 'F9F4EA']);
+    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = await xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']);
     if (P && P.mvSave) { try { await P.mvSave(blob, fname); return; } catch (e) {} }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.append(a); a.click(); a.remove();
   });

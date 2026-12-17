@@ -213,7 +213,7 @@ return zip([
 ['xl/styles.xml', sty], ...SH.map((s, i) => ['xl/worksheets/sheet' + (i + 1) + '.xml', sheet(s)])]);
 };
   $('xl').onclick = () => {
-    const tm = (v) => (v == null ? '' : Math.round(v / 1e5) / 10), TH = ['0B4F7A', 'FFFFFF', 'CDEAFD', 'EAF6FF'], d = new Date();
+    const tm = (v) => (v == null ? '' : Math.round(v / 1e5) / 10), TH = ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE'], d = new Date();
     const g = [1, 2, 3, 4].map((k) => ({ t: GN[k], cs: COLS.filter((c) => c[2] === k).length }));
     const met = (o) => [tm(o.rrm), o.rrd == null ? '' : Math.round(o.rrd / 1e4) / 100, tm(o.tgt), tm(o.mtdv), o.pct == null ? '' : Math.round(o.pct * 1000) / 10, '', tm(o.sco), tm(o.snc), tm(o.stock), o.dos == null ? '' : (o.lvl >= 2 && o.dos < (o.r && o.r.big ? 12 : 18) ? [Math.round(o.dos * 10) / 10, 5] : Math.round(o.dos * 10) / 10), tm(o.fc), tm(o.end), '', '', o.need > 0 ? [tm(o.need), 4] : tm(o.need)];
     const sub = $('asof').textContent + (PF ? ' · ' + $('fnpp').textContent : '') + (st.biz ? ' · Ngành ' + st.biz : '') + (st.br ? ' · Nhãn ' + st.br : '') + (st.grp ? ' · ' + st.grp : '') + (st.vr ? ' · Mùi ' + st.vr : '') + (st.co ? ' · ' + st.co : '') + ' · Tải lúc ' + d.toLocaleString('vi-VN') + ' · triệu đồng';
