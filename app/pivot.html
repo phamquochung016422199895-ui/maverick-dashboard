@@ -53,6 +53,15 @@ tfoot td{font-weight:700;background:#f3efe6;position:sticky;bottom:0}
 tbody tr:hover td{background:#fbf8f1}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .flt{font-size:12px;color:var(--mut)}
+.pfb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.pfb>b{font-size:12px;margin-right:2px}
+.pf{position:relative}.pf>summary{list-style:none;cursor:pointer;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card);white-space:nowrap}
+.pf>summary::-webkit-details-marker{display:none}.pf.on>summary{background:#e8f2fd;border-color:#1e88e5;color:#0b5cad;font-weight:600}
+.pf .pp{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:8px;width:280px;max-width:86vw}
+.pf .pp input[type=search],.pf .pp input[type=date]{width:100%;box-sizing:border-box;font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.pf .ls{max-height:240px;overflow:auto;font-size:12px}.pf .ls label{display:flex;gap:6px;align-items:flex-start;padding:3px 2px;cursor:pointer}
+.pf .ac{display:flex;gap:6px;margin-bottom:6px}.pf .ac button{font:inherit;font-size:11px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 8px;cursor:pointer}
+.pfx{font:inherit;font-size:12px;border:0;background:none;color:#0b5cad;cursor:pointer;text-decoration:underline}
 .flt b{color:var(--fg)}
 </style>
 </head>
@@ -75,6 +84,7 @@ tbody tr:hover td{background:#fbf8f1}
     </div>
   </div>
   <div class="card">
+    <div class="pfb" id="pfb"></div>
     <div class="bar"><div class="flt" id="flt"></div><div style="display:flex;gap:8px"><button class="btn" id="clr">Xoá bảng</button><button class="btn" id="raw">⤓ Tải data gốc</button><button class="btn pri" id="xl">⤓ Tải Excel</button></div></div>
     <div class="tw" id="out"></div>
   </div>
@@ -142,6 +152,48 @@ tbody tr:hover td{background:#fbf8f1}
       month: LM, k_qty: r.qty, k_case: r.case, k_avg: r.avg, k_val: r.val });
     return (EXT.all = { status: 'ok', data: out });
   };
+  const PF = [['_s', 'Nguồn dữ liệu'], ['month', 'Tháng'], ['order_date', 'Ngày đặt', 1], ['region', 'Miền'], ['zone', 'Zone'], ['distributor', 'NPP'], ['biz', 'Ngành'], ['brand', 'Nhãn'], ['group', 'Nhóm SP'], ['sku_name', 'SKU']];
+  const pfS = () => L.pf || (L.pf = {});
+  const pfApply = (rows) => { const f = pfS(); for (const [k, , dt] of PF) { const v = f[k]; if (!v) continue;
+      if (dt) { const a = v[0] || '', b = v[1] || ''; if (a || b) rows = rows.filter((r) => { const x = r[k]; if (x == null) return false; return (!a || x >= a) && (!b || x <= b); }); continue; }
+      if (!v.length) continue; const s = new Set(v); rows = rows.filter((r) => { const x = r[k]; if (x === undefined) return false; return s.has(x == null ? '' : String(x)); }); } return rows; };
+  const pfNote = () => { const f = pfS(), a = []; for (const [k, n, dt] of PF) { const v = f[k]; if (!v) continue; if (dt) { if (v[0] || v[1]) a.push(n + ' ' + (v[0] || '…') + '→' + (v[1] || '…')); } else if (v.length) a.push(n + ': ' + (v.length > 3 ? v.length + ' mục' : v.join(', '))); } return a.length ? ' · Lọc ' + a.join('; ') : ''; };
+  let pfOpen = ''; const pfQ = {};
+  const pfDraw = () => {
+    const bar = document.getElementById('pfb'); if (!bar) return; const d = P ? extData() : null; bar.replaceChildren(el('b', null, 'Lọc dữ liệu:'));
+    if (!d || d.status !== 'ok') { bar.append(el('span', 'flt', 'Đang tải…')); return; }
+    const f = pfS(); let any = false;
+    for (const [k, n, dt] of PF) {
+      const v = f[k], on = dt ? !!(v && (v[0] || v[1])) : !!(v && v.length); any = any || on;
+      const det = el('details', 'pf' + (on ? ' on' : '')), sm = el('summary', null, n + ': ' + (!on ? 'Tất cả' : dt ? (v[0] || '…') + ' → ' + (v[1] || '…') : v.length === 1 ? v[0] : v.length + ' mục') + ' ▾');
+      det.append(sm); if (pfOpen === k) det.open = true;
+      det.addEventListener('toggle', () => { if (det.open) { pfOpen = k; bar.querySelectorAll('details.pf').forEach((o) => { if (o !== det) o.open = false; }); } else if (pfOpen === k) pfOpen = ''; });
+      const pp = el('div', 'pp'); det.append(pp);
+      if (dt) {
+        const a = el('input'), b = el('input'); a.type = b.type = 'date'; a.value = (v && v[0]) || ''; b.value = (v && v[1]) || '';
+        const ap = () => { f[k] = [a.value, b.value]; save(); render(); };
+        a.addEventListener('change', ap); b.addEventListener('change', ap);
+        pp.append(el('div', 'flt', 'Từ ngày'), a, el('div', 'flt', 'Đến ngày'), b, el('div', 'flt', 'Chỉ giữ dòng bán hàng có ngày đặt trong khoảng này.'));
+      } else {
+        const vals = [...new Set(d.data.map((r) => r[k]).filter((x) => x !== undefined).map((x) => x == null ? '' : String(x)))].sort((x, y) => k === 'month' ? (x.split('/')[1] + x.split('/')[0].slice(1).padStart(2, '0')).localeCompare(y.split('/')[1] + y.split('/')[0].slice(1).padStart(2, '0')) : x.localeCompare(y, 'vi', { numeric: true }));
+        const q = el('input'); q.type = 'search'; q.placeholder = 'Tìm ' + n.toLowerCase() + '…'; q.value = pfQ[k] || ''; q.addEventListener('input', () => { pfQ[k] = q.value; });
+        const ac = el('div', 'ac'), all = el('button', null, 'Chọn tất cả'), none = el('button', null, 'Bỏ lọc'); all.type = none.type = 'button'; ac.append(all, none);
+        const ls = el('div', 'ls'), sel = new Set(v || []);
+        const commit = () => { f[k] = [...sel]; save(); render(); };
+        const paint = () => { ls.replaceChildren(); const t = q.value.trim().toLowerCase(); vals.filter((x) => !t || x.toLowerCase().includes(t)).slice(0, 400).forEach((x) => {
+          const lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = sel.has(x); cb.addEventListener('change', () => { if (cb.checked) sel.add(x); else sel.delete(x); commit(); });
+          lb.append(cb, el('span', null, x === '' ? '(trống)' : x)); ls.append(lb); }); };
+        q.addEventListener('input', paint);
+        all.addEventListener('click', () => { const t = q.value.trim().toLowerCase(); vals.filter((x) => !t || x.toLowerCase().includes(t)).forEach((x) => sel.add(x)); commit(); });
+        none.addEventListener('click', () => { sel.clear(); commit(); });
+        pp.append(q, ac, ls); paint();
+      }
+      bar.append(det);
+    }
+    if (any) { const x = el('button', 'pfx', 'Xoá lọc'); x.type = 'button'; x.addEventListener('click', () => { L.pf = {}; pfOpen = ''; save(); render(); }); bar.append(x); }
+  };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.pf[open]').forEach((o) => { o.open = false; }); });
+  document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('details.pf')) document.querySelectorAll('details.pf[open]').forEach((o) => { o.open = false; }); });
   const FMAP = { region: 'region', zone: 'zone', ss: 'ss', npp: 'distributor', nvbh: 'salesrep', date: 'order_date', cat: 'category', ptype: 'product_type', sku: 'sku' };
   const rowsOf = () => {
     if (!P) return { rows: [], note: 'Mở trang này trong app để dùng dữ liệu.' };
@@ -152,6 +204,7 @@ tbody tr:hover td{background:#fbf8f1}
       const fld = FMAP[k], s = new Set(v); act.push(FN[k] + ': ' + (v.length > 2 ? v.length + ' mục' : v.join(', ')));
       rows = rows.filter((r) => { const x = r[fld]; if (x === undefined) return true; return fld === 'ss' ? String(x || '').split('|').some((y) => s.has(y)) : s.has(x); });
     }
+    rows = pfApply(rows);
     return { rows, note: act.length ? 'Đang lọc theo bộ lọc chung: <b>' + act.map((x) => x.replace(/</g, '&lt;')).join(' · ') + '</b>' : 'Không có bộ lọc chung nào (lấy toàn bộ dữ liệu).' };
   };
   const nf = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
@@ -179,7 +232,7 @@ tbody tr:hover td{background:#fbf8f1}
   const vLab = (v) => v.a === 'dc' && v.f.k === 'store' ? 'Số EC' : v.a === 'dc' && /^(EC|KH) /.test(v.f.n) ? 'Số ' + v.f.n : (v.a === 'dc' ? 'Số ' : v.a === 'cnt' ? 'Số dòng ' : v.a === 'sum' ? '' : AG[v.a] + ' ') + v.f.n;
   const MAXC = 80;
   const render = () => {
-    const out = document.getElementById('out'), b = build(), flt = document.getElementById('flt');
+    const out = document.getElementById('out'), b = build(), flt = document.getElementById('flt'); pfDraw();
     flt.innerHTML = b.res.note + (DS[cur].note ? ' · ' + DS[cur].note : ''); out.replaceChildren();
     if (!b.R) { out.append(el('div', 'empty', b.res.note)); return; }
     if (!b.R.length && !b.C.length && !lay().vals.length) { out.append(el('div', 'empty', 'Kéo ít nhất một trường vào Hàng hoặc Giá trị để tạo bảng.')); return; }
@@ -259,7 +312,7 @@ return zip([
     for (const g of [GI, GF, GD, GK]) {
       const rs = res.rows.filter((r) => r._s === g); if (!rs.length) continue;
       const fs = all.filter((f) => f.k !== '_s' && (f.g === g || rs.some((r) => r[f.k] != null && r[f.k] !== '')) && (f.g === GS || f.g === g));
-      shs.push({ name: g, title: 'Data gốc · ' + g, sub: nf.format(rs.length) + ' dòng · Tải lúc ' + new Date().toLocaleString('vi-VN'), head: [fs.map((f) => ({ t: f.n }))], rows: rs.map((r) => ({ c: fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }) })), fx: 0, hh: 30 });
+      shs.push({ name: g, title: 'Data gốc · ' + g, sub: nf.format(rs.length) + ' dòng' + pfNote() + ' · Tải lúc ' + new Date().toLocaleString('vi-VN'), head: [fs.map((f) => ({ t: f.n }))], rows: rs.map((r) => ({ c: fs.map((f) => { const v = get(f, r); return v == null ? '' : v; }) })), fx: 0, hh: 30 });
     }
     await saveX(await xlBook(shs, ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
   });
@@ -271,7 +324,7 @@ return zip([
     if (b.R.length) rows.push({ c: ['Tổng', ...b.R.slice(1).map(() => ''), ...(multi ? b.cols.flatMap(([ck]) => V.map((v, i) => vv(b.colTot.get(ck), i))) : []), ...V.map((v, i) => vv(b.tot, i))], L: 3 });
     for (const o of b.rows) rows.push({ c: [...o.k.map((x) => x === '' ? '(trống)' : x), ...(multi ? b.cols.flatMap(([ck]) => { const a = o.c.get(ck); return V.map((v, i) => a ? vv(a, i) : null); }) : []), ...V.map((v, i) => vv(o.t, i))] });
     const d = new Date(), ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = await xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']);
+    const fname = 'Bang_tu_tao_' + DS[cur].file + '_' + ds + '.xlsx', blob = await xlBook([{ name: DS[cur].name, title: 'Bảng tự tạo · ' + DS[cur].name, sub: pfNote().replace(/^ · /, '') + (pfNote() ? ' · ' : '') + 'Tải lúc ' + d.toLocaleString('vi-VN'), head, rows, fx: b.R.length || 1 }], ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']);
     if (P && P.mvSave) { try { await P.mvSave(blob, fname); return; } catch (e) {} }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.append(a); a.click(); a.remove();
   });
