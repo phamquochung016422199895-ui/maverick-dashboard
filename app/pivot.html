@@ -136,7 +136,7 @@ tbody tr:hover td{background:#fbf8f1}
     for (const r of fo.data) { const mo = r.nw && r.mv >= 500000, dk = r.t_dg && r.dg >= 250000; out.push({ _s: GF, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, store: r.store, store_name: r.store_name, month: LM,
       route_day: r.route_day, perfect_l: r.perfect ? 'Có' : 'Không', t_mv_l: r.t_mv ? 'Có' : 'Không', t_dg_l: r.t_dg ? 'Có' : 'Không', nw_l: r.nw ? 'Có' : 'Không', mv_ok: mo ? 'Đạt' : 'Chưa', dg_ok: dk ? 'Đạt' : 'Chưa',
       f_kh: r.store, f_tmv: r.t_mv, f_mvok: mo ? 1 : 0, f_mv: r.mv, f_tdg: r.t_dg, f_dgok: dk ? 1 : 0, f_dg: r.dg, f_perf: r.perfect }); }
-    for (const r of sa.data) out.push({ _s: GD, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, month: r.month, biz: 'Male', brand: r.brand, group: 'Dầu gội gói', slab: r.slab,
+    for (const r of sa.data) out.push({ _s: GD, region: r.region, zone: r.zone, ss: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, month: r.month, biz: 'Male', brand: r.brand, group: 'Dầu gội dây', slab: r.slab,
       g_val: r.value, g_mtd: r.value_mtd, g_ec: r.ec, g_ecm: r.ec_mtd });
     for (const r of st.data) out.push({ _s: GK, region: r.region, zone: r.zone, ss: r.ss, npp_code: r.npp_code, distributor: r.distributor, biz: r.biz, brand: r.brand, group: r.group, variant: r.variant, sku_code: r.sku_code, sku_name: r.sku_name,
       month: LM, k_qty: r.qty, k_case: r.case, k_avg: r.avg, k_val: r.val });
