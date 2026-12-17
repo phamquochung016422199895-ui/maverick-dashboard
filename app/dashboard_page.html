@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261217113848">
+<meta name="mv-version" content="20261217141458">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2440,24 +2440,28 @@ svg.selectAll('text.t').data(rows.filter((r, i)=>i % step===0)).join('text').att
 <script>
 (()=>{
 const U = 'https://ntfy.sh/mvgt-live-55faa02d377bf4b8b3fb6a35', ME = Math.random().toString(36).slice(2, 10), HB = 300000, WIN = '11m';
-const box = document.getElementById('mv-live'); if (!box||!window.fetch) return;
-let lastHb = 0, poller = 0;
-const off = ()=>{ box.hidden = true; };
-const beat = ()=>{ lastHb = Date.now(); return fetch(U, { method: 'POST', body: 'h:' + ME }).then((r)=>{ if (!r.ok) throw 0; }); };
+const box = document.getElementById('mv-live'); if (!box) return;
+let lastHb = 0, poller = 0, room = null, rc = 0, nc = 0;
+const show = ()=>{ const n = Math.max(1, rc + nc); box.querySelector('b').textContent = n; box.hidden = false; };
+const beat = ()=>{ lastHb = Date.now(); return fetch(U, { method: 'POST', body: 'h:' + ME }).catch(()=>{}); };
 const poll = ()=>fetch(U + '/json?poll=1&since=' + WIN).then((r)=>{ if (!r.ok) throw 0; return r.text(); }).then((t)=>{
 const seen = {};
 t.split('\n').forEach((l)=>{ try { const m = JSON.parse(l); if (m.event==='message'&&/^[hb]:/.test(m.message||'')) seen[m.message.slice(2)] = m.message[0]; } catch (e) {} });
-seen[ME] = 'h';
-const n = Object.keys(seen).filter((k)=>seen[k]==='h').length;
-box.querySelector('b').textContent = n; box.hidden = false;
-}).catch(off);
+if (room) delete seen[ME]; else seen[ME] = 'h';
+nc = Object.keys(seen).filter((k)=>seen[k]==='h').length; show();
+}).catch(()=>{ if (!room) nc = 1; show(); });
 const tick = ()=>{
-if (document.visibilityState!=='visible') return;
-(Date.now() - lastHb >= HB ? beat() : Promise.resolve()).then(poll).catch(off);
+if (document.visibilityState!=='visible'||!window.fetch) { show(); return; }
+(!room&&Date.now() - lastHb >= HB ? beat() : Promise.resolve()).then(poll);
 };
 const start = ()=>{ clearInterval(poller); tick(); poller = setInterval(tick, 60000); };
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') start(); else clearInterval(poller); });
 addEventListener('pagehide', ()=>{ try { if (lastHb) navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} });
+if (window.claude&&typeof window.claude.use==='function') window.claude.use('room').then((r)=>{ if (!r) return;
+const upd = ()=>{ const s = new Set(); r.peers().forEach((p)=>{ if (p.kind!=='agent') s.add(p.by||p.peer); }); rc = s.size; show(); };
+room = r; if (lastHb) { try { navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} lastHb = 0; }
+r.onPeers(upd, ()=>{ room = null; rc = 0; show(); }); upd();
+}).catch(()=>{});
 start();
 })();
 </script>
