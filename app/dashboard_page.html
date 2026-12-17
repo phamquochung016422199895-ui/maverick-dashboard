@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261217004510">
+<meta name="mv-version" content="20261217005607">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -951,7 +951,7 @@
               <tr class="g"><th></th><th colspan="8" class="gb"><span class="l-vi">Maverick · bao phủ mới</span><span class="l-en">Maverick · new coverage</span></th><th colspan="5" class="gb"><span class="l-vi">Dầu gội chai</span><span class="l-en">Bottle shampoo</span></th><th colspan="5" class="gb"><span class="l-vi">★ Perfect Store · cơ hội bán vào cửa hàng lớn</span><span class="l-en">★ Perfect Store · big-store opportunity</span></th></tr>
               <tr class="c">
                 <th data-field="name">Zone / SS / NPP / NVBH</th>
-                <th data-field="mv_t" class="gb"><span class="l-vi">Số KH cần bao phủ</span><span class="l-en">Outlets to cover</span></th><th data-field="mv_c"><span class="l-vi">Số EC mở mới đã thực hiện</span><span class="l-en">New EC achieved</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th><th data-field="sr_n"><span class="l-vi">Số SR NPP</span><span class="l-en">Sales reps</span></th><th data-field="sr_s"><span class="l-vi">SR đã mở mới Maverick</span><span class="l-en">Reps with new Maverick EC</span></th><th data-field="sr_x"><span class="l-vi">SR chưa mở mới Maverick</span><span class="l-en">Reps without new Maverick EC</span></th>
+                <th data-field="mv_t" class="gb"><span class="l-vi">Số KH cần bao phủ</span><span class="l-en">Outlets to cover</span></th><th data-field="mv_c"><span class="l-vi">Số EC mở mới đã thực hiện</span><span class="l-en">New EC achieved</span></th><th data-field="mv_rate">%</th><th data-field="mv_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="mv_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th><th data-field="sr_n"><span class="l-vi">Số SR NPP</span><span class="l-en">Sales reps</span></th><th data-field="sr_x"><span class="l-vi">SR chưa mở mới Maverick</span><span class="l-en">Reps without new Maverick EC</span></th><th data-field="sr_xr"><span class="l-vi">% SR chưa mở mới</span><span class="l-en">% reps without new EC</span></th>
                 <th data-field="dg_t" class="gb"><span class="l-vi">Số KH cần bán thêm chai</span><span class="l-en">Outlets to upsell</span></th><th data-field="dg_c"><span class="l-vi">EC nhóm KH tiềm năng đã bán chai</span><span class="l-en">Potential EC bought</span></th><th data-field="dg_rate">%</th><th data-field="dg_r"><span class="l-vi">Đạt thưởng</span><span class="l-en">Rewarded</span></th><th data-field="dg_l"><span class="l-vi">Còn cần thực hiện</span><span class="l-en">Still to do</span></th>
                 <th data-field="ps" class="gb"><span class="l-vi">Số EC</span><span class="l-en">Outlets</span></th><th data-field="ps_nmv"><span class="l-vi">Chưa bán Maverick</span><span class="l-en">No Maverick yet</span></th><th data-field="ps_ndg"><span class="l-vi">Chưa bán DG chai</span><span class="l-en">No bottle yet</span></th><th data-field="ps_none"><span class="l-vi">Chưa bán cả 2</span><span class="l-en">Neither yet</span></th><th data-field="ps_open"><span class="l-vi">% còn cơ hội</span><span class="l-en">% open</span></th>
               </tr>
@@ -1340,7 +1340,7 @@ dash.calc('focustree', {
       o.mv_l = Math.max(0, o.mv_t - o.mv_c); o.dg_l = o.dg_t - o.dg_c;
       o.mv_rate = o.mv_t ? o.mv_c / o.mv_t : null; o.dg_rate = o.dg_t ? o.dg_c / o.dg_t : null;
       o.ps_open = o.ps ? o.ps_opp / o.ps : null;
-      o.sr_n = srA.size; o.sr_s = srS.size; o.sr_x = o.sr_n - o.sr_s;
+      o.sr_n = srA.size; o.sr_s = srS.size; o.sr_x = o.sr_n - o.sr_s; o.sr_xr = o.sr_n ? o.sr_x / o.sr_n : null;
       o.revenue = o.mv_t + o.dg_t + o.ps / 1e6;
       return o;
     };
@@ -2371,7 +2371,7 @@ dash.calc('skus', {
   fkTg('fk-mv-c', (t) => nf0.format(t.mv_c) + ' · ' + pct(t.mv_rate), 'mv_rate');
   fkv('fk-mv-r', (t) => nf0.format(t.mv_r));
   fkv('fk-mv-l', (t) => nf0.format(t.mv_l));
-  fkv('fk-sr', (t) => nf0.format(t.sr_x) + '/' + nf0.format(t.sr_n) + ' SR');
+  fkv('fk-sr', (t) => nf0.format(t.sr_x) + '/' + nf0.format(t.sr_n) + ' · ' + pct(t.sr_xr));
   fkv('fk-dg-t', (t) => nf0.format(t.dg_t));
   fkTg('fk-dg-c', (t) => nf0.format(t.dg_c) + ' · ' + pct(t.dg_rate), 'dg_rate');
   fkv('fk-dg-r', (t) => nf0.format(t.dg_r));
@@ -2391,8 +2391,8 @@ dash.calc('skus', {
       else out.push(td(nf0.format(tt), 'gb nz'), td(nf0.format(x[p + '_c'])), td(pct(x[p + '_rate']), tgCls(x[p + '_rate'])),
         td(nf0.format(x[p + '_r'])), td(nf0.format(x[p + '_l']), 'nz' + (x[p + '_l'] ? ' warn' : '')));
       if (p === 'mv') {
-        if (x.level === 4) out.push(td('1', 'nz'), td(x.sr_s ? '✓' : ''), td(x.sr_x ? '✗ ' + T('Chưa') : '', 'nz' + (x.sr_x ? ' warn' : '')));
-        else out.push(td(nf0.format(x.sr_n), 'nz'), td(nf0.format(x.sr_s)), td(nf0.format(x.sr_x), 'nz' + (x.sr_x ? ' warn' : '')));
+        if (x.level === 4) out.push(td('1', 'nz'), td(x.sr_x ? '✗ ' + T('Chưa') : '✓', x.sr_x ? 'nz warn' : 'ok'), td(x.sr_x ? '100%' : '0%', x.sr_x ? 'nz warn' : 'nz'));
+        else out.push(td(nf0.format(x.sr_n), 'nz'), td(nf0.format(x.sr_x), 'nz' + (x.sr_x ? ' warn' : '')), td(pct(x.sr_xr), 'nz' + (x.sr_x ? ' warn' : '')));
       }
     }
     const opp = (n) => td(n ? nf0.format(n) : '0', 'nz' + (n ? ' opp' : ''));
