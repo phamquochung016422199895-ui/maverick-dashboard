@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261217005837">
+<meta name="mv-version" content="20261217010040">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2136,7 +2136,7 @@ dash.calc('skus', {
     go(location.protocol === 'https:' && !/github|raw\./.test(location.host) ? 0 : 1);
   };
   const GH = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
-  const scLoad = () => ifLoad('sc-if', ['/_blob/c94026b9d47b50989c1248541d187c30', GH + 'sachet/index.html'], () => scPost());
+  const scLoad = () => ifLoad('sc-if', ['/_blob/24c9007a609e26932529975aea23d4b3', GH + 'sachet/index.html'], () => scPost());
   const scPost = () => {
     const d = dash.data('focus'); if (d.status !== 'ok') return;
     const p = params(), on = ['region', 'zone', 'ss', 'npp'].some((k) => (p[k] || []).length);
