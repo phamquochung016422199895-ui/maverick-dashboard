@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261218025436">
+<meta name="mv-version" content="20261218081335">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -712,7 +712,7 @@ return { columns: cols, rows, meta };
 });
 
 dash.calc('stocktree', {
-inputs: ['stock'], title: 'Tồn kho Maverick theo Zone → NPP',
+inputs: ['stock'], title: 'Tồn kho Maverick theo Zone → SS → NPP',
 description: 'Tồn kho có thể bán theo NPP (giá mua), doh = ngày tồn.',
 fn: (stock)=>{
 const p = dash.params(), s = mv.sel(p);
@@ -743,13 +743,15 @@ return o;
 const out = [{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
 for (const [zone, zr] of d3.group(rows, (r)=>r.zone)) {
 out.push({ key: zone, name: zone, level: 1, parent: '', region: zr[0].region, ...node(zr) });
-for (const [, nr] of d3.group(zr, (r)=>r.npp_code)) {
-out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, zone, ...node(nr) });
+for (const [ss, sr] of d3.group(zr, (r)=>r.ss||'(Chưa có SS)')) {
+const sk = zone + ' ‹SS› ' + ss;
+out.push({ key: sk, name: ss, level: 1.5, parent: zone, zone, ...node(sr) });
+for (const [, nr] of d3.group(sr, (r)=>r.npp_code)) out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: sk, zone, ...node(nr) });
 }
 }
 const rk = ['value_m', ...SG.map(([g])=>'gv_' + g)], rd = (k, v)=>(k==='value_m' ? mv.r1(v) : Math.round(v / 1e5) * 1e5);
 for (const x of out) if (x.level===2) for (const k of rk) x[k] = rd(k, x[k]);
-for (const x of out) if (x.level < 2) for (const k of rk) x[k] = rd(k, d3.sum(out, (y)=>(y.level===2&&(!x.level||y.parent===x.key) ? y[k] : 0)));
+for (const x of out) if (x.level < 2) for (const k of rk) x[k] = rd(k, d3.sum(out, (y)=>(y.level===2&&(!x.level||(x.level===1 ? y.zone===x.key : y.parent===x.key)) ? y[k] : 0)));
 return out;
 }
 });
@@ -1666,7 +1668,7 @@ for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + 
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/045e89ae983aa709c820c764a04b8afc', GH + 'dc/index.html'], ()=>scPost());
-if (window.mvRS&&name==='stockall') ifLoad('rs-if', ['/_blob/25dae0ae4441f191d3cb194a7b1dbfcc', GH + 'rs/index.html'], ()=>scPost());
+if (window.mvRS&&name==='stockall') ifLoad('rs-if', ['/_blob/d6bbfe26529c01c6bb9dd4413a4b171e', GH + 'rs/index.html'], ()=>scPost());
 if (name==='toc') ifLoad('tc-if', ['/_blob/5bdab1e69e2ed26eb2ed210c4456ee13', GH + 'app/toc.html']);
 if (name==='pivot') ifLoad('pv-if', ['/_blob/6f5947024a8593843826e4d7542d5099', GH + 'app/pivot.html']);
 const was = mv.page; mv.page = name;
@@ -1829,7 +1831,7 @@ if (d.status!=='ok') { tb.replaceChildren(); return; }
 const keep = (x)=>(stockF==='all'||x.need > 0)&&(!stockPick.code||x['gn_' + stockPick.code] > 0)&&(x.level!==2||!stockPick.npp||x.key===stockPick.npp);
 const zones = srt('stock-body', d.data.filter((r)=>r.level===1&&keep(r)&&(!stockPick.zone||r.key===stockPick.zone)).sort((a, b)=>b.value - a.value));
 if (!zones.length) { msg(tb, nc, stockF==='all' ? T('Không có dữ liệu tồn kho trong bộ lọc này.') : T('Không có NPP nào cần nhập hàng trong bộ lọc này.')); return; }
-const kids = d3.group(d.data.filter((r)=>r.level===2&&keep(r)), (r)=>r.parent);
+const kids = d3.group(d.data.filter((r)=>r.level===2&&keep(r)), (r)=>r.parent), sss = d3.group(d.data.filter((r)=>r.level===1.5&&kids.has(r.key)), (r)=>r.parent);
 const open = openSets.stock, out = [];
 for (const z of zones) {
 const tr = el('tr', 'l1'); tr.dataset.key = encodeURIComponent(z.key);
@@ -1840,12 +1842,20 @@ tg.addEventListener('click', ()=>{ if (open.has(z.key)) open.delete(z.key); else
 name.append(tg, el('span', 'lvl', 'Zone'), el('span', null, z.name));
 tr.append(name, ...STCOLS(z)); out.push(tr);
 if (!isOpen) continue;
-const list = srt('stock-body', (kids.get(z.key)||[]).slice().sort((a, b)=>(b.need - a.need)||(a.value - b.value)));
+for (const s of srt('stock-body', (sss.get(z.key)||[]).slice().sort((a, b)=>b.value - a.value))) {
+const sr = el('tr', 'l2'); sr.dataset.key = encodeURIComponent(s.key);
+const sn = td(null), so = open.has(s.key)||stockF==='need'||!!stockPick.code||!!stockPick.npp;
+const st = el('button', 'tg', so ? '▾' : '▸'); st.type = 'button'; st.setAttribute('aria-expanded', String(so)); st.setAttribute('aria-label', (so ? T('Đóng ') : T('Mở ')) + s.name);
+st.addEventListener('click', ()=>{ if (open.has(s.key)) open.delete(s.key); else open.add(s.key); if (stockF==='need') { stockF = 'all'; syncStockF(); } dash.draw('stock-body'); });
+sn.append(st, el('span', 'lvl', 'SS'), el('span', null, s.name)); sr.append(sn, ...STCOLS(s)); out.push(sr);
+if (!so) continue;
+const list = srt('stock-body', (kids.get(s.key)||[]).slice().sort((a, b)=>(b.need - a.need)||(a.value - b.value)));
 for (const n of list) {
-const r = el('tr', 'l2'); r.dataset.key = encodeURIComponent(n.key);
+const r = el('tr', 'l3'); r.dataset.key = encodeURIComponent(n.key);
 const nm = td(null); nm.append(el('button', 'tg leaf', '▸'), el('span', 'lvl', 'NPP'), el('span', null, n.name));
 if (n.value <= 0) nm.append(el('span', 'pill-bad need-b', T('Hết tồn')));
 r.append(nm, ...STCOLS(n)); out.push(r);
+}
 }
 }
 tb.replaceChildren(...out);
