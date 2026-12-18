@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261217142333">
+<meta name="mv-version" content="20261218025436">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1665,8 +1665,8 @@ document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at = nav.querySelec
 for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s)=>{ s.hidden = id!==PAGES[name]; });
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
-if (name==='dc') ifLoad('dc-if', ['/_blob/93332976e29a50a2d91a0bfed099a7af', GH + 'dc/index.html'], ()=>scPost());
-if (window.mvRS&&name==='stockall') ifLoad('rs-if', ['/_blob/5d2a833117981e73a40ff47bbf2673c8', GH + 'rs/index.html'], ()=>scPost());
+if (name==='dc') ifLoad('dc-if', ['/_blob/045e89ae983aa709c820c764a04b8afc', GH + 'dc/index.html'], ()=>scPost());
+if (window.mvRS&&name==='stockall') ifLoad('rs-if', ['/_blob/25dae0ae4441f191d3cb194a7b1dbfcc', GH + 'rs/index.html'], ()=>scPost());
 if (name==='toc') ifLoad('tc-if', ['/_blob/5bdab1e69e2ed26eb2ed210c4456ee13', GH + 'app/toc.html']);
 if (name==='pivot') ifLoad('pv-if', ['/_blob/6f5947024a8593843826e4d7542d5099', GH + 'app/pivot.html']);
 const was = mv.page; mv.page = name;
