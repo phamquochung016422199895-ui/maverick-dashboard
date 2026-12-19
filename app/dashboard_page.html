@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261219011607">
+<meta name="mv-version" content="20261219011955">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1668,7 +1668,7 @@ for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + 
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/045e89ae983aa709c820c764a04b8afc', GH + 'dc/index.html'], ()=>scPost());
-if (name==='stockall') ifLoad('rs-if', ['/_blob/225bfbfe20074819a95f637fd3d4ddfe', GH + 'rs/index.html'], ()=>scPost());
+if (name==='stockall') ifLoad('rs-if', ['/_blob/2a4a9988222054466e566d7e3ec3f3cb', GH + 'rs/index.html'], ()=>scPost());
 if (name==='toc') ifLoad('tc-if', ['/_blob/5bdab1e69e2ed26eb2ed210c4456ee13', GH + 'app/toc.html']);
 if (name==='pivot') ifLoad('pv-if', ['/_blob/3b8616bc417a4ceed0599177b6416c92', GH + 'app/pivot.html']);
 const was = mv.page; mv.page = name;
@@ -2449,30 +2449,27 @@ svg.selectAll('text.t').data(rows.filter((r, i)=>i % step===0)).join('text').att
 
 <script>
 (()=>{
-const U = 'https://ntfy.sh/mvgt-live-55faa02d377bf4b8b3fb6a35', ME = Math.random().toString(36).slice(2, 10), HB = 300000, WIN = '11m';
+const U = 'https://ntfy.sh/mvgt-live-55faa02d377bf4b8b3fb6a35', ME = Math.random().toString(36).slice(2, 10), HB = 480000, TTL = 1080000;
 const box = document.getElementById('mv-live'); if (!box) return;
-let lastHb = 0, poller = 0, room = null, rc = 0, nc = 0;
-const show = ()=>{ const n = Math.max(1, rc + nc); box.querySelector('b').textContent = n; box.hidden = false; };
-const beat = ()=>{ lastHb = Date.now(); return fetch(U, { method: 'POST', body: 'h:' + ME }).catch(()=>{}); };
-const poll = ()=>fetch(U + '/json?poll=1&since=' + WIN).then((r)=>{ if (!r.ok) throw 0; return r.text(); }).then((t)=>{
-const seen = {};
-t.split('\n').forEach((l)=>{ try { const m = JSON.parse(l); if (m.event==='message'&&/^[hb]:/.test(m.message||'')) seen[m.message.slice(2)] = m.message[0]; } catch (e) {} });
-if (room) delete seen[ME]; else seen[ME] = 'h';
-nc = Object.keys(seen).filter((k)=>seen[k]==='h').length; show();
-}).catch(()=>{ if (!room) nc = 1; show(); });
-const tick = ()=>{
-if (document.visibilityState!=='visible'||!window.fetch) { show(); return; }
-(!room&&Date.now() - lastHb >= HB ? beat() : Promise.resolve()).then(poll);
-};
-const start = ()=>{ clearInterval(poller); tick(); poller = setInterval(tick, 60000); };
-document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') start(); else clearInterval(poller); });
-addEventListener('pagehide', ()=>{ try { if (lastHb) navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} });
-if (window.claude&&typeof window.claude.use==='function') window.claude.use('room').then((r)=>{ if (!r) return;
-const upd = ()=>{ const s = new Set(); r.peers().forEach((p)=>{ if (p.kind!=='agent') s.add(p.by||p.peer); }); rc = s.size; show(); };
-room = r; if (lastHb) { try { navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} lastHb = 0; }
-r.onPeers(upd, ()=>{ room = null; rc = 0; show(); }); upd();
-}).catch(()=>{});
-start();
+const seen = new Map(); let room = null, rp = [], hbT = 0, sT = 0, ctl = null, back = 30000;
+const show = ()=>{ const now = Date.now(), ids = new Set([ME]); seen.forEach((t, k)=>{ if (now - t < TTL) ids.add(k); else seen.delete(k); });
+rp.forEach((p)=>{ if (p.kind==='agent') return; const m = p.presence&&p.presence.mv; ids.add(typeof m==='string' ? m : 'p:' + p.peer); });
+box.querySelector('b').textContent = ids.size; box.hidden = false; };
+const eat = (l)=>{ try { const m = JSON.parse(l); if (m.event!=='message'||!/^[hb]:/.test(m.message||'')) return; const id = m.message.slice(2); if (id===ME) return;
+if (m.message[0]==='b') seen.delete(id); else seen.set(id, Math.max(seen.get(id)||0, (m.time||0) * 1000 || Date.now())); } catch (e) {} };
+const beat = ()=>fetch(U, { method: 'POST', body: 'h:' + ME }).catch(()=>{});
+const listen = ()=>{ if (ctl) return; ctl = new AbortController(); let buf = '', ok = false;
+fetch(U + '/json?since=' + Math.round(TTL / 60000) + 'm', { signal: ctl.signal }).then((r)=>{ if (!r.ok||!r.body) throw 0; ok = true; back = 30000; const rd = r.body.getReader(), dec = new TextDecoder();
+const pump = ()=>rd.read().then(({ done, value })=>{ if (done) throw 0; buf += dec.decode(value, { stream: true }); const ls = buf.split('\n'); buf = ls.pop(); ls.forEach(eat); show(); return pump(); });
+return pump(); }).catch(()=>{}).then(()=>{ ctl = null; if (document.visibilityState==='visible') { clearTimeout(sT); sT = setTimeout(listen, back); if (!ok) back = Math.min(back * 2, 600000); } }); };
+const start = ()=>{ clearInterval(hbT); beat(); hbT = setInterval(beat, HB); listen(); show(); };
+const stop = ()=>{ clearInterval(hbT); clearTimeout(sT); if (ctl) ctl.abort(); try { navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} };
+setInterval(show, 60000);
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') start(); else stop(); });
+addEventListener('pagehide', stop);
+if (window.claude&&typeof window.claude.use==='function') window.claude.use('room').then((r)=>{ if (!r) return; room = r;
+r.presence({ mv: ME }).catch(()=>{}); r.onPeers((c)=>{ rp = c.peers; show(); }, ()=>{ rp = []; show(); }); }).catch(()=>{});
+if (window.fetch&&document.visibilityState==='visible') start(); else show();
 })();
 </script>
 

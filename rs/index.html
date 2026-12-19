@@ -62,7 +62,7 @@ tr.v0 td{background:var(--l0);font-weight:700}tr.v1 td{background:#e6f1fa;font-w
 tr.v0 td.need,tr.v1 td.need,tr.v2 td.need,tr.v3 td.need,tr.v4 td.need,tr.v5 td.need,tr.v6 td.need{background:var(--badbg)}tr.v2 td.low,tr.v3 td.low,tr.v4 td.low,tr.v5 td.low,tr.v6 td.low{background:var(--warnbg)}
 .code{font-weight:700;cursor:copy;border-bottom:1px dashed var(--mut)}
 td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{position:sticky;left:0;z-index:1}thead tr:nth-child(2) th:first-child{left:0;z-index:3}
-</style>
+.cx{margin-left:4px;font:inherit;font-size:10px;padding:0 4px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}th.sub{opacity:.92;font-style:italic}</style>
 </head>
 <body>
 <div class="wrap">
@@ -96,9 +96,9 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
   const EOM = new Date(Y, M, 0).getDate(), REM = EOM - DD + 1;
   const dmy = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
   $('asof').textContent = 'Tồn ' + dmy(sd) + ' ' + sd.slice(11, 16) + ' · DS MTD ' + dmy(J.mtd[0]) + '–' + dmy(J.mtd[1]) + ' · còn ' + REM + ' ngày bán';
-  R.forEach((r) => { const T = r.big ? 12 : 18; r.rrd = r.avg; r.rrm = r.avg * 30; r.fc = r.avg * REM; r.end = r.avg * T; r.need = Math.max(0, r.fc + r.end - r.stock); r.sco = r.co === 'CO' ? r.stock : 0; r.snc = r.stock - r.sco; });
+  R.forEach((r) => { const T = r.big ? 12 : 18; r.rrd = r.avg; r.rrm = r.avg * 30; r.fc = r.avg * REM; r.end = r.avg * T; r.need = Math.max(0, r.fc + r.end - r.stock); r.sco = r.co === 'CO' ? r.stock : 0; r.snc = r.stock - r.sco; r.rco = r.co === 'CO' ? r.rrm : 0; r.rnc = r.rrm - r.rco; r.mco = r.co === 'CO' && r.mtd != null ? r.mtd : 0; r.mnc = r.mtd != null ? r.mtd - r.mco : 0; });
   const LV = [['zone', 'Zone'], ['ss', 'SS'], ['npp', 'NPP'], ['biz', 'Ngành'], ['grp', 'Nhóm'], ['var', 'Mùi'], ['sku', 'SKU']];
-  const st = { biz: 'Male', br: '', q: '', dep: 0, sort: { k: 'need', d: -1 }, lim: 400, open: new Set() };
+  const st = { xr: 0, xm: 0, biz: 'Male', br: '', q: '', dep: 0, sort: { k: 'need', d: -1 }, lim: 400, open: new Set() };
   let PF = null;
   $('biz').innerHTML = ['Male', 'Food', 'Female', ''].map((b) => `<button data-b="${b}">${b || 'Tất cả'}</button>`).join('');
   $('dep').innerHTML = LV.map((a, i) => `<button data-d="${i}">${a[1]}</button>`).join('');
@@ -106,14 +106,16 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
   const fbr = () => { const z = (r) => !st.biz || r.biz === st.biz, b = (r) => z(r) && (!st.br || r.brand === st.br), g = (r) => b(r) && (!st.grp || r.grp === st.grp); fsel('br', 'brand', 'br', z); fsel('grp', 'grp', 'grp', b); fsel('var', 'var', 'vr', g); };
   const M1 = (v) => v / 1e6;
   const fm = (v, d = 1) => (v == null ? '' : v.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }));
-  const COLS = [
-    ['rrm', 'RR DS 3M (tháng)', 1], ['rrd', 'RR DS ngày', 1],
-    ['tgt', 'Mục tiêu DS T12', 2], ['mtd', 'DS MTD', 2], ['pct', '% đạt MTD vs mục tiêu (Male)', 2],
+  const CA = [
+    ['rrm', 'RR DS 3M (tháng)', 1, 0, 'xr'], ['rco', 'RR 3M CO', 1, 'xr'], ['rnc', 'RR 3M non CO', 1, 'xr'], ['rrd', 'RR DS ngày', 1],
+    ['tgt', 'Mục tiêu DS T12', 2], ['mtd', 'DS MTD', 2, 0, 'xm'], ['mco', 'DS MTD CO', 2, 'xm'], ['mnc', 'DS MTD non CO', 2, 'xm'], ['pct', '% đạt MTD vs mục tiêu (Male)', 2],
     ['open', 'Tồn đầu kỳ', 3], ['sco', 'Tồn CO', 3], ['snc', 'Tồn non CO', 3], ['stock', 'Tổng tồn hiện tại', 3], ['dos', 'Ngày tồn', 3], ['fc', 'Forecast bán còn lại', 3], ['end', 'Tồn cuối kỳ mục tiêu', 3],
     ['si', 'Sell-in MTD', 4], ['psi', '% sell-in', 4], ['need', 'Cần nhập đạt mục tiêu', 4]];
+  let COLS = CA;
+  const setCols = () => { COLS = CA.filter((c) => !c[3] || st[c[3]]); };
   const GN = { 1: 'Run-rate (3 tháng)', 2: 'Doanh số T12', 3: 'Tồn kho', 4: 'Nhập hàng' };
-  const Z = () => ({ sco: 0, snc: 0, stock: 0, rrd: 0, rrm: 0, fc: 0, end: 0, need: 0, mtd: 0, hasM: 0, n: 0, ch: new Map() });
-  const add = (o, r) => { o.sco += r.sco; o.snc += r.snc; o.stock += r.stock; o.rrd += r.rrd; o.rrm += r.rrm; o.fc += r.fc; o.end += r.end; o.need += r.need; o.n++; if (r.mtd != null) { o.mtd += r.mtd; o.hasM = 1; } };
+  const Z = () => ({ rco: 0, rnc: 0, mco: 0, mnc: 0, sco: 0, snc: 0, stock: 0, rrd: 0, rrm: 0, fc: 0, end: 0, need: 0, mtd: 0, hasM: 0, n: 0, ch: new Map() });
+  const add = (o, r) => { o.rco += r.rco; o.rnc += r.rnc; o.mco += r.mco; o.mnc += r.mnc; o.sco += r.sco; o.snc += r.snc; o.stock += r.stock; o.rrd += r.rrd; o.rrm += r.rrm; o.fc += r.fc; o.end += r.end; o.need += r.need; o.n++; if (r.mtd != null) { o.mtd += r.mtd; o.hasM = 1; } };
   const fin = (o) => { o.dos = o.rrd > 0 ? o.stock / o.rrd : null; o.mtdv = o.hasM ? o.mtd : null; o.ch.forEach(fin); };
   let root = null, vis = [];
   const build = () => {
@@ -137,7 +139,7 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
   st.closed = new Set(); st.dep0 = new Set();
   const walk = (n, out) => { kids(n).forEach((c) => { out.push(c); if (c.lvl < 6 && isOpen(c)) walk(c, out); }); return out; };
   const draw = () => {
-    fbr();
+    fbr(); setCols();
     document.querySelectorAll('#biz button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.b === st.biz));
     document.querySelectorAll('#dep button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.d === st.dep));
     build(); vis = walk(root, []);
@@ -147,10 +149,11 @@ td.nm{position:sticky;left:0;z-index:1;background:#fff}tr.tot td:first-child{pos
     $('cnt').textContent = 'Zone → SS → NPP → Ngành → Nhóm → Mùi → SKU · triệu đồng';
     const ss = (k) => (st.sort.k === k ? (st.sort.d < 0 ? '▼' : '▲') : '');
     let h = '<thead><tr><th class="l">' + (PF ? 'Theo bộ lọc app' : 'Toàn quốc') + '</th>' + [1, 2, 3, 4].map((g) => `<th class="g${g}" colspan="${COLS.filter((c) => c[2] === g).length}">${GN[g]}</th>`).join('') + '</tr><tr>';
-    h += `<th class="so l" data-k="name" data-s="${ss('name')}">Zone / SS / NPP / Sản phẩm</th>` + COLS.map(([k, l]) => `<th class="so" data-k="${k}" data-s="${ss(k)}">${l}</th>`).join('') + '</tr></thead><tbody>';
+    h += `<th class="so l" data-k="name" data-s="${ss('name')}">Zone / SS / NPP / Sản phẩm</th>` + COLS.map(([k, l, , sub, x]) => `<th class="so${sub ? ' sub' : ''}" data-k="${k}" data-s="${ss(k)}">${l}${x ? ` <button type="button" class="cx" data-x="${x}" title="Xem theo CO / non CO">${st[x] ? '▾ CO' : '▸ CO'}</button>` : ''}</th>`).join('') + '</tr></thead><tbody>';
     const cell = (k, o) => {
       switch (k) {
-        case 'rrm': case 'sco': case 'snc': case 'stock': case 'fc': case 'end': return `<td class="n${o[k] === 0 ? ' e' : ''}${k === 'stock' && o.stock <= 0 && o.rrd > 0 ? ' out' : ''}">${fm(M1(o[k]))}</td>`;
+        case 'mco': case 'mnc': return `<td class="n">${o.hasM ? fm(M1(o[k])) : ''}</td>`;
+        case 'rrm': case 'rco': case 'rnc': case 'sco': case 'snc': case 'stock': case 'fc': case 'end': return `<td class="n${o[k] === 0 ? ' e' : ''}${k === 'stock' && o.stock <= 0 && o.rrd > 0 ? ' out' : ''}">${fm(M1(o[k]))}</td>`;
         case 'rrd': return `<td class="n${o.rrd === 0 ? ' e' : ''}">${fm(M1(o.rrd), 2)}</td>`;
         case 'tgt': return `<td class="n">${o.tgt == null ? '' : fm(M1(o.tgt))}</td>`;
         case 'pct': return `<td class="n">${o.pct == null ? '' : fm(o.pct * 100, 1) + '%'}</td>`;
@@ -215,7 +218,9 @@ return zip([
   $('xl').onclick = () => {
     const tm = (v) => (v == null ? '' : Math.round(v / 1e5) / 10), TH = ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE'], d = new Date();
     const g = [1, 2, 3, 4].map((k) => ({ t: GN[k], cs: COLS.filter((c) => c[2] === k).length }));
-    const met = (o) => [tm(o.rrm), o.rrd == null ? '' : Math.round(o.rrd / 1e4) / 100, tm(o.tgt), tm(o.mtdv), o.pct == null ? '' : Math.round(o.pct * 1000) / 10, '', tm(o.sco), tm(o.snc), tm(o.stock), o.dos == null ? '' : (o.lvl >= 2 && o.dos < (o.r && o.r.big ? 12 : 18) ? [Math.round(o.dos * 10) / 10, 5] : Math.round(o.dos * 10) / 10), tm(o.fc), tm(o.end), '', '', o.need > 0 ? [tm(o.need), 4] : tm(o.need)];
+    setCols();
+    const XV = (k, o) => { switch (k) { case 'rrd': return o.rrd == null ? '' : Math.round(o.rrd / 1e4) / 100; case 'mtd': return tm(o.mtdv); case 'mco': case 'mnc': return o.hasM ? tm(o[k]) : ''; case 'pct': return o.pct == null ? '' : Math.round(o.pct * 1000) / 10; case 'dos': return o.dos == null ? '' : (o.lvl >= 2 && o.dos < (o.r && o.r.big ? 12 : 18) ? [Math.round(o.dos * 10) / 10, 5] : Math.round(o.dos * 10) / 10); case 'need': return o.need > 0 ? [tm(o.need), 4] : tm(o.need); case 'open': case 'si': case 'psi': return ''; default: return tm(o[k]); } };
+    const met = (o) => COLS.map(([k]) => XV(k, o));
     const sub = $('asof').textContent + (PF ? ' · ' + $('fnpp').textContent : '') + (st.biz ? ' · Ngành ' + st.biz : '') + (st.br ? ' · Nhãn ' + st.br : '') + (st.grp ? ' · ' + st.grp : '') + (st.vr ? ' · Mùi ' + st.vr : '') + (st.co ? ' · ' + st.co : '') + ' · Tải lúc ' + d.toLocaleString('vi-VN') + ' · triệu đồng';
     const all = []; const rec = (n) => kids(n).forEach((c) => { all.push(c); if (c.lvl < 6 && isOpen(c)) rec(c); }); rec(root);
     const s1 = { name: 'Theo cấp', title: 'Data Raw tồn kho (Test)', sub, fx: 2, mw: 70, head: [[{ t: 'Cấp', rs: 2 }, { t: 'Zone / SS / NPP / Sản phẩm', rs: 2 }, ...g], COLS.map((c) => ({ t: c[1] }))],
@@ -228,6 +233,7 @@ return zip([
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; document.body.append(a); a.click(); a.remove();
   };
   document.addEventListener('click', (e) => {
+    const cx = e.target.closest('[data-x]'); if (cx) { st[cx.dataset.x] = st[cx.dataset.x] ? 0 : 1; draw(); return; }
     const b = e.target.closest('[data-b]'); if (b) { st.biz = b.dataset.b; st.lim = 400; draw(); return; }
     const d = e.target.closest('[data-d]'); if (d) { st.dep = +d.dataset.d; st.open.clear(); st.closed.clear(); st.lim = 400; draw(); return; }
     const th = e.target.closest('th.so'); if (th) { const k = th.dataset.k, d0 = k === 'name' ? 1 : -1; if (st.sort.k !== k) st.sort = { k, d: d0 }; else if (st.sort.d === d0) st.sort.d = -d0; else st.sort = { k: '', d: 1 }; draw(); return; }
