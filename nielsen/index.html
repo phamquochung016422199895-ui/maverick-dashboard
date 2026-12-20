@@ -50,7 +50,7 @@ details.def{font-size:12px;color:var(--mu);margin-top:8px}details.def summary{cu
 <div id="out"><div class="empty">Đang tải dữ liệu Nielsen…</div></div>
 </div><div id="tip"></div>
 <script>
-const SRC=['/_blob/9ad9faffa5a9450852840f1fd9cd0fd0'];
+const SRC=['/_blob/9ad9faffa5a9450852840f1fd9cd0fd0','https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/nielsen/nielsen.json'];
 let D,S={cat:'sh',seg:'',mk:'',per:14,me:'X-MEN',tab:'tq'};
 const CATS={sh:'Dầu gội nam',deo:'Khử mùi nam',sg:'Sữa tắm nam'};
 const TABS=[['tq','Tổng quan'],['vung','Theo vùng'],['pk','Phân khúc & size'],['bt','Biến thể (variant)'],['ch','💡 Cơ hội','op']];
@@ -269,6 +269,6 @@ const x0=o=>o.r.ld?nm(o.r.ld.b):'đối thủ';
 function go(){drawF();const V={tq:vTQ,vung:vVung,pk:vPK,bt:vBT,ch:vCH}[S.tab];let h;try{h=V()}catch(e){console.error(e);h='<div class="empty">Lỗi hiển thị: '+e.message+'</div>'}
  $('out').innerHTML=h+`<p class="note">Nguồn: NielsenIQ Retail Audit VN (Marico topline). Kỳ quý kết thúc w/e 23/03/2026. "in.SR" = số gồm vùng mở rộng của Nielsen. Doanh số = sell-out theo giá bán lẻ. GT = TT (kênh truyền thống); khử mùi chỉ có thành thị; sữa tắm chỉ có toàn quốc.</p>`;
  try{parent.postMessage({nlh:document.documentElement.scrollHeight},'*')}catch(e){}}
-(function load(i){if(i>=SRC.length){$('out').innerHTML='<div class="empty">Số Nielsen chỉ xem trên app Claude.</div>';return}
- fetch(SRC[i]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;index();ents('sh');setCat('sh');go()}).catch(()=>load(i+1))})(0);
+(function load(i){if(i>=SRC.length){$('out').innerHTML='<div class="empty">Không tải được dữ liệu Nielsen.</div>';return}
+ fetch(SRC[i]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;index();ents('sh');setCat('sh');go()}).catch(()=>load(i+1))})(location.protocol==='https:'&&!/github|raw\./.test(location.host)?0:1);
 </script></body></html>
