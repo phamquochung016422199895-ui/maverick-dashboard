@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nielsen ngành nam</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mu:#6b6b72;--ln:#e6e3dc;--gold:#a07c2c;--ink:#17171a;--up:#1f8a4c;--dn:#c8372d;--soft:#faf8f3;--blue:#1E88E5}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto;padding:10px 12px 40px}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:4px 0 8px}
+.hd h1{font-size:19px;margin:0;letter-spacing:.01em}.hd h1 b{color:var(--gold)}.hd .src{color:var(--mu);font-size:12px}
+.fb{position:sticky;top:0;z-index:20;background:#fffdf8;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;box-shadow:0 6px 12px -12px #0005}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fg>span{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:#fff;padding:5px 10px;cursor:pointer;color:var(--mu);border-left:1px solid var(--ln)}
+.seg button:first-child{border-left:0}.seg button.on{background:var(--ink);color:#e2c27e;font-weight:600}
+select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#fff;max-width:230px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 6px;border-bottom:1px solid var(--ln)}
+.nav button{font:inherit;font-weight:600;font-size:13.5px;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;color:var(--mu);cursor:pointer;margin-bottom:-1px}
+.nav button.on{color:var(--fg);border-bottom-color:var(--gold)}.nav button.op{color:#c8372d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.k{border:1px solid var(--ln);border-radius:10px;padding:9px 11px;background:#fff}.k .l{font-size:11.5px;color:var(--mu);font-weight:600}
+.k .v{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.k .s{font-size:12px;color:var(--mu)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.card{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.card h2{font-size:15px;margin:0 0 2px}.card .sub{font-size:12px;color:var(--mu);margin:0 0 8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{background:#1E88E5;color:#fff;font-weight:600;padding:6px 7px;text-align:center;white-space:nowrap;position:sticky;top:0;cursor:pointer}
+th:first-child,td:first-child{text-align:left}td{padding:5px 7px;border-bottom:1px solid #eee;text-align:center;white-space:nowrap}
+tr.me td{background:#fff6df;font-weight:600}tr.tot td{background:#eef5fd;font-weight:700}
+td.hm{position:relative}.bar{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.ins{margin:0;padding-left:18px}.ins li{margin:5px 0}.ins b{color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;color:#fff}
+.t-pp{background:#1E88E5}.t-cv{background:#a07c2c}.t-gi{background:#c8372d}.t-ok{background:#1f8a4c}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu);margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+svg text{font-family:inherit}.note{font-size:11.5px;color:var(--mu);margin-top:6px}
+.card svg{max-height:420px}.big{font-size:26px;font-weight:800;color:#c8372d}
+details.def{font-size:12px;color:var(--mu);margin-top:8px}details.def summary{cursor:pointer;color:var(--fg)}
+.empty{padding:20px;text-align:center;color:var(--mu)}
+@media(max-width:700px){.fb{position:static}.fg>span{min-width:70px}.k .v{font-size:18px}}#tip{position:fixed;pointer-events:none;background:#17171a;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:50;max-width:260px}
+</style></head><body><div class="wrap">
+<div class="hd"><h1>Nielsen · <b>Ngành nam</b></h1><span class="src" id="src">NielsenIQ Retail Audit · số bán ra (sell-out) theo giá bán lẻ</span></div>
+<div class="fb" id="fb">
+ <div class="fg"><span>Ngành</span><div class="seg" id="f-cat"></div></div>
+ <div class="fg"><span>Phân khúc</span><select id="f-seg"></select></div>
+ <div class="fg"><span>Kênh · vùng</span><select id="f-mk"></select></div>
+ <div class="fg"><span>Kỳ</span><select id="f-per"></select></div>
+ <div class="fg"><span>Nhãn mình</span><div class="seg" id="f-me"></div></div>
+</div>
+<div class="nav" id="nav"></div>
+<div id="out"><div class="empty">Đang tải dữ liệu Nielsen…</div></div>
+</div><div id="tip"></div>
+<script>
+const SRC=['/_blob/9ad9faffa5a9450852840f1fd9cd0fd0'];
+let D,S={cat:'sh',seg:'',mk:'',per:14,me:'X-MEN',tab:'tq'};
+const CATS={sh:'Dầu gội nam',deo:'Khử mùi nam',sg:'Sữa tắm nam'};
+const TABS=[['tq','Tổng quan'],['vung','Theo vùng'],['pk','Phân khúc & size'],['bt','Biến thể (variant)'],['ch','💡 Cơ hội','op']];
+const RG={'NE/NW':'Đông Bắc & Tây Bắc','RRD':'ĐB sông Hồng','NCC':'Bắc Trung Bộ','CH':'Tây Nguyên','SCC':'Nam Trung Bộ','SE':'Đông Nam Bộ','MKD':'ĐB sông Cửu Long','North':'Miền Bắc','Central':'Miền Trung','South':'Miền Nam'};
+const RORD=['NE/NW','RRD','NCC','CH','SCC','SE','MKD'];
+const COL={'X-MEN':'#1f4fbf','X-MEN BOSS':'#a07c2c','MARICO':'#1f4fbf','CLEAR MEN':'#2a9d8f','UNILEVER':'#2a9d8f','ROMANO':'#c8372d','WIPRO':'#c8372d','RAMUS':'#7b5cc4','VIET HUONG':'#7b5cc4','BEIERSDORF':'#7b5cc4','P&G':'#e08a1e','NGUYEN VUONG':'#8a8a8a','DUOC PHAM HOA LINH':'#8a8a8a','MEN 10':'#5aa9e6'};
+const NM={'X-MEN BOSS':'X-Men for Boss','X-MEN':'X-Men','CLEAR MEN':'Clear Men','ROMANO':'Romano','RAMUS':'Ramus','NGUYEN VUONG':'Nguyên Vương','X-MEN GO':'X-Men Go','MEN 10':'Men 10','MARICO':'Marico','UNILEVER':'Unilever','WIPRO':'Wipro','BEIERSDORF':'Beiersdorf (Nivea)','P&G':'P&G (Gillette)','VIET HUONG':'Việt Hương','DUOC PHAM HOA LINH':'Hoa Linh'};
+const nm=b=>NM[b]||b;
+const $=id=>document.getElementById(id);
+const f1=(x,d=1)=>x==null||isNaN(x)?'–':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ty=x=>x==null?'–':f1(x/1000,x>=100000?0:1);
+const pc=(a,b)=>a==null||!b?null:(a/b-1)*100;
+const sg=(x,d=1,suf='%')=>x==null||isNaN(x)?'<span>–</span>':`<span class="${x>0.05?'up':x<-0.05?'dn':''}">${x>0?'+':''}${f1(x,d)}${suf}</span>`;
+const pt=(x,d=1)=>sg(x,d,' đ');
+/* ---------- data access ---------- */
+let IDX={};
+function index(){for(const c in D.cubes){const C=D.cubes[c],m=new Map();for(const r of C.rows){m.set(r.slice(0,C.dims.length).join('|'),r)}IDX[c]=m}}
+function vid(c,dim,val){const C=D.cubes[c];return C.vals[C.dims.indexOf(dim)].indexOf(val)}
+function row(c,o){const C=D.cubes[c],k=C.dims.map(d=>{const i=C.vals[C.dims.indexOf(d)].indexOf(o[d]==null?'':o[d]);return i}).join('|');const r=IDX[c].get(k);if(!r)return null;const f={};C.facts.forEach((x,i)=>f[x]=r[C.dims.length+i]);return f}
+const PY=p=>p>=12?p-1:p>=4?p-4:null; // YA period
+/* entity: brand (sh) or manufacturer (deo/sg); '' = category */
+function E(mk,ent,seg,cat){cat=cat||S.cat;seg=seg==null?S.seg:seg;
+ if(cat==='sh'){const isMf=['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH'].includes(ent);const mf=ent===''?'':isMf?ent:MF[ent]||'',br=isMf||ent===''?'':ent;
+  if(seg==='')return row('shv',{mk,mf,br,va:'',size:''});
+  const [pk,sz]=seg.split('|');const f=row('shp',{mk,pack:pk,size:sz||'',mf,br});if(f||sz||ent==='')return f;
+  const a={};for(const z of ['Below 150','150-250','251-500','501-650','Above 650']){const g=row('shp',{mk,pack:pk,size:z,mf,br});if(!g)continue;for(const k of ['v','sv','q'])if(g[k]){a[k]=a[k]||Array(15).fill(null);g[k].forEach((x,i)=>{if(x!=null)a[k][i]=(a[k][i]||0)+x})}}return a.v?a:null;}
+ return row(cat,{mk,seg:seg||'Tổng',mf:ent});}
+let MF={};
+function ents(cat){cat=cat||S.cat;if(cat==='sh'){const C=D.cubes.shv,o=[];for(const r of C.rows){const b=C.vals[2][r[2]];if(b&&!r[3]&&!r[4]&&!o.includes(b)){o.push(b);MF[b]=C.vals[1][r[1]]}}return o}
+ const C=D.cubes[cat];return C.vals[2].filter(x=>x)}
+const val=(f,k,p)=>f&&f[k]?f[k][p]:null;
+/* markets */
+function mks(cat){cat=cat||S.cat;const C=D.cubes[cat==='sh'?'shv':cat];return C.vals[0]}
+function mkLabel(m){if(m==='MT VN')return 'MT toàn quốc';if(m==='MT Urban')return 'MT thành thị';
+ let r=m.replace(' in.SR','').replace(/^TT Off /,'GT ').replace(/^Off /,'GT+MT ');
+ r=r.replace(/(GT\+MT|GT) VN$/,(a,b)=>b==='GT'?'GT toàn quốc':'Toàn quốc (GT+MT)').replace(/(GT\+MT|GT) Urban$/,(a,b)=>b==='GT'?'GT thành thị':'Thành thị (GT+MT)');
+ for(const k in RG)r=r.replace(new RegExp('GT '+k.replace('/','\\/')+'( Urban)?$'),'GT '+RG[k]);return r}
+function mkList(cat){const L=mks(cat);return L.filter(m=>!(m.indexOf('in.SR')<0&&L.includes(m+' in.SR'))&&!(/^(Off |TT Off )(VN|Urban)$/.test(m)&&L.includes(m+' in.SR')))}
+function regions(cat){const L=mkList(cat);return RORD.map(k=>L.find(m=>new RegExp('^TT Off '+k.replace('/','\\/')+'( Urban)?( in\\.SR)?$').test(m))).filter(Boolean)}
+const gtNat=cat=>{const L=mkList(cat);return L.find(m=>/^TT Off (VN|Urban)/.test(m))};
+const rName=m=>{for(const k of RORD)if(m.indexOf('TT Off '+k+' ')===0||m==='TT Off '+k)return RG[k];return mkLabel(m)};
+/* ---------- filters ---------- */
+function segOpts(){if(S.cat==='sh'){const o=[['','Tất cả (dây + chai)'],['SACHET','Dầu gội dây (sachet)'],['BOTTLE','Dầu gội chai']];
+ for(const z of ['Below 150','150-250','251-500','501-650','Above 650'])o.push(['BOTTLE|'+z,'Chai '+z.replace('Below ','<').replace('Above ','>')+' ml']);return o}
+ return D.cubes[S.cat].vals[1].map(x=>[x==='Tổng'?'':x,x==='Tổng'?'Tất cả':x])}
+function perOpts(){return D.per.map((p,i)=>[i,p==='MAT'?'MAT · 12 tháng tới 03/2026':p==='MAT YA'?'MAT YA · tới 03/2025':p==='MAT 2YA'?'MAT 2YA · tới 03/2024':'Quý '+p.replace('Q','').replace(' ','/')]).filter(x=>x[0]!==12).reverse()}
+function meOpts(){return S.cat==='sh'?[['X-MEN','X-Men'],['X-MEN BOSS','X-Men for Boss'],['MARICO','Marico (tổng)']]:[['MARICO','Marico (X-Men)']]}
+function drawF(){
+ $('f-cat').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-v="${k}" class="${S.cat===k?'on':''}">${v}</button>`).join('');
+ $('f-seg').innerHTML=segOpts().map(([k,v])=>`<option value="${k}"${S.seg===k?' selected':''}>${v}</option>`).join('');
+ $('f-mk').innerHTML=mkList().map(m=>`<option value="${m}"${S.mk===m?' selected':''}>${mkLabel(m)}</option>`).join('');
+ $('f-per').innerHTML=perOpts().map(([k,v])=>`<option value="${k}"${S.per==k?' selected':''}>${v}</option>`).join('');
+ $('f-me').innerHTML=meOpts().map(([k,v])=>`<button data-v="${k}" class="${S.me===k?'on':''}">${v}</button>`).join('');
+ $('nav').innerHTML=TABS.map(([k,v,c])=>`<button data-v="${k}" class="${(S.tab===k?'on ':'')+(c||'')}">${v}</button>`).join('');
+}
+function setCat(c){S.cat=c;S.seg='';S.mk=gtNat(c);if(!meOpts().some(x=>x[0]===S.me))S.me=meOpts()[0][0];if(c!=='sh'&&S.tab==='bt')S.tab='tq'}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const p=b.parentNode.id;
+ if(p==='f-cat')setCat(b.dataset.v);else if(p==='f-me')S.me=b.dataset.v;else if(p==='nav'){S.tab=b.dataset.v;}else return;go()});
+['f-seg','f-mk','f-per'].forEach(id=>$(id).addEventListener('change',e=>{const k={'f-seg':'seg','f-mk':'mk','f-per':'per'}[id];S[k]=k==='per'?+e.target.value:e.target.value;go()}));
+/* ---------- charts ---------- */
+const tip=$('tip');document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.display='none';return}tip.innerHTML=t.dataset.t;tip.style.display='block';tip.style.left=Math.min(innerWidth-270,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'});
+function lineChart(series,labels,opt={}){const W=620,H=240,L=40,R=112,T=12,B=28,n=labels.length;let mx=0;series.forEach(s=>s.v.forEach(x=>{if(x!=null)mx=Math.max(mx,x)}));mx=Math.ceil(mx/5)*5||5;
+ const X=i=>L+(W-L-R)*i/(n-1),Y=v=>T+(H-T-B)*(1-v/mx);let g='';for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${L-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#888">${f1(v,0)}${opt.u||''}</text>`}
+ labels.forEach((l,i)=>{if(i%2===n%2||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#888">${l}</text>`});
+ const ends=[];series.forEach(s=>{let d='';s.v.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});
+  g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.me?3:1.8}" ${s.me?'':'stroke-opacity=".85"'}/>`;
+  s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${s.me?3.5:2.5}" fill="${s.c}" data-t="<b>${s.n}</b> · ${labels[i]}: ${f1(v)}${opt.u||''}"/>`});
+  const lv=[...s.v].reverse().find(v=>v!=null);if(lv!=null)ends.push({y:Y(lv),s,lv})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
+ ends.forEach(e=>g+=`<text x="${W-R+6}" y="${e.y+4}" font-size="11" fill="${e.s.c}" font-weight="${e.s.me?700:500}">${e.s.n} ${f1(e.lv)}</text>`);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}</svg>`}
+function scatter(pts,xl,yl){const W=900,H=380,L=44,R=14,T=12,B=36;const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+ let x0=Math.floor((Math.min(...xs)-2)/5)*5,x1=Math.ceil((Math.max(...xs)+2)/5)*5,y0=Math.max(0,Math.floor((Math.min(...ys)-2)/5)*5),y1=Math.ceil((Math.max(...ys)+2)/5)*5;if(x1-x0<10)x0=x1-10;if(y1-y0<5)y1=y0+5;
+ const X=v=>L+(W-L-R)*(v-x0)/(x1-x0),Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));const mz=Math.max(...pts.filter(p=>!p.ref).map(p=>p.z));let g='';
+ for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,u=x0+(x1-x0)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#888">${f1(v,0)}</text><text x="${X(u)}" y="${H-20}" font-size="10" text-anchor="middle" fill="#888">${f1(u,0)}</text>`}
+ g+=`<text x="${(W+L)/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="#555">${xl}</text><text x="12" y="${(H)/2}" font-size="11" text-anchor="middle" fill="#555" transform="rotate(-90 12 ${H/2})">${yl}</text>`;
+ const ax=pts.find(p=>p.ref);if(ax){g+=`<line x1="${X(ax.x)}" x2="${X(ax.x)}" y1="${T}" y2="${H-B}" stroke="#bbb" stroke-dasharray="4 3"/><line x1="${L}" x2="${W-R}" y1="${Y(ax.y)}" y2="${Y(ax.y)}" stroke="#bbb" stroke-dasharray="4 3"/>`;
+  g+=`<text x="${W-R-4}" y="${T+12}" font-size="10.5" text-anchor="end" fill="#1f8a4c">Phủ tốt · bán tốt</text><text x="${L+4}" y="${T+12}" font-size="10.5" fill="#a07c2c">Phủ thiếu → mở phủ</text><text x="${W-R-4}" y="${H-B-6}" font-size="10.5" text-anchor="end" fill="#c8372d">Có hàng nhưng bán yếu → trưng bày/giá/KM</text>`}
+ pts.filter(p=>!p.ref).forEach(p=>{const r=5+13*Math.sqrt(p.z/mz);g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${r}" fill="${p.c||'#1f4fbf'}" fill-opacity=".55" stroke="${p.c||'#1f4fbf'}" data-t="${p.t}"/><text x="${X(p.x)}" y="${Y(p.y)-r-3}" font-size="10.5" text-anchor="middle" fill="#333">${p.n}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`}
+function hbar(items,u){const mx=Math.max(...items.map(i=>i.v||0))||1;return `<table class="hb">${items.map(i=>`<tr class="${i.me?'me':''}"><td style="width:34%">${i.n}</td><td style="text-align:left"><span class="bar" style="width:${Math.max(2,(i.v||0)/mx*100*0.7)}%;background:${i.c||'#999'}"></span>${f1(i.v)}${u||''} ${i.d!=null?pt(i.d):''}</td></tr>`).join('')}</table>`}
+/* ---------- table ---------- */
+function tbl(id,cols,rows,opt={}){const keep=cols.map((c,i)=>i===0||rows.some(r=>r.c[i]!=null&&r.c[i]!==''&&!/^(–|<span>–<\/span>)$/.test(r.c[i])));cols=cols.filter((c,i)=>keep[i]);rows=rows.map(r=>({...r,c:r.c.filter((x,i)=>keep[i]),s:r.s&&r.s.filter((x,i)=>keep[i])}));const st=TS[id]||{};let rs=rows.slice();if(st.k!=null){rs.sort((a,b)=>{const x=a.s?a.s[st.k]:null,y=b.s?b.s[st.k]:null;return ((y??-1e18)-(x??-1e18))*(st.d||1)})}
+ if(opt.top)rs=[...opt.top,...rs.filter(r=>!opt.top.includes(r))];
+ return `<div class="tw"><table id="${id}"><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" title="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr class="${r.cl||''}">${r.c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const TS={};document.addEventListener('click',e=>{const th=e.target.closest('th[data-i]');if(!th)return;const id=th.closest('table').id,i=+th.dataset.i;const s=TS[id]||{};TS[id]={k:i,d:s.k===i?-(s.d||1):1};go()});
+const heat=(x,lo,hi,rev)=>{if(x==null)return '';let t=Math.max(0,Math.min(1,(x-lo)/((hi-lo)||1)));if(rev)t=1-t;return `background:rgba(${t<.5?'200,55,45':'31,138,76'},${Math.abs(t-.5)*0.5})`};
+/* ---------- helpers for metrics ---------- */
+function M(mk,ent,seg){const f=E(mk,ent,seg),p=S.per,q=PY(p);if(!f)return null;const o={};for(const k of ['v','sv','nd','wd','sh','sp','pi','ds','pv']){o[k]=val(f,k,p);o[k+'0']=q!=null?val(f,k,q):null}
+ o.sp=o.v!=null&&o.wd?o.v/o.wd:null;o.g=pc(o.v,o.v0);o.dsv=o.sv!=null&&o.sv0!=null?o.sv-o.sv0:null;o.dnd=o.nd!=null&&o.nd0!=null?o.nd-o.nd0:null;o.dwd=o.wd!=null&&o.wd0!=null?o.wd-o.wd0:null;o.trend=f.sv?f.sv.slice(0,12):null;o.vt=f.v?f.v.slice(0,12):null;return o}
+function compet(mk,seg){return ents().map(b=>({b,m:M(mk,b,seg)})).filter(x=>x.m&&x.m.v>0).sort((a,b)=>b.m.v-a.m.v)}
+const perLbl=()=>{const p=D.per[S.per];return p.startsWith('MAT')?p:'Q'+p.slice(1)};
+const segLbl=()=>(segOpts().find(x=>x[0]===S.seg)||['',''])[1];
+const meName=()=>S.cat==='sh'?nm(S.me):'Marico (X-Men)';
+/* ---------- views ---------- */
+function vTQ(){const mk=S.mk,cat=M(mk,''),me=M(mk,S.me);if(!cat)return '<div class="empty">Không có số cho lựa chọn này.</div>';
+ const cs=compet(mk).filter(x=>!(S.cat==='sh'&&['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH'].includes(x.b)));const lead=cs.find(x=>x.b!==S.me&&!(S.me==='MARICO'&&MF[x.b]==='MARICO'));
+ const rk=cs.findIndex(x=>x.b===S.me)+1;
+ let h=`<div class="kpis">
+ <div class="k"><div class="l">Quy mô ${segLbl().toLowerCase()} · ${perLbl()}</div><div class="v">${ty(cat.v)} tỷ</div><div class="s">vs cùng kỳ ${sg(cat.g)}</div></div>
+ <div class="k"><div class="l">Doanh số ${meName()}</div><div class="v">${ty(me&&me.v)} tỷ</div><div class="s">vs cùng kỳ ${sg(me&&me.g)}</div></div>
+ <div class="k"><div class="l">Thị phần giá trị ${meName()}</div><div class="v">${f1(me&&me.sv)}%</div><div class="s">${pt(me&&me.dsv)} vs cùng kỳ${rk&&S.me!=='MARICO'?` · hạng ${rk}`:''}</div></div>
+ <div class="k"><div class="l">Phủ số ND (% cửa hàng có hàng)</div><div class="v">${f1(me&&me.nd)}%</div><div class="s">${pt(me&&me.dnd)} · ngành ${f1(cat.nd)}%</div></div>
+ <div class="k"><div class="l">Phủ trọng số WD</div><div class="v">${f1(me&&me.wd)}%</div><div class="s">${pt(me&&me.dwd)}${lead?` · ${nm(lead.b)} ${f1(lead.m.wd)}%`:''}</div></div>
+ <div class="k"><div class="l">Thị phần trong điểm có hàng</div><div class="v">${f1(me&&me.sh)}%</div><div class="s">${lead?`${nm(lead.b)} ${f1(lead.m.sh)}%`:''}</div></div>
+ ${me&&me.pi?`<div class="k"><div class="l">Chỉ số giá (ngành = 100)</div><div class="v">${f1(me.pi,0)}</div><div class="s">${lead&&lead.m.pi?`${nm(lead.b)} ${f1(lead.m.pi,0)}`:''}</div></div>`:''}
+ ${me&&me.ds?`<div class="k"><div class="l">Tồn tại điểm bán (ngày)</div><div class="v">${f1(me.ds,0)}</div><div class="s">ngành ${f1(cat.ds,0)} ngày</div></div>`:''}
+ </div>`;
+ h+=`<div class="card"><h2>Nhận định nhanh</h2><ul class="ins">${insights().map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const Q=D.per.slice(0,12).map(p=>p.replace('Q','Q').replace(' ','/'));const top=cs.slice(0,6);if(!top.some(x=>x.b===S.me)&&me)top.push({b:S.me,m:me});
+ h+=`<div class="g2"><div class="card"><h2>Thị phần giá trị theo quý (%)</h2><p class="sub">${mkLabel(mk)} · ${segLbl()}</p>${lineChart(top.map(x=>({n:nm(x.b).replace(/ \(.*\)/,''),c:COL[x.b]||'#999',me:x.b===S.me,v:x.m.trend||[]})),Q,{u:'%'})}</div>
+ <div class="card"><h2>Quy mô ngành theo quý (tỷ VNĐ)</h2><p class="sub">Cột = ngành · đường = ${meName()}</p>${colChart(cat.vt,me&&me.vt,Q)}</div></div>`;
+ const rows=cs.map(x=>{const m=x.m;return {cl:x.b===S.me?'me':'',s:[0,m.v,m.g,m.sv,m.dsv,m.nd,m.wd,m.sh,m.sp,m.pi],c:[`<span class="bar" style="width:8px;background:${COL[x.b]||'#bbb'}"></span>${nm(x.b)}`,ty(m.v),sg(m.g),f1(m.sv),pt(m.dsv),f1(m.nd),f1(m.wd),f1(m.sh),f1(m.sp/1000,2),f1(m.pi,0)]}});
+ h+=`<div class="card"><h2>Bảng nhãn · ${mkLabel(mk)} · ${perLbl()}</h2><p class="sub">Bấm tiêu đề cột để sắp xếp</p>${tbl('t-br',[['Nhãn'],['Doanh số (tỷ)'],['% vs cùng kỳ'],['Thị phần %'],['Δ thị phần'],['ND %','% cửa hàng có hàng'],['WD %','% doanh số ngành nằm ở cửa hàng có hàng'],['TP trong điểm có hàng %'],['Doanh số / 1 điểm WD (tỷ)'],['Chỉ số giá']],rows)}</div>`;
+ return h}
+function colChart(cv,mv,labels){const W=620,H=240,L=40,R=12,T=12,B=28,n=labels.length;const mx=Math.max(...cv.filter(x=>x!=null))/1000*1.1,mm=mv?Math.max(...mv.filter(x=>x!=null))/1000*1.15:1;
+ const bw=(W-L-R)/n*.62,X=i=>L+(W-L-R)*(i+.5)/n,Y=v=>T+(H-T-B)*(1-v/mx),Y2=v=>T+(H-T-B)*(1-v/mm);let g='';
+ for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${L-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#888">${f1(v,0)}</text>`}
+ cv.forEach((v,i)=>{if(v==null)return;g+=`<rect x="${X(i)-bw/2}" y="${Y(v/1000)}" width="${bw}" height="${H-B-Y(v/1000)}" fill="#e7dcc3" data-t="Ngành ${labels[i]}: ${ty(v)} tỷ${i>=4&&cv[i-4]?' · '+f1(pc(v,cv[i-4]))+'% vs cùng kỳ':''}"/>`;if(i%2===n%2||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#888">${labels[i]}</text>`});
+ if(mv){let d='';mv.forEach((v,i)=>{if(v!=null)d+=(d?'L':'M')+X(i)+','+Y2(v/1000)});g+=`<path d="${d}" fill="none" stroke="#1f4fbf" stroke-width="2.5"/>`;mv.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i)}" cy="${Y2(v/1000)}" r="3" fill="#1f4fbf" data-t="${meName()} ${labels[i]}: ${ty(v)} tỷ"/>`})}
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`}
+function regData(seg){const nat=M(gtNat(),S.me,seg);return regions().map(mk=>{const c=M(mk,'',seg),m=M(mk,S.me,seg),cs=compet(mk,seg).filter(x=>x.b!==S.me&&!(S.cat==='sh'&&(['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH'].includes(x.b)||(S.me==='MARICO'&&MF[x.b]==='MARICO'))));
+ const ld=cs[0];return {mk,n:rName(mk),c,m,ld,nat}}).filter(r=>r.c)}
+function vVung(){const R=regData();if(!R.length)return '<div class="empty">Nielsen không chia vùng cho ngành này (chỉ có toàn quốc GT/MT).</div>';
+ const nat=R[0].nat;let h='';
+ const pts=R.filter(r=>r.m&&r.m.wd!=null).map(r=>({x:r.m.wd,y:r.m.sh,z:r.c.v,n:r.n,c:COL[S.me]||'#1f4fbf',t:`<b>${r.n}</b><br>WD ${f1(r.m.wd)}% · TP trong điểm có hàng ${f1(r.m.sh)}%<br>Ngành ${ty(r.c.v)} tỷ · TP ${f1(r.m.sv)}%`}));
+ if(nat)pts.push({ref:1,x:nat.wd,y:nat.sh});
+ h+=`<div class="card"><h2>Chẩn đoán vùng: thiếu phủ hay bán yếu tại điểm?</h2><p class="sub">${meName()} · ${segLbl()} · ${perLbl()} · trục ngang = WD, trục dọc = thị phần trong điểm có hàng, bóng = quy mô ngành vùng · đường đứt = trung bình GT toàn quốc</p>${pts.length>1?scatter(pts,'Phủ trọng số WD (%)','TP trong điểm có hàng (%)'):''}</div>`;
+ const sv=R.map(r=>r.m&&r.m.sv).filter(x=>x!=null),nd=R.map(r=>r.m&&r.m.nd).filter(x=>x!=null),gg=R.map(r=>r.c.g).filter(x=>x!=null);
+ const rows=R.map(r=>{const m=r.m||{},l=r.ld&&r.ld.m||{};return {s:[0,r.c.v,r.c.g,m.v,m.sv,m.dsv,m.nd,m.wd,m.sh,m.pi,l.sv,(m.sv||0)-(l.sv||0)],c:[r.n,ty(r.c.v),`<span style="${heat(r.c.g,Math.min(...gg),Math.max(...gg))}">${sg(r.c.g)}</span>`,ty(m.v),`<span style="${heat(m.sv,Math.min(...sv),Math.max(...sv))};padding:1px 4px">${f1(m.sv)}</span>`,pt(m.dsv),`<span style="${heat(m.nd,Math.min(...nd),Math.max(...nd))};padding:1px 4px">${f1(m.nd)}</span>`,f1(m.wd),f1(m.sh),f1(m.pi,0),r.ld?`${nm(r.ld.b)} ${f1(l.sv)}`:'–',pt((m.sv||0)-(l.sv||0))]}});
+ const n=nat||{},nc=M(gtNat(),'');
+ rows.push({cl:'tot',s:null,c:['GT toàn quốc',ty(nc&&nc.v),sg(nc&&nc.g),ty(n.v),f1(n.sv),pt(n.dsv),f1(n.nd),f1(n.wd),f1(n.sh),f1(n.pi,0),'','']});
+ h+=`<div class="card"><h2>Bảng vùng GT · ${meName()} · ${segLbl()}</h2><p class="sub">Màu xanh = tốt nhất, đỏ = yếu nhất trong 7 vùng · bấm tiêu đề để sắp xếp</p>${tbl('t-rg',[['Vùng'],['Ngành (tỷ)'],['Ngành % vs CK'],['Mình (tỷ)'],['Thị phần %'],['Δ TP'],['ND %'],['WD %'],['TP trong điểm có hàng'],['Chỉ số giá'],['Đối thủ số 1 (TP%)'],['Cách đối thủ số 1']],rows)}</div>`;
+ // share by brand per region
+ const allB=[...new Set(R.flatMap(r=>compet(r.mk).slice(0,5).map(x=>x.b)))].filter(b=>S.cat!=='sh'||!['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH'].includes(b));
+ h+=`<div class="card"><h2>Thị phần các nhãn theo vùng (%)</h2><p class="sub">${segLbl()} · ${perLbl()}</p>${tbl('t-rb',[['Vùng'],...allB.map(b=>[nm(b)])],R.map(r=>({s:[0,...allB.map(b=>{const x=M(r.mk,b);return x&&x.sv})],c:[r.n,...allB.map(b=>{const x=M(r.mk,b);return x?`${f1(x.sv)} ${pt(x.dsv)}`:'–'})]})))}</div>`;
+ return h}
+function vPK(){if(S.cat!=='sh'){const segs=D.cubes[S.cat].vals[1];const mk=S.mk;const rows=segs.map(s=>{const c=M(mk,'',s==='Tổng'?'':s),m=M(mk,S.me,s==='Tổng'?'':s);return {cl:s==='Tổng'?'tot':'',s:[0,c&&c.v,c&&c.g,m&&m.v,m&&m.sv,m&&m.dsv,m&&m.nd,m&&m.pi],c:[s,ty(c&&c.v),sg(c&&c.g),ty(m&&m.v),f1(m&&m.sv),pt(m&&m.dsv),f1(m&&m.nd),f1(m&&m.pi,0)]}});
+  return `<div class="card"><h2>Phân khúc ${CATS[S.cat].toLowerCase()} · ${mkLabel(mk)}</h2>${tbl('t-pk',[['Phân khúc'],['Ngành (tỷ)'],['% vs CK'],['Mình (tỷ)'],['Thị phần %'],['Δ TP'],['ND %'],['Chỉ số giá']],rows)}</div>`}
+ const mk=S.mk,segs=[['SACHET','Dầu gội dây'],['BOTTLE','Chai (tổng)'],['BOTTLE|Below 150','Chai <150ml'],['BOTTLE|150-250','Chai 150-250ml'],['BOTTLE|251-500','Chai 251-500ml'],['BOTTLE|501-650','Chai 501-650ml'],['BOTTLE|Above 650','Chai >650ml']];
+ const tot=M(mk,'',''),me=M(mk,S.me,'');const brs=ents().filter(b=>!['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH','X-MEN GO','MEN 10','NGUYEN VUONG'].includes(b));
+ const rows=segs.map(([s,n])=>{const c=M(mk,'',s),m=M(mk,S.me,s);if(!c)return null;const mixM=c.v/tot.v*100,mixMe=m&&me?m.v/me.v*100:null;
+  return {cl:s==='BOTTLE'?'tot':'',s:[0,c.v,mixM,c.g,m&&m.v,mixMe,mixMe!=null?mixMe/mixM*100:null,m&&m.sv,m&&m.dsv,m&&m.nd,m&&m.pi],c:[n,ty(c.v),f1(mixM),sg(c.g),ty(m&&m.v),f1(mixMe),f1(mixMe!=null?mixMe/mixM*100:null,0),f1(m&&m.sv),pt(m&&m.dsv),f1(m&&m.nd),f1(m&&m.pi,0)]}}).filter(Boolean);
+ let h=`<div class="card"><h2>Phân khúc dây/chai & size · ${meName()} · ${mkLabel(mk)} · ${perLbl()}</h2><p class="sub">Tỷ trọng mình / tỷ trọng ngành ×100: dưới 100 = mình yếu hơn mặt bằng ở phân khúc đó</p>${tbl('t-pk',[['Phân khúc'],['Ngành (tỷ)'],['Tỷ trọng ngành %'],['Ngành % vs CK'],['Mình (tỷ)'],['Tỷ trọng mình %'],['Chỉ số tỷ trọng'],['TP trong phân khúc %'],['Δ TP'],['ND %'],['Chỉ số giá']],rows)}</div>`;
+ h+=`<div class="card"><h2>Thị phần các nhãn theo phân khúc (%)</h2>${tbl('t-pkb',[['Phân khúc'],...brs.map(b=>[nm(b)])],segs.map(([s,n])=>({s:[0,...brs.map(b=>{const x=M(mk,b,s);return x&&x.sv})],c:[n,...brs.map(b=>{const x=M(mk,b,s);return x&&x.v?`${f1(x.sv)} ${pt(x.dsv)}`:'–'})]})))}</div>`;
+ return h}
+function vBT(){if(S.cat!=='sh')return '<div class="empty">Nielsen chỉ có số biến thể cho dầu gội nam.</div>';const mk=S.mk,C=D.cubes.shv;
+ const size=S.seg===''?'':S.seg==='SACHET'?'SACHET':S.seg.indexOf('|')>0?S.seg.split('|')[1]:null;const p=S.per,q=PY(p);
+ const items=[];const mi=C.vals[0].indexOf(mk);
+ for(const r of C.rows){if(r[0]!==mi)continue;const va=C.vals[3][r[3]],br=C.vals[2][r[2]],sz=C.vals[4][r[4]];if(!va||!br)continue;
+  const f={};C.facts.forEach((x,i)=>f[x]=r[5+i]);
+  if(size===null){if(sz===''||sz==='SACHET')continue}else if(sz!==size)continue;
+  const it=items.find(x=>x.br===br&&x.va===va)||(items.push({br,va,v:0,v0:0,sv:0,sv0:0,nd:null}),items[items.length-1]);
+  it.v+=val(f,'v',p)||0;it.v0+=q!=null?val(f,'v',q)||0:0;it.sv+=val(f,'sv',p)||0;it.sv0+=q!=null?val(f,'sv',q)||0:0;if(size!==null)it.nd=val(f,'nd',p),it.pv=val(f,'pv',p)}
+ const cat=M(mk,'');const its=items.filter(x=>x.v>0||x.v0>0);
+ const rows=its.map(x=>{const g=pc(x.v,x.v0),dv=x.v-x.v0,isMe=x.br===S.me||(S.me==='MARICO'&&MF[x.br]==='MARICO');return {cl:isMe?'me':'',s:[0,0,x.v,g,dv,x.sv,x.sv-x.sv0,x.nd],c:[x.va,nm(x.br),ty(x.v),sg(g),(dv>=0?'+':'')+f1(dv/1000),f1(x.sv,2),pt(x.sv-x.sv0,2),f1(x.nd)]}});
+ TS['t-bt']=TS['t-bt']||{k:2,d:1};
+ const grow=its.filter(x=>x.v0>0).sort((a,b)=>(b.v-b.v0)-(a.v-a.v0));
+ const ins=[];const gw=grow.filter(x=>x.v-x.v0>0).slice(0,3),ls=grow.slice(-3).reverse().filter(x=>x.v-x.v0<0);
+ if(gw.length)ins.push('Tăng nhiều nhất (tỷ, vs cùng kỳ): '+gw.map(x=>`<b>${nm(x.br)} ${x.va}</b> +${f1((x.v-x.v0)/1000)}`).join(', '));
+ if(ls.length)ins.push('Giảm nhiều nhất: '+ls.map(x=>`<b>${nm(x.br)} ${x.va}</b> ${f1((x.v-x.v0)/1000)}`).join(', '));
+ const mine=its.filter(x=>x.br===S.me||(S.me==='MARICO'&&MF[x.br]==='MARICO')).sort((a,b)=>b.v-a.v);if(mine.length){const t=mine.reduce((a,x)=>a+x.v,0);ins.push(`${meName()} có ${mine.length} biến thể có số; top 3 chiếm ${f1(mine.slice(0,3).reduce((a,x)=>a+x.v,0)/t*100,0)}% doanh số: ${mine.slice(0,3).map(x=>x.va).join(', ')}`)}
+ return `<div class="card"><h2>Nhận định biến thể</h2><ul class="ins">${ins.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h2>Biến thể · ${mkLabel(mk)} · ${segLbl()} · ${perLbl()}</h2><p class="sub">Dòng vàng = nhãn mình · Δ = chênh doanh số tỷ vs cùng kỳ${size===null?' · chai tổng = cộng các size':''}</p>${tbl('t-bt',[['Biến thể'],['Nhãn'],['Doanh số (tỷ)'],['% vs CK'],['Δ (tỷ)'],['Thị phần %'],['Δ TP'],['ND %']],rows)}</div>`}
+/* ---------- opportunity engine ---------- */
+const NEWF=0.7;
+function opps(seg){const R=regData(seg),nat=R.length&&R[0].nat;const ann=D.per[S.per].startsWith('MAT')?1:4;const out=[];
+ for(const r of R){const m=r.m,l=r.ld&&r.ld.m;if(!m||!m.wd)continue;const M0=r.c.v,sppd=m.v/m.wd;
+  const wdB=Math.max(l?l.wd:0,nat?nat.wd:0);const dWD=Math.max(0,wdB-m.wd);const vPP=dWD*sppd*NEWF;
+  const shB=Math.max(nat?nat.sh:0,0);const dSH=Math.max(0,shB-m.sh);const vCV=M0*(m.wd/100)*(dSH/100);
+  const lossSh=m.dsv!=null&&m.dsv<0?-m.dsv/100*M0:0;
+  out.push({r,dWD,wdB,vPP,dSH,shB,vCV,lossSh,tot:vPP+vCV,ann})}
+ return out}
+function vCH(){let h='';const ann=D.per[S.per].startsWith('MAT')?'năm':'quý';
+ const O=opps();if(!O.length)return `<div class="empty">${S.seg==='BOTTLE'?'Nielsen không có độ phủ cho tổng chai theo nhãn. Chọn Tất cả, Dầu gội dây hoặc 1 size chai để xem cơ hội.':'Ngành này Nielsen không chia vùng GT nên chưa tính được cơ hội theo vùng. Xem tab Tổng quan và Phân khúc.'}</div>`;
+ const tot=O.reduce((a,x)=>a+x.tot,0),pp=O.reduce((a,x)=>a+x.vPP,0),cv=O.reduce((a,x)=>a+x.vCV,0),ls=O.reduce((a,x)=>a+x.lossSh,0);
+ h+=`<div class="kpis"><div class="k"><div class="l">Tổng cơ hội ${meName()} · ${segLbl()}</div><div class="big">${ty(tot)} tỷ/${ann}</div><div class="s">sell-out giá bán lẻ</div></div>
+ <div class="k"><div class="l"><span class="tag t-pp">Mở phủ</span> lấp khoảng trống WD</div><div class="v">${ty(pp)} tỷ</div></div>
+ <div class="k"><div class="l"><span class="tag t-cv">Bán tại điểm</span> nâng TP trong điểm có hàng</div><div class="v">${ty(cv)} tỷ</div></div>
+ <div class="k"><div class="l"><span class="tag t-gi">Giữ thị phần</span> phần đã mất vs cùng kỳ</div><div class="v">${ty(ls)} tỷ</div></div></div>`;
+ if(O.length){const rows=O.sort((a,b)=>b.tot-a.tot).map(o=>{const m=o.r.m,act=[];if(o.vPP>o.vCV&&o.vPP>0)act.push('<span class="tag t-pp">Mở phủ</span>');else if(o.vCV>0)act.push('<span class="tag t-cv">Bán tại điểm</span>');if(o.lossSh>0)act.push('<span class="tag t-gi">Giữ TP</span>');if(!act.length)act.push('<span class="tag t-ok">Giữ vững</span>');
+  return {s:[0,o.r.c.v,m.sv,m.dsv,m.wd,o.wdB,o.vPP,m.sh,o.shB,o.vCV,o.lossSh,o.tot],c:[o.r.n,ty(o.r.c.v),f1(m.sv),pt(m.dsv),f1(m.wd),f1(o.wdB),`<b>${ty(o.vPP)}</b>`,f1(m.sh),f1(o.shB),`<b>${ty(o.vCV)}</b>`,ty(o.lossSh),`<b style="color:#c8372d">${ty(o.tot)}</b>`,act.join(' ')]}});
+  TS['t-op']=TS['t-op']||{k:11,d:1};
+  h+=`<div class="card"><h2>Cơ hội theo vùng GT · ${meName()} · ${segLbl()} · ${perLbl()}</h2><p class="sub">Đơn vị tỷ VNĐ/${ann}. Mục tiêu WD = cao hơn giữa đối thủ số 1 trong vùng và mình ở GT toàn quốc. Mục tiêu TP trong điểm có hàng = mức GT toàn quốc của mình.</p>${tbl('t-op',[['Vùng'],['Ngành'],['TP %'],['Δ TP'],['WD mình'],['WD mục tiêu'],['Cơ hội mở phủ'],['TP trong điểm có hàng'],['TP mục tiêu'],['Cơ hội bán tại điểm'],['TP đã mất'],['Tổng cơ hội'],['Hành động']],rows)}</div>`}
+ // segment fair-share (shampoo)
+ if(S.cat==='sh'){const mk=S.mk,tot=M(mk,S.me,''),segs=[['SACHET','Dầu gội dây'],['BOTTLE|Below 150','Chai <150ml'],['BOTTLE|150-250','Chai 150-250ml'],['BOTTLE|251-500','Chai 251-500ml'],['BOTTLE|501-650','Chai 501-650ml'],['BOTTLE|Above 650','Chai >650ml']];
+  const rows=segs.map(([s,n])=>{const c=M(mk,'',s),m=M(mk,S.me,s);if(!c||!tot)return null;const gap=Math.max(0,tot.sv-(m&&m.sv||0));const v=gap/100*c.v;return {s:[0,c.v,c.g,m&&m.sv,tot.sv,v],c:[n,ty(c.v),sg(c.g),f1(m&&m.sv),f1(tot.sv),`<b>${ty(v)}</b>`,c.g>0&&gap>0?'<span class="tag t-cv">Ưu tiên: ngành tăng, mình dưới mức chung</span>':gap>0?'<span class="tag t-pp">Mình dưới mức chung</span>':'<span class="tag t-ok">Mạnh hơn mức chung</span>']}}).filter(Boolean);
+  TS['t-fs']=TS['t-fs']||{k:5,d:1};
+  h+=`<div class="card"><h2>Khoảng trống theo phân khúc · ${mkLabel(mk)}</h2><p class="sub">Doanh số thêm nếu ở phân khúc đó ${meName()} đạt bằng thị phần chung (${f1(tot&&tot.sv)}%) của chính mình (tỷ/${ann}). Đây là trần lý thuyết để xếp ưu tiên, không cộng vào tổng cơ hội.</p>${tbl('t-fs',[['Phân khúc'],['Ngành (tỷ)'],['Ngành % vs CK'],['TP mình %'],['TP chung %'],['Khoảng trống (tỷ)'],['Nhận xét']],rows)}</div>`}
+ h+=`<div class="card"><h2>Việc nên làm (từ số Nielsen)</h2><ul class="ins">${actions(O).map(x=>`<li>${x}</li>`).join('')}</ul>
+ <details class="def"><summary>Cách tính cơ hội</summary><ul>
+ <li>Doanh số mình ≈ Ngành × WD × Thị phần trong điểm có hàng.</li>
+ <li><b>Mở phủ</b> = (WD mục tiêu − WD mình) × doanh số mỗi điểm WD của mình × ${NEWF*100}% (giả định điểm mới bán bằng ${NEWF*100}% điểm đang có).</li>
+ <li><b>Bán tại điểm</b> = Ngành × WD mình × (TP trong điểm có hàng mục tiêu − hiện tại).</li>
+ <li><b>TP đã mất</b> = Δ thị phần âm vs cùng kỳ × quy mô ngành vùng (không cộng vào tổng).</li>
+ <li>Số Nielsen là sell-out theo giá bán lẻ, khác doanh số sell-in DMS của mình. Dùng để xếp ưu tiên, không dùng làm chỉ tiêu trực tiếp.</li></ul></details></div>`;
+ return h}
+function insights(){const mk=S.mk,cat=M(mk,''),me=M(mk,S.me),o=[];if(!cat||!me)return o;
+ const cs=compet(mk).filter(x=>!(S.cat==='sh'&&['MARICO','UNILEVER','WIPRO','VIET HUONG','DUOC PHAM HOA LINH'].includes(x.b))&&x.b!==S.me&&!(S.me==='MARICO'&&MF[x.b]==='MARICO'));const ld=cs[0];
+ o.push(`Ngành ${segLbl().toLowerCase()} ${mkLabel(mk)} ${perLbl()}: <b>${ty(cat.v)} tỷ</b>, ${cat.g>=0?'tăng':'giảm'} <b>${f1(Math.abs(cat.g))}%</b> vs cùng kỳ. ${meName()} ${me.g>=0?'tăng':'giảm'} ${f1(Math.abs(me.g))}% → thị phần ${f1(me.sv)}% (${me.dsv>=0?'+':''}${f1(me.dsv)} điểm).`);
+ if(ld){const lm=ld.m;o.push(`Đối thủ lớn nhất: <b>${nm(ld.b)}</b> ${f1(lm.sv)}% (${lm.dsv>=0?'+':''}${f1(lm.dsv)} điểm, doanh số ${sg(lm.g)}).`);
+  const gs=cs.filter(x=>x.m.dsv!=null).sort((a,b)=>b.m.dsv-a.m.dsv)[0];if(gs&&gs.m.dsv>0.3&&gs.b!==ld.b)o.push(`Nhãn đang lấy thị phần nhanh nhất: <b>${nm(gs.b)}</b> +${f1(gs.m.dsv)} điểm.`);
+  const dw=me.wd-lm.wd,dh=me.sh-lm.sh;o.push(`So với ${nm(ld.b)}: WD ${dw>=0?'cao hơn':'thấp hơn'} ${f1(Math.abs(dw))} điểm, thị phần trong điểm có hàng ${dh>=0?'cao hơn':'thấp hơn'} ${f1(Math.abs(dh))} điểm → ${dw<-3&&dh>=-2?'<b>khoảng cách nằm ở độ phủ</b>':dh<-2&&dw>=-3?'<b>khoảng cách nằm ở khả năng bán tại điểm</b> (trưng bày, giá, KM)':dw<-3&&dh<-2?'<b>thua cả độ phủ lẫn bán tại điểm</b>':'mình đang ngang hoặc hơn đối thủ'}.`);
+  if(me.pi&&lm.pi)o.push(`Chỉ số giá ${meName()} ${f1(me.pi,0)} vs ${nm(ld.b)} ${f1(lm.pi,0)} (ngành = 100).`)}
+ if(me.dnd!=null&&me.dnd<-1)o.push(`ND giảm <b>${f1(Math.abs(me.dnd))} điểm</b> vs cùng kỳ: đang mất điểm bán có hàng.`);
+ const O=opps();if(O.length){const t=O.sort((a,b)=>b.tot-a.tot)[0];o.push(`Vùng nhiều cơ hội nhất: <b>${t.r.n}</b> ~${ty(t.tot)} tỷ (${t.vPP>t.vCV?'chủ yếu mở phủ':'chủ yếu bán tại điểm'}). Xem tab 💡 Cơ hội.`)}
+ return o}
+function actions(O){const a=[],ann=D.per[S.per].startsWith('MAT')?'năm':'quý';const s=O.slice().sort((x,y)=>y.vPP-x.vPP).filter(x=>x.vPP>0).slice(0,3);
+ if(s.length)a.push(`<b>Mở phủ</b> ưu tiên ${s.map(x=>`${x.r.n} (WD ${f1(x.r.m.wd,0)}→${f1(x.wdB,0)}, ~${ty(x.vPP)} tỷ)`).join(', ')}: giao chỉ tiêu mở mới cho NPP/SR các vùng này, nhắm cửa hàng lớn đang bán ${x0(s[0])} vì WD đo theo doanh số ngành.`);
+ const c=O.slice().sort((x,y)=>y.vCV-x.vCV).filter(x=>x.vCV>0).slice(0,3);
+ if(c.length)a.push(`<b>Bán tại điểm</b> ở ${c.map(x=>`${x.r.n} (TP trong điểm ${f1(x.r.m.sh,1)}% vs ${f1(x.shB,1)}%)`).join(', ')}: kiểm tra trưng bày, giá bán lẻ, KM so với đối thủ, chương trình Perfect Store và mua lại.`);
+ const l=O.filter(x=>x.lossSh>0).sort((x,y)=>y.lossSh-x.lossSh).slice(0,2);if(l.length)a.push(`<b>Giữ thị phần</b>: ${l.map(x=>`${x.r.n} mất ${f1(-x.r.m.dsv)} điểm`).join(', ')}. Cần xem đối thủ nào lấy và chương trình nào của họ đang chạy.`);
+ if(!a.length)a.push('Chưa thấy khoảng trống lớn ở lựa chọn này. Đổi phân khúc hoặc nhãn để xem tiếp.');
+ a.push(`Đối chiếu với số DMS của app (Performance theo Zone, Dầu gội dây T12) để chọn NPP cụ thể.`);return a}
+const x0=o=>o.r.ld?nm(o.r.ld.b):'đối thủ';
+/* ---------- main ---------- */
+function go(){drawF();const V={tq:vTQ,vung:vVung,pk:vPK,bt:vBT,ch:vCH}[S.tab];let h;try{h=V()}catch(e){console.error(e);h='<div class="empty">Lỗi hiển thị: '+e.message+'</div>'}
+ $('out').innerHTML=h+`<p class="note">Nguồn: NielsenIQ Retail Audit VN (Marico topline). Kỳ quý kết thúc w/e 23/03/2026. "in.SR" = số gồm vùng mở rộng của Nielsen. Doanh số = sell-out theo giá bán lẻ. GT = TT (kênh truyền thống); khử mùi chỉ có thành thị; sữa tắm chỉ có toàn quốc.</p>`;
+ try{parent.postMessage({nlh:document.documentElement.scrollHeight},'*')}catch(e){}}
+(function load(i){if(i>=SRC.length){$('out').innerHTML='<div class="empty">Số Nielsen chỉ xem trên app Claude.</div>';return}
+ fetch(SRC[i]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;index();ents('sh');setCat('sh');go()}).catch(()=>load(i+1))})(0);
+</script></body></html>
