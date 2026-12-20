@@ -19,8 +19,8 @@ h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:0 0 8px}
 .sw{display:inline-flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden}.sw button{font:inherit;font-size:12px;font-weight:700;padding:4px 10px;border:0;background:#fff;cursor:pointer}.sw button.on{background:var(--g);color:#fff}
 .tw{overflow:auto;border:1px solid var(--ln);border-radius:10px;max-height:75vh}
 table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:5px 7px;border-bottom:1px solid #efe7d6;white-space:nowrap}
-thead th{position:sticky;top:0;background:#3c4f6b;color:#fff;font-weight:700;z-index:1;text-align:center;cursor:pointer}
-thead tr.g th{background:#2f8a55}thead tr.g th.p{background:#b8892f}
+#te thead th{position:sticky;top:0;}thead{position:sticky;top:0;z-index:2}thead th{background:#3c4f6b;color:#fff;font-weight:700;z-index:1;text-align:center;cursor:pointer}
+thead th.p{background:#b8892f}thead th.i1{background:#2f8a55}thead th.s0{background:#5a6d8a}thead th.s1{background:#4f9a6d}thead th.tot,tbody tr td.tot,tfoot tr td.tot{background:#17171a;color:#e2c27e;font-weight:800}td.win{background:#e3f4e8;color:#1f6b3d;font-weight:700}#tp th{white-space:normal;min-width:70px}
 td.n{text-align:right;font-variant-numeric:tabular-nums}td.c{text-align:center}
 tr.SS td{background:#f6ecd6}tr.Zone td{background:#ead7ad;font-weight:600}tbody tr:hover td{background:#fff6dc}
 tr.tt td{position:sticky;bottom:0;background:#17171a;color:var(--g2);font-weight:700}
@@ -113,26 +113,36 @@ box.querySelectorAll('select,input').forEach((e) => e.addEventListener('input', 
 box.querySelector('[data-k=xl]').onclick = () => xlOut(box.id);
 };
 const pass = (r, st) => ['prog', 'zone', 'ss', 'npp', 'lv'].every((k) => !st[k] || r[k] === st[k]) && (!st.q || Object.values(r).join(' ').toLowerCase().includes(st.q.toLowerCase()));
-// ---------- pay table ----------
-const SP = { only: true, n: 300, mode: 'd' };
-const lvO = { Zone: 0, SS: 1, SR: 2 };
-const srt = (a, b) => a.zone.localeCompare(b.zone) || lvO[a.lv] - lvO[b.lv] || a.ss.localeCompare(b.ss, 'vi') || (a.npp || '').localeCompare(b.npp || '') || (a.sr || '').localeCompare(b.sr || '', 'vi') || a.prog.localeCompare(b.prog);
-const payRows = () => {
-let R = PAY.filter((r) => pass(r, SP) && (!SP.only || r.amt > 0));
-if (SP.mode === 'g') { const M = new Map(); R.forEach((r) => { const k = r.lv + '|' + r.zone + '|' + r.ss + '|' + (r.code || r.sr); let g = M.get(k); if (!g) M.set(k, g = { ...r, items: [], amt: 0 }); g.amt += r.amt; if (r.amt > 0) g.items.push(r.prog + ': ' + r.item); }); R = [...M.values()]; }
-return R.sort(srt);
+// ---------- pay table: one row per person, one column cluster per reward item ----------
+const SP = { only: true, lv: 'SR' };
+const itm = (r) => r.lv === 'Zone' ? 'Giải Zone DS Maverick T11 (Top 3)' : r.item.replace('Top 1 DS Maverick Zone tuần ', 'Nhất Zone tuần ');
+const pkey = (r) => r.lv === 'SR' ? r.code || r.sr : r.lv === 'SS' ? r.ss : r.zone;
+const BASE = { SR: ['Zone', 'SS', 'NPP', 'SR', 'Mã SR', 'SĐT trả thưởng'], SS: ['Zone', 'SS', 'SĐT trả thưởng'], Zone: ['Zone', 'Trưởng vùng', 'SĐT trả thưởng'] };
+const bcells = (r) => r.lv === 'SR' ? [r.zone, r.ss, r.npp, r.sr, r.code, r.ph] : [r.zone, r.ss, r.ph];
+const payModel = () => {
+const L = PAY.filter((r) => r.lv === SP.lv);
+const CL = []; L.forEach((r) => { if (SP.prog && r.prog !== SP.prog) return; const k = r.prog + '|' + itm(r); let c = CL.find((x) => x.k === k); if (!c) CL.push(c = { k, prog: r.prog, it: itm(r), bk: false, unit: r.unit }); if (r.bk != null) c.bk = true; });
+const M = new Map(); L.forEach((r) => { const k = pkey(r); let p = M.get(k); if (!p) M.set(k, p = { ...r, v: {}, tot: 0 }); const ck = r.prog + '|' + itm(r); if (!CL.some((c) => c.k === ck)) return; const o = p.v[ck] || (p.v[ck] = { bk: r.bk, act: 0, amt: 0 }); o.act = r.lv === 'Zone' || /tuần/.test(r.item) ? r.act : Math.max(o.act, r.act); o.amt += r.amt; if (r.bk != null) o.bk = r.bk; p.tot += r.amt; });
+let R = [...M.values()].filter((p) => ['zone', 'ss', 'npp'].every((k) => !SP[k] || p[k] === SP[k]) && (!SP.q || Object.values(p).join(' ').toLowerCase().includes(SP.q.toLowerCase())) && (!SP.only || p.tot > 0));
+R.sort((a, b) => a.zone.localeCompare(b.zone) || a.ss.localeCompare(b.ss, 'vi') || (a.npp || '').localeCompare(b.npp || '') || (a.sr || '').localeCompare(b.sr || '', 'vi'));
+const subs = (c) => (c.bk ? ['Banker min'] : []).concat([c.unit === 'đ' ? 'DS Maverick (đ)' : 'Thực đạt' + (c.unit ? ' (' + c.unit + ')' : ''), 'Thưởng (đ)']);
+return { CL, R, subs };
 };
-const PH = { d: ['Cấp', 'Zone', 'SS', 'NPP', 'SR', 'Mã SR', 'SĐT trả thưởng', 'Chương trình', 'Hạng mục thưởng', 'Banker min', 'Thực đạt', 'ĐVT', 'Đạt', 'Thưởng (đ)', 'Ghi chú'], g: ['Cấp', 'Zone', 'SS', 'NPP', 'SR', 'Mã SR', 'SĐT trả thưởng', 'Số hạng mục đạt', 'Các hạng mục đạt', 'Tổng thưởng (đ)'] };
-const payCells = (r) => SP.mode === 'g' ? [r.lv, r.zone, r.ss, r.lv === 'SR' ? r.npp : '', r.sr, r.code, r.ph, r.items.length, r.items.join(' | '), r.amt] : [r.lv, r.zone, r.ss, r.lv === 'SR' ? r.npp : '', r.sr, r.code, r.ph, r.prog, r.item, r.bk, r.act, r.unit, r.amt > 0 ? 'Đạt' : 'Chưa đạt', r.amt, r.note];
+const rowCells = (p, CL) => bcells(p).concat([p.tot], ...CL.map((c) => { const o = p.v[c.k]; return (c.bk ? [o ? o.bk : ''] : []).concat([o ? o.act : '', o ? o.amt : '']); }));
 const drawPay = () => {
-const R = payRows(), H = PH[SP.mode];
-const td = (v, i) => { const h = H[i]; if (h === 'Cấp') return '<td class="c"><span class="lv ' + v + '">' + v + '</span></td>'; if (h === 'Đạt') return '<td class="c ' + (v === 'Đạt' ? 'y' : 'x') + '">' + (v === 'Đạt' ? '✔ Đạt' : '✗ Chưa') + '</td>'; if (h === 'SĐT trả thưởng') return '<td>' + (v ? es(v) : '<span class="x">Chưa có SĐT</span>') + '</td>'; if (typeof v === 'number') return '<td class="n' + (/Thưởng/.test(h) ? ' pay' : '') + '">' + fd(v) + '</td>'; return '<td' + (h === 'ĐVT' ? ' class="c m"' : '') + '>' + es(v) + '</td>'; };
-$('#tp').innerHTML = '<thead><tr>' + H.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + R.slice(0, SP.n).map((r) => '<tr class="' + r.lv + '">' + payCells(r).map(td).join('') + '</tr>').join('') + '</tbody><tfoot><tr class="tt"><td colspan="' + (H.length - (SP.mode === 'g' ? 1 : 2)) + '">Tổng ' + R.length.toLocaleString('vi-VN') + ' dòng</td><td class="n">' + fm(sum(R)) + '</td>' + (SP.mode === 'g' ? '' : '<td></td>') + '</tr></tfoot>';
-$('#mp').innerHTML = R.length > SP.n ? '<button class="bt o">Xem thêm (' + (R.length - SP.n) + ' dòng)</button>' : '';
-const b = $('#mp button'); if (b) b.onclick = () => { SP.n += 500; drawPay(); };
+const { CL, R, subs } = payModel(), B = BASE[SP.lv], PG = [];
+CL.forEach((c) => { const g = PG[PG.length - 1]; if (g && g.p === c.prog) g.n += subs(c).length; else PG.push({ p: c.prog, n: subs(c).length }); });
+const h1 = B.map((h) => '<th rowspan="3">' + h + '</th>').join('') + '<th rowspan="3" class="tot">Tổng thưởng (đ)</th>' + PG.map((g) => '<th class="p" colspan="' + g.n + '">' + es(g.p) + '</th>').join('');
+const h2 = CL.map((c, i) => '<th class="i' + (i % 2) + '" colspan="' + subs(c).length + '">' + es(c.it) + '</th>').join('');
+const h3 = CL.map((c, i) => subs(c).map((s) => '<th class="s' + (i % 2) + '">' + s + '</th>').join('')).join('');
+const tdv = (v, j) => { if (j < B.length) return '<td>' + (B[j] === 'SĐT trả thưởng' && !v ? '<span class="x">Chưa có SĐT</span>' : es(v)) + '</td>'; if (j === B.length) return '<td class="n tot">' + fm(v) + '</td>'; return v === '' ? '<td class="c m">–</td>' : '<td class="n">' + fd(v) + '</td>'; };
+const body = R.map((p) => { const cs = rowCells(p, CL); let j = B.length + 1; const out = cs.slice(0, j).map(tdv); CL.forEach((c, i) => { const o = p.v[c.k]; subs(c).forEach((s) => { const v = cs[j++]; const isT = s === 'Thưởng (đ)'; out.push(v === '' ? '<td class="c m">–</td>' : '<td class="n' + (isT ? (v > 0 ? ' win' : ' m') : '') + '">' + (isT && v === 0 ? '0' : fd(v)) + '</td>'); }); }); return '<tr class="' + p.lv + '">' + out.join('') + '</tr>'; }).join('');
+const foot = '<td colspan="' + B.length + '">Tổng ' + R.length.toLocaleString('vi-VN') + ' ' + SP.lv + '</td><td class="n">' + fm(R.reduce((s, p) => s + p.tot, 0)) + '</td>' + CL.map((c) => subs(c).map((s) => '<td class="n">' + (s === 'Thưởng (đ)' ? fm(R.reduce((t, p) => t + ((p.v[c.k] || {}).amt || 0), 0)) : '') + '</td>').join('')).join('');
+$('#tp').innerHTML = '<thead><tr>' + h1 + '</tr><tr>' + h2 + '</tr><tr>' + h3 + '</tr></thead><tbody>' + body + '</tbody><tfoot><tr class="tt">' + foot + '</tr></tfoot>';
+$('#mp').innerHTML = '';
 };
-mkF($('#fp'), PAY, SP, drawPay, '<label>Cấp <select data-k="lv"><option value="">Tất cả</option><option>SR</option><option>SS</option><option>Zone</option></select></label><span class="sw" id="sw"><button data-m="d" class="on">Chi tiết từng hạng mục</button><button data-m="g">Gộp theo người nhận</button></span>');
-document.querySelectorAll('#sw button').forEach((b) => b.onclick = () => { SP.mode = b.dataset.m; document.querySelectorAll('#sw button').forEach((x) => x.classList.toggle('on', x === b)); drawPay(); });
+mkF($('#fp'), PAY, SP, drawPay, '<span class="sw" id="sw"><button data-m="SR" class="on">Thưởng SR</button><button data-m="SS">Thưởng SS</button><button data-m="Zone">Giải Zone</button></span>');
+document.querySelectorAll('#sw button').forEach((b) => b.onclick = () => { SP.lv = b.dataset.m; document.querySelectorAll('#sw button').forEach((x) => x.classList.toggle('on', x === b)); drawPay(); });
 drawPay();
 // ---------- EC table ----------
 const SE = { only: true, n: 300 };
@@ -199,7 +209,10 @@ return zip([
 const xlOut = async (id) => {
 const TH = ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE'], L = { Zone: 2, SS: 1, SR: 0 };
 let SH;
-if (id === 'fp') { const m = SP.mode; const R = payRows(); SH = [{ name: m === 'g' ? 'Gop theo nguoi nhan' : 'Tra thuong chi tiet', title: 'Trả thưởng SR, SS' + (m === 'g' ? ' – gộp theo người nhận' : ' – chi tiết từng hạng mục'), sub: 'Maverick T11', head: [PH[m].map((t) => ({ t }))], rows: R.map((r) => ({ c: payCells(r), L: L[r.lv] })).concat([{ c: PH[m].map((_, i) => i === 0 ? 'TỔNG' : i === PH[m].length - (m === 'g' ? 1 : 2) ? sum(R) : ''), L: 3 }]), fx: 1 }]; }
+if (id === 'fp') { const { CL, R, subs } = payModel(), B = BASE[SP.lv], PG = []; CL.forEach((c) => { const g = PG[PG.length - 1]; if (g && g.p === c.prog) g.n += subs(c).length; else PG.push({ p: c.prog, n: subs(c).length }); });
+const head = [B.map((t) => ({ t, rs: 3 })).concat([{ t: 'Tổng thưởng (đ)', rs: 3 }], PG.map((g) => ({ t: g.p, cs: g.n }))), CL.map((c) => ({ t: c.it, cs: subs(c).length })), [].concat(...CL.map((c) => subs(c).map((t) => ({ t }))))];
+const tot = B.map((_, i) => i ? '' : 'TỔNG').concat([R.reduce((s, p) => s + p.tot, 0)], ...CL.map((c) => subs(c).map((s) => s === 'Thưởng (đ)' ? R.reduce((t, p) => t + ((p.v[c.k] || {}).amt || 0), 0) : '')));
+SH = [{ name: 'Thuong ' + SP.lv, title: 'Trả thưởng ' + (SP.lv === 'Zone' ? 'giải Zone' : SP.lv) + ' – mỗi người 1 dòng', sub: 'Maverick T11', head, rows: R.map((p) => ({ c: rowCells(p, CL) })).concat([{ c: tot, L: 3 }]), fx: B.length }]; }
 else { const R = ecRows(); SH = [{ name: 'Chi tiet CH', title: 'Chi tiết cửa hàng được tính thưởng', sub: 'Maverick T11', head: [EH.map((t) => ({ t }))], rows: R.map((r) => ({ c: ecCells(r) })), fx: 1 }]; }
 const b = xlBook(SH, TH), f = (id === 'fp' ? 'Tra_thuong_SR_SS' : 'Chi_tiet_CH_tinh_thuong') + '.xlsx';
 if (window.parent && parent !== window && parent.mvSave) await parent.mvSave(b, f); else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
