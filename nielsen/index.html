@@ -36,9 +36,9 @@ svg text{font-family:inherit}.note{font-size:11.5px;color:var(--mu);margin-top:6
 .card svg{max-height:420px}.big{font-size:26px;font-weight:800;color:#c8372d}
 details.def{font-size:12px;color:var(--mu);margin-top:8px}details.def summary{cursor:pointer;color:var(--fg)}
 .empty{padding:20px;text-align:center;color:var(--mu)}
-@media(max-width:700px){.fb{position:static}.fg>span{min-width:70px}.k .v{font-size:18px}}#tip{position:fixed;pointer-events:none;background:#17171a;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:50;max-width:260px}
+@media(max-width:700px){.fb{position:static}.fg>span{min-width:70px}.k .v{font-size:18px}}[hidden]{display:none!important}#tip{position:fixed;pointer-events:none;background:#17171a;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:50;max-width:260px}
 </style></head><body><div class="wrap">
-<div class="hd"><h1>Nielsen · <b>Ngành nam</b></h1><span class="src" id="src">NielsenIQ Retail Audit · số bán ra (sell-out) theo giá bán lẻ</span></div>
+<div class="hd"><h1>Nielsen · <b>Ngành nam</b></h1><span class="src" id="src">NielsenIQ Retail Audit · số bán ra (sell-out) theo giá bán lẻ</span><a href="#" id="lo" style="margin-left:auto;font-size:12px;color:var(--mu)" onclick="try{delete localStorage.nlAuth}catch(e){};location.reload();return false">Đăng xuất</a></div>
 <div class="fb" id="fb">
  <div class="fg"><span>Ngành</span><div class="seg" id="f-cat"></div></div>
  <div class="fg"><span>Phân khúc</span><select id="f-seg"></select></div>
@@ -50,7 +50,7 @@ details.def{font-size:12px;color:var(--mu);margin-top:8px}details.def summary{cu
 <div id="out"><div class="empty">Đang tải dữ liệu Nielsen…</div></div>
 </div><div id="tip"></div>
 <script>
-const SRC=['/_blob/9ad9faffa5a9450852840f1fd9cd0fd0','https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/nielsen/nielsen.json'];
+const SRC=['/_blob/4bd834472e197ca527e8a442760fd70f','https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/nielsen/nielsen_enc.txt'];
 let D,S={cat:'sh',seg:'',mk:'',per:14,me:'X-MEN',tab:'tq'};
 const CATS={sh:'Dầu gội nam',deo:'Khử mùi nam',sg:'Sữa tắm nam'};
 const TABS=[['tq','Tổng quan'],['vung','Theo vùng'],['pk','Phân khúc & size'],['bt','Biến thể (variant)'],['ch','💡 Cơ hội','op']];
@@ -269,6 +269,24 @@ const x0=o=>o.r.ld?nm(o.r.ld.b):'đối thủ';
 function go(){drawF();const V={tq:vTQ,vung:vVung,pk:vPK,bt:vBT,ch:vCH}[S.tab];let h;try{h=V()}catch(e){console.error(e);h='<div class="empty">Lỗi hiển thị: '+e.message+'</div>'}
  $('out').innerHTML=h+`<p class="note">Nguồn: NielsenIQ Retail Audit VN (Marico topline). Kỳ quý kết thúc w/e 23/03/2026. "in.SR" = số gồm vùng mở rộng của Nielsen. Doanh số = sell-out theo giá bán lẻ. GT = TT (kênh truyền thống); khử mùi chỉ có thành thị; sữa tắm chỉ có toàn quốc.</p>`;
  try{parent.postMessage({nlh:document.documentElement.scrollHeight},'*')}catch(e){}}
-(function load(i){if(i>=SRC.length){$('out').innerHTML='<div class="empty">Không tải được dữ liệu Nielsen.</div>';return}
- fetch(SRC[i]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;index();ents('sh');setCat('sh');go()}).catch(()=>load(i+1))})(location.protocol==='https:'&&!/github|raw\./.test(location.host)?0:1);
+let BUF=null;
+async function getBuf(){if(BUF)return BUF;const st=location.protocol==='https:'&&!/github|raw\./.test(location.host)?0:1;
+ for(let i=st;i<SRC.length;i++){try{const r=await fetch(SRC[i]);if(r.ok){const t=(await r.text()).trim();BUF=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return BUF}}catch(e){}}throw new Error('net')}
+async function unlock(u,p){const b=await getBuf(),salt=b.slice(0,16),iv=b.slice(16,28);
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+'\n'+p),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv},k,b.slice(28));
+ const t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(t)}
+function start(j){$('lo').hidden=false;D=j;index();ents('sh');setCat('sh');$('fb').hidden=false;$('nav').hidden=false;go()}
+function loginForm(msg){$('lo').hidden=true;$('fb').hidden=true;$('nav').hidden=true;
+ $('out').innerHTML=`<form id="lg" class="card" style="max-width:360px;margin:30px auto;display:grid;gap:10px"><h2>🔒 Đăng nhập xem Nielsen</h2>
+ <input id="lg-u" placeholder="Tài khoản" autocomplete="username" style="font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px">
+ <input id="lg-p" type="password" placeholder="Mật khẩu" autocomplete="current-password" style="font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px">
+ <button style="font:inherit;font-weight:600;padding:9px;border:0;border-radius:8px;background:#17171a;color:#e2c27e;cursor:pointer">Đăng nhập</button>
+ <div id="lg-m" style="color:#c8372d;font-size:12.5px;min-height:16px">${msg||''}</div></form>`;
+ $('lg').onsubmit=async e=>{e.preventDefault();const u=$('lg-u').value,p=$('lg-p').value;$('lg-m').textContent='Đang kiểm tra…';
+  try{const j=await unlock(u,p);try{localStorage.nlAuth=JSON.stringify([u,p])}catch(_){}start(j)}catch(er){$('lg-m').textContent=er.message==='net'?'Không tải được dữ liệu Nielsen.':'Sai tài khoản hoặc mật khẩu.'}};
+ try{parent.postMessage({nlh:1},'*')}catch(e){}}
+(async()=>{let a=null;try{a=JSON.parse(localStorage.nlAuth||'null')}catch(e){}
+ if(a){try{start(await unlock(a[0],a[1]));return}catch(e){try{delete localStorage.nlAuth}catch(_){}}}loginForm()})();
 </script></body></html>
