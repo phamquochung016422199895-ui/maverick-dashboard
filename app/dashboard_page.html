@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261220153929">
+<meta name="mv-version" content="20261220161449">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1674,7 +1674,7 @@ const scPost=()=>{
 const d=dash.data('focus'); if (d.status!=='ok') return;
 const p=params(), on = ['region', 'zone', 'ss', 'npp'].some((k)=>(p[k]||[]).length);
 const m={ mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r)=>String(r.distributor).trim()))] : null };
-['sc-if', 'dc-if', 'rs-if'].forEach((i)=>{ const f=document.getElementById(i); if (f&&f.contentWindow) f.contentWindow.postMessage(m, '*'); });
+['sc-if', 'dc-if', 'rs-if', 'rw-if'].forEach((i)=>{ const f=document.getElementById(i); if (f&&f.contentWindow) f.contentWindow.postMessage(m, '*'); });
 };
 document.querySelectorAll('#mv-dl').forEach((box)=>{ const d=box.parentNode; d.addEventListener('toggle', ()=>{ const r=d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', ()=>{ d.open = false; }, { passive: true }); [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t])=>{ const a=el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); const p=el('a', null, '⚙ Tự tạo bảng (kéo thả trường)'); p.href = '#'; p.style.fontWeight = 700; p.addEventListener('click', (e)=>{ e.preventDefault(); d.open = false; showPage('pivot'); tgSync(); scrollTo(0, 0); }); box.prepend(p); });
 let scB=null;
@@ -1690,7 +1690,7 @@ if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/045e89ae983aa709c820c764a04b8afc', GH + 'dc/index.html'], ()=>scPost());
 if (name==='stockall') ifLoad('rs-if', ['/_blob/5bec021d446f86ab119a363403e70d64', GH + 'rs/index.html'], ()=>scPost());
-if (name==='reward') ifLoad('rw-if', ['/_blob/aadeae6a850586da3dddcc5f345390d6', GH + 'app/reward.html']);
+if (name==='reward') ifLoad('rw-if', ['/_blob/13c78653c1cacd16c6ddca7c70d0325c', GH + 'app/reward.html'], ()=>scPost());
 if (name==='opp') ifLoad('op-if', ['/_blob/5cf0540d204627b36b93c6fa7faf9112', GH + 'app/opp.html']);
 if (name==='nielsen') ifLoad('nl-if', ['/_blob/ca31376e3e8917940f4ab8505504e10c', 'data:text/html,<p style=padding:20px>Tab này chỉ xem trên app Claude.</p>']);
 if (name==='toc') ifLoad('tc-if', ['/_blob/cd4826bb0a8b07a2eadf3870b48bdec9', GH + 'app/toc.html']);
