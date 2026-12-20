@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261220161819">
+<meta name="mv-version" content="20261220162811">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -2473,27 +2473,33 @@ svg.selectAll('text.t').data(rows.filter((r, i)=>i % step===0)).join('text').att
 
 <script>
 (()=>{
-const U='https://ntfy.sh/mvgt-live-55faa02d377bf4b8b3fb6a35', ME = Math.random().toString(36).slice(2, 10), HB = 480000, TTL = 1080000;
 const box=document.getElementById('mv-live'); if (!box) return;
-const seen=new Map(); let room=null, rp = [], hbT = 0, sT = 0, ctl = null, back = 30000;
+const T='mvgt/55faa02d377bf4b8b3fb6a35/v/', ME = Math.random().toString(36).slice(2, 10), HB = 120000, TTL = 330000, t0 = box.title;
+const BK=[['H', 'wss://broker.hivemq.com:8884/mqtt'], ['E', 'wss://broker.emqx.io:8084/mqtt']];
+const seen=new Map(), ok = {}; let room=null, rp = [], cs = [], hbT = 0, on = false, lib = null;
 const show=()=>{ const now=Date.now(), ids = new Set([ME]); seen.forEach((t, k)=>{ if (now - t < TTL) ids.add(k); else seen.delete(k); });
+if (room&&typeof room.peers==='function') try { rp = room.peers(); } catch (e) {}
 rp.forEach((p)=>{ if (p.kind==='agent') return; const m=p.presence&&p.presence.mv; ids.add(typeof m==='string' ? m : 'p:' + p.peer); });
-box.querySelector('b').textContent = ids.size; box.hidden = false; };
-const eat=(l)=>{ try { const m=JSON.parse(l); if (m.event!=='message'||!/^[hb]:/.test(m.message||'')) return; const id=m.message.slice(2); if (id===ME) return;
-if (m.message[0]==='b') seen.delete(id); else seen.set(id, Math.max(seen.get(id)||0, (m.time||0) * 1000 || Date.now())); } catch (e) {} };
-const beat=()=>fetch(U, { method: 'POST', body: 'h:' + ME }).catch(()=>{});
-const listen=()=>{ if (ctl) return; ctl = new AbortController(); let buf='', ok = false;
-fetch(U + '/json?since=' + Math.round(TTL / 60000) + 'm', { signal: ctl.signal }).then((r)=>{ if (!r.ok||!r.body) throw 0; ok = true; back = 30000; const rd=r.body.getReader(), dec = new TextDecoder();
-const pump=()=>rd.read().then(({ done, value })=>{ if (done) throw 0; buf += dec.decode(value, { stream: true }); const ls=buf.split('\n'); buf = ls.pop(); ls.forEach(eat); show(); return pump(); });
-return pump(); }).catch(()=>{}).then(()=>{ ctl = null; if (document.visibilityState==='visible') { clearTimeout(sT); sT = setTimeout(listen, back); if (!ok) back = Math.min(back * 2, 600000); } }); };
-const start=()=>{ clearInterval(hbT); beat(); hbT = setInterval(beat, HB); listen(); show(); };
-const stop=()=>{ clearInterval(hbT); clearTimeout(sT); if (ctl) ctl.abort(); try { navigator.sendBeacon(U, 'b:' + ME); } catch (e) {} };
-setInterval(show, 60000);
+box.querySelector('b').textContent = ids.size; box.hidden = false;
+box.title = t0 + ' · ' + BK.map(([k])=>k + (ok[k] ? '✓' : '✗')).join(' ') + (room ? ' · app ' + rp.length : ''); };
+const msg=(tp, pl, pk)=>{ const id=tp.slice(T.length); if (!id||id===ME) return; const s=String(pl||'');
+if (!s) { seen.delete(id); show(); return; }
+let t=Date.now(); if (pk&&pk.retain) { try { const j=JSON.parse(s); if (j.t) t = Math.min(t, +j.t); } catch (e) {} }
+seen.set(id, Math.max(seen.get(id)||0, t)); show(); };
+const beat=()=>cs.forEach((c)=>{ if (c.connected) c.publish(T + ME, JSON.stringify({ t: Date.now() }), { retain: true, qos: 0 }); });
+const load=()=>lib||(lib = new Promise((ok2, no)=>{ if (window.mqtt) return ok2(window.mqtt); const u=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js', 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
+const go=(i)=>{ if (i>=u.length) { lib = null; return no(); } const s=document.createElement('script'); s.src = u[i]; s.onload = ()=>window.mqtt ? ok2(window.mqtt) : go(i + 1); s.onerror = ()=>go(i + 1); document.head.appendChild(s); }; go(0); }));
+const start=()=>{ if (on) return; on = true; load().then((m)=>{ if (!on) return;
+cs = BK.map(([k, url])=>{ const c=m.connect(url, { clientId: 'mvgt_' + ME + k, keepalive: 60, reconnectPeriod: 15000, connectTimeout: 12000, clean: true, will: { topic: T + ME, payload: '', retain: true, qos: 0 } });
+c.on('connect', ()=>{ ok[k] = 1; c.subscribe(T + '+'); beat(); show(); }); c.on('close', ()=>{ ok[k] = 0; show(); }); c.on('error', ()=>{}); c.on('message', msg); return c; });
+clearInterval(hbT); hbT = setInterval(beat, HB); }).catch(()=>{}); show(); };
+const stop=()=>{ if (!on) return; on = false; clearInterval(hbT); cs.forEach((c)=>{ try { if (c.connected) c.publish(T + ME, '', { retain: true, qos: 0 }); c.end(false); } catch (e) {} }); cs = []; };
+setInterval(show, 30000);
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') start(); else stop(); });
 addEventListener('pagehide', stop);
 if (window.claude&&typeof window.claude.use==='function') window.claude.use('room').then((r)=>{ if (!r) return; room = r;
-r.presence({ mv: ME }).catch(()=>{}); r.onPeers((c)=>{ rp = c.peers; show(); }, ()=>{ rp = []; show(); }); }).catch(()=>{});
-if (window.fetch&&document.visibilityState==='visible') start(); else show();
+r.presence({ mv: ME }).catch(()=>{}); r.onPeers((c)=>{ rp = c.peers; show(); }, ()=>{ room = null; rp = []; show(); }); show(); }).catch(()=>{});
+if (document.visibilityState==='visible') start(); else show();
 })();
 </script>
 
