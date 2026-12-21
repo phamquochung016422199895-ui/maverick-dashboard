@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261221104846">
+<meta name="mv-version" content="20261221105156">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1140,7 +1140,7 @@ const openSets={ ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set()
 const LVN={ stockall: ['', 'Zone', 'NPP'], stockfe: ['', 'Zone', 'NPP'], stockfo: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
 const BODY={ ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', stockfe: 'sa-body-fe', stockfo: 'sa-body-fo', focus: 'focus-body' };
 const SVI=["<path d=\"M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/>", "<path d=\"M8 13V3M3.5 7.5 8 3l4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M8 3v10M3.5 8.5 8 13l4.5-4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M4 3l4 4 4-4M4 9l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"]; document.querySelectorAll('svg[data-i]').forEach((s)=>{ s.innerHTML=SVI[s.dataset.i]; });
-{ const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); const q=el('th', 'gb', 'PS'); q.colSpan=2; g.children[0].after(q); h.children[0].after(el('th', 'gb', 'Số PS'), el('th', '', '% PS chưa bán Maverick YTD')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
+{ const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); const q=el('th', 'gb', 'PS'); q.colSpan=4; g.children[0].after(q); h.children[0].after(el('th', 'gb', 'Số PS'), el('th', '', 'PS đã bán YTD'), el('th', '', 'PS chưa bán YTD'), el('th', '', '% PS chưa bán YTD')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
 document.querySelectorAll('#sa-npp').forEach((t)=>{
 let prev=t;
 for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]) {
@@ -1816,8 +1816,8 @@ tr.append(td(T('Tổng')), ...cols(t, t).map((c)=>{ c.classList.remove('hi', 'lo
 tf.replaceChildren(tr);
 };
 dash.draw('zone-body', (tb)=>drawTree(tb, 'zone', ZCOLS, 21));
-const PCOLS=(x, t)=>[td(nf0.format(x.psn||0), 'gb'), td(pct(x.psn ? x.psc / x.psn : 0)), ...ZCOLS(x, t)];
-dash.draw('ps-body', (tb)=>drawTree(tb, 'ps', PCOLS, 23, 'pstree'));
+const PCOLS=(x, t)=>[td(nf0.format(x.psn||0), 'gb'), td(nf0.format((x.psn||0)-(x.psc||0))), td(nf0.format(x.psc||0)), td(pct(x.psn ? x.psc / x.psn : 0)), ...ZCOLS(x, t)];
+dash.draw('ps-body', (tb)=>drawTree(tb, 'ps', PCOLS, 25, 'pstree'));
 dash.draw('ps-foot', (tf)=>drawFoot(tf, PCOLS, 'pstree'));
 dash.draw('zone-foot', (tf)=>drawFoot(tf, ZCOLS));
 dash.draw('skutree-body', (tb)=>drawTree(tb, 'sku', SCOLS, 10));
