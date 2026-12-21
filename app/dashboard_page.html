@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261221024858">
+<meta name="mv-version" content="20261221032935">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1041,10 +1041,10 @@ return o;
 });
 
 dash.calc('tree', {
-inputs: ['inv', 'focus'], title: 'Cây Zone → SS → NPP → NVBH',
+inputs: ['inv'], title: 'Cây Zone → SS → NPP → NVBH',
 description: 'Cây performance theo Zon',
-fn: (inv, focus)=>{
-window.mvPS=new Set(focus.filter((r)=>r.perfect).map((r)=>r.store));
+fn: (inv)=>{
+window.mvPS=new Set(inv.filter((r)=>r.ps).map((r)=>r.store));
 const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...mv.metrics(rows) }];
@@ -1357,7 +1357,7 @@ const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
 e.textContent = t ? '🕒 ' + T('Dữ liệu cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] + ' ▾' : '';
 });
 {
-const UPD=[['Doanh số Maverick', 'inv', '22:35 20/12'], ['Focus T12 · One Page', 'focus', '22:35 20/12'], ['Dầu gội dây T12', '23:59 18/12', '22:35 20/12'], ['Tồn kho Maverick', 'stock', '22:35 20/12'], ['Tồn kho NPP', 'stockall', '22:35 20/12'], ['Tồn kho DC', 'File SA 17/12 · DC Daily 6', '09:54 18/12'], ['Data Raw tồn kho', 'Tồn 21:46 20/12 · DS 23:59 18/12', '22:35 20/12']];
+const UPD=[['Doanh số Maverick', 'inv', '22:35 20/12'], ['Focus T12 · One Page', 'focus', '22:35 20/12'], ['Dầu gội dây T12', '23:59 18/12', '22:35 20/12'], ['Tồn kho Maverick', 'stock', '22:35 20/12'], ['Tồn kho NPP', 'stockall', '22:35 20/12'], ['Tồn kho DC', 'File SA 19/12 · DC Daily 6', '10:35 21/12'], ['Data Raw tồn kho', 'Tồn 21:46 20/12 · DS 23:59 18/12', '22:35 20/12']];
 const hm=(k)=>{ const d=dash.data(k), m = d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>/cập nhật lúc/.test(x.label)) : null, t = m&&/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value); return t ? t[3] + ':' + t[4] + ' ' + t[2] + '/' + t[1] : '–'; };
 const b=document.getElementById('mv-upb'), pn = document.createElement('div');
 pn.className = 'mv-upd'; pn.hidden = true; document.body.append(pn);
@@ -1691,7 +1691,7 @@ document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at=nav.querySelecto
 for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s)=>{ s.hidden = id!==PAGES[name]; });
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
-if (name==='dc') ifLoad('dc-if', ['/_blob/045e89ae983aa709c820c764a04b8afc', GH + 'dc/index.html'], ()=>scPost());
+if (name==='dc') ifLoad('dc-if', ['/_blob/fed3781fd3087d2d08b9765363f8d2cb', GH + 'dc/index.html'], ()=>scPost());
 if (name==='stockall') ifLoad('rs-if', ['/_blob/5bec021d446f86ab119a363403e70d64', GH + 'rs/index.html'], ()=>scPost());
 if (name==='reward') ifLoad('rw-if', ['/_blob/37c3e357e6cf4cdab43eacf9d1ae5a71', GH + 'app/reward.html'], ()=>scPost());
 if (name==='opp') ifLoad('op-if', ['/_blob/66b28c10405a6136cef69e5ca939e726', GH + 'app/opp.html']);
