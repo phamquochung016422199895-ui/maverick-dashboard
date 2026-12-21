@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261221053641">
+<meta name="mv-version" content="20261221063341">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -945,9 +945,9 @@ return { product_type, revenue, share: total ? revenue / total : 0, stores, reac
 });
 
 dash.calc('matrix', {
-inputs: ['inv'], title: 'Bảng hiệu quả Zone → NPP → NVBH',
+inputs: ['inv', 'focus'], title: 'Bảng hiệu quả Zone → NPP → NVBH',
 description: 'Ma trận Zone/NPP/NVBH th',
-fn: (inv)=>{
+fn: (inv, focus)=>{
 const rows=mv.filter(inv, dash.params());
 const total=d3.sum(rows, (r)=>r.value);
 const LV=['zone', 'distributor', 'salesrep'];
@@ -968,11 +968,11 @@ const walk=(rs, lvl, prefix)=>{
 if (lvl >= LV.length) return;
 for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])) {
 const key=prefix ? prefix + ' › ' + name : name;
-out.push({ key, name, level: lvl + 1, parent: prefix, ...node(sub) });
+out.push({ key, name, level: lvl + 1, parent: prefix, ...node(sub.filter((r)=>!r.g)) });
 walk(sub, lvl + 1, key);
 }
 };
-walk(rows, 0, '');
+walk(mvGh(rows, focus), 0, '');
 return out;
 }
 });
@@ -1040,10 +1040,11 @@ return o;
 }
 });
 
+window.mvGh=(rows, focus)=>{ const s=new Set(rows.map((r)=>r.salesrep)), g=new Map(); for (const r of mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku'])) if (!s.has(r.salesrep)&&!g.has(r.salesrep)) g.set(r.salesrep, { region: r.region, zone: r.zone, supervisor: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, g: 1 }); return rows.concat([...g.values()]); };
 dash.calc('tree', {
-inputs: ['inv'], title: 'Cây Zone → SS → NPP → NVBH',
+inputs: ['inv', 'focus'], title: 'Cây Zone → SS → NPP → NVBH',
 description: 'Cây performance theo Zon',
-fn: (inv)=>{
+fn: (inv, focus)=>{
 window.mvPS=new Set(inv.filter((r)=>r.ps).map((r)=>r.store));
 const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
@@ -1052,11 +1053,11 @@ const walk=(rs, lvl, prefix)=>{
 if (lvl >= LV.length) return;
 for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])) {
 const key=prefix ? prefix + ' › ' + name : name;
-out.push({ key, name, level: lvl + 1, parent: prefix, ...mv.metrics(sub) });
+out.push({ key, name, level: lvl + 1, parent: prefix, ...mv.metrics(sub.filter((r)=>!r.g)) });
 walk(sub, lvl + 1, key);
 }
 };
-walk(rows, 0, '');
+walk(mvGh(rows, focus), 0, '');
 return out;
 }
 });
