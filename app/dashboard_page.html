@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261221082432">
+<meta name="mv-version" content="20261221104846">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1064,7 +1064,7 @@ dash.calc('pstree', {
 inputs: ['inv', 'psu'], title: 'Perfect Store',
 description: '-',
 fn: (inv, psu)=>{
-const P=dash.params(), A=mv.filter(inv, P).filter((r)=>r.ps).concat(mv.filter(psu, P, ['date', 'cat', 'ptype', 'sku']).map((r)=>({ ...r, g: 1 }))), B=new Set(A.filter((r)=>!r.g&&r.order_date.slice(5, 7)==='12').map((r)=>r.store));
+const P=dash.params(), A=mv.filter(inv, P).filter((r)=>r.ps).concat(mv.filter(psu, P, ['date', 'cat', 'ptype', 'sku']).map((r)=>({ ...r, g: 1 }))), B=new Set(mv.filter(inv, P, ['date']).filter((r)=>r.ps).map((r)=>r.store));
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'], f=(rs)=>({ ...mv.metrics(rs.filter((r)=>!r.g)), psn: rs.filter((r)=>r.g).length, psc: rs.filter((r)=>r.g&&!B.has(r.store)).length });
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...f(A) }];
 const walk=(rs, l, p)=>{ if (l >= LV.length) return; for (const [n, s] of d3.group(rs, (r)=>r[LV[l]])) { const k=p ? p + ' › ' + n : n; out.push({ key: k, name: n, level: l + 1, parent: p, ...f(s) }); walk(s, l + 1, k); } };
@@ -1140,7 +1140,7 @@ const openSets={ ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set()
 const LVN={ stockall: ['', 'Zone', 'NPP'], stockfe: ['', 'Zone', 'NPP'], stockfo: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
 const BODY={ ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', stockfe: 'sa-body-fe', stockfo: 'sa-body-fo', focus: 'focus-body' };
 const SVI=["<path d=\"M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/>", "<path d=\"M8 13V3M3.5 7.5 8 3l4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M8 3v10M3.5 8.5 8 13l4.5-4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M4 3l4 4 4-4M4 9l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"]; document.querySelectorAll('svg[data-i]').forEach((s)=>{ s.innerHTML=SVI[s.dataset.i]; });
-{ const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); const q=el('th', 'gb', 'PS'); q.colSpan=2; g.children[0].after(q); h.children[0].after(el('th', 'gb', 'Số PS'), el('th', '', '% PS chưa bán Maverick T12')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
+{ const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); const q=el('th', 'gb', 'PS'); q.colSpan=2; g.children[0].after(q); h.children[0].after(el('th', 'gb', 'Số PS'), el('th', '', '% PS chưa bán Maverick YTD')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
 document.querySelectorAll('#sa-npp').forEach((t)=>{
 let prev=t;
 for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]) {
@@ -1707,7 +1707,7 @@ if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/adccde927bf5b270bb80ca7c1f417c10', GH + 'dc/index.html'], ()=>scPost());
 if (name==='stockall') ifLoad('rs-if', ['/_blob/99a292bcaf740dd82909c28f5c8a2715', GH + 'rs/index.html'], ()=>scPost());
-if (name==='reward') ifLoad('rw-if', ['/_blob/1321c049438b27bc866d7d4785e90e1c', GH + 'app/reward.html'], ()=>scPost());
+if (name==='reward') ifLoad('rw-if', ['/_blob/8b82937f4207e89a94c06b71254fbb53', GH + 'app/reward.html'], ()=>scPost());
 if (name==='opp') ifLoad('op-if', ['/_blob/84f24ca3e84205951ebc97107089bbdf', GH + 'app/opp.html']);
 if (name==='nielsen') ifLoad('nl-if', ['/_blob/f989dce81f558806ad6ae1c9a91f3d54', GH + 'nielsen/index.html']);
 if (name==='toc') ifLoad('tc-if', ['/_blob/cd4826bb0a8b07a2eadf3870b48bdec9', GH + 'app/toc.html']);
