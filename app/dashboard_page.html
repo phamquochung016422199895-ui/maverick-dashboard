@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261221063341">
+<meta name="mv-version" content="20261221064844">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -259,7 +259,7 @@
 <th class="gb"><span class="l-vi">Gross.VNĐ T11</span><span class="l-en">Gross.VNĐ Nov</span></th>
 <th colspan="3" class="gb"><span class="l-vi">Gross.VNĐ T12</span><span class="l-en">Gross.VNĐ Dec</span></th>
 <th colspan="3" class="gb"><span class="l-vi">Gross.VNĐ Tổng</span><span class="l-en">Gross.VNĐ Total</span></th>
-<th colspan="7" class="gb">EC</th><th colspan="7" class="gb">Perfect Store</th>
+<th colspan="7" class="gb">EC</th>
 <th colspan="2" class="gb"><span class="l-vi">Tổng</span><span class="l-en">Total</span></th>
 <th colspan="4" class="gb"><span class="l-vi">Drop size theo loại</span><span class="l-en">Drop size by type</span></th>
 </tr>
@@ -608,7 +608,6 @@ if (r.order_date > first) { later.push(r); s2x.add(r.store); }
 }
 return { m2, later, s2m, s2x };
 };
-const ZPS=['st11', 'new12', 'ret12', 'st12', 'stores', 'rep2x', 'rep_rate'];
 const metrics=(rs)=>{
 const st=new Map();
 for (const r of rs) {
@@ -642,7 +641,6 @@ const ts=new Set(); let tp=0;
 for (const r of rs) if (r.product_type===t) { ts.add(r.store); tp += r.pcs; }
 o['drop_' + k] = ts.size ? r1(tp / ts.size) : 0;
 }
-const P=window.mvPS;if (P&&!rs.ps) { const p=rs.filter((r)=>P.has(r.store)); p.ps=1; const q=metrics(p); for (const k of ZPS) o['ps_' + k] = q[k]; }
 return o;
 };
 const GROUPS=[
@@ -690,7 +688,7 @@ window.mv = { STOCK_SKUS, STOCK_GROUPS, stockGroupOf, stockCases, stockNeed, T, 
 
 <script>
 dash.loader('inv', {
-description: 'File lưu cột chữ dạng mã',
+description: '-',
 fn: ({ answer })=>{
 const cols=answer.columns, dict = answer.dict;
 const rows=answer.rows.map((r)=>{
@@ -704,7 +702,7 @@ return { columns: cols, rows, meta };
 });
 
 dash.loader('stock', {
-description: 'Tồn kho thời điểm của 7',
+description: '-',
 fn: ({ answer })=>{
 const cols=answer.columns;
 const rows=answer.rows.map((r)=>{ const o={}; cols.forEach((c, i)=>{ o[c] = r[i]; }); return o; });
@@ -714,8 +712,8 @@ return { columns: cols, rows, meta };
 });
 
 dash.calc('stocktree', {
-inputs: ['stock'], title: 'Tồn kho Maverick theo Zone → SS → NPP',
-description: 'Tồn kho có thể bán theo',
+inputs: ['stock'], title: 'Tồn kho Maveri',
+description: '-',
 fn: (stock)=>{
 const p=dash.params(), s = mv.sel(p);
 const rows=stock.filter((r)=>(!s.region||s.region.has(r.region))&&(!s.zone||s.zone.has(r.zone))&&(!s.npp||s.npp.has(r.distributor))&&(!s.ss||(r.ss||'').split('|').some((x)=>s.ss.has(x))));
@@ -759,7 +757,7 @@ return out;
 });
 
 dash.loader('stockall', {
-description: 'Tồn kho NPP theo ngành h',
+description: '-',
 fn: ({ answer })=>{
 const cols=answer.columns, dict = answer.dict;
 const rows=answer.rows.map((r)=>{ const o={}; cols.forEach((c, i)=>{ o[c] = dict[c] ? dict[c][r[i]] : r[i]; }); return o; });
@@ -769,8 +767,8 @@ return { columns: cols, rows, meta };
 });
 
 for (const [CK, BZ0] of [['satree', 'Male'], ['satree_fe', 'Female'], ['satree_fo', 'Food']]) dash.calc(CK, {
-inputs: ['stockall'], title: 'Tồn kho NPP theo Zone → NPP, cột theo Brand → nhóm sản phẩm',
-description: 'Tồn kho NPP (triệu đồng)',
+inputs: ['stockall'], title: 'Tồn kho NPP th',
+description: '-',
 fn: (st0)=>{
 const s=mv.sel(dash.params()), bz = BZ0;
 const P=dash.params(), st = st0.filter((r)=>(r.biz||'Male')===bz&&['brand', 'group', 'variant'].every((k, i)=>!P['sf' + (i + 1)]||(r[k]||'Khác')===P['sf' + (i + 1)])&&(!P.sf4||(r.co||'Không CO')===P.sf4));
@@ -842,8 +840,9 @@ return out;
 });
 
 
+dash.loader('psu',{description:'-',fn:({answer:a})=>({columns:a.columns,rows:a.rows.map((r)=>{const o={};a.columns.forEach((c,i)=>{o[c]=a.dict[c]?a.dict[c][r[i]]:r[i]});return o}),meta:[]})});
 dash.loader('focus', {
-description: 'DSKH Focus T12, mỗi dòng',
+description: '-',
 fn: ({ answer })=>{
 const cols=answer.columns, dict = answer.dict;
 const rows=answer.rows.map((r)=>{ const o={}; cols.forEach((c, i)=>{ o[c] = dict[c] ? dict[c][r[i]] : r[i]; }); return o; });
@@ -853,8 +852,8 @@ return { columns: cols, rows, meta };
 });
 
 dash.calc('focustree', {
-inputs: ['focus'], title: 'Tiến độ DSKH Focus T12 theo Zone → SS → NPP → NVBH',
-description: 'Focus T12 theo cây: mv_*',
+inputs: ['focus'], title: 'Tiến độ DSKH F',
+description: '-',
 fn: (focus)=>{
 const rows=mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
 const node=(rs)=>{
@@ -891,8 +890,8 @@ return out;
 });
 
 dash.calc('stockreg', {
-inputs: ['stock'], title: 'NPP cần nhập theo Zone → NPP',
-description: 'Số NPP cần nhập theo Zon',
+inputs: ['stock'], title: 'NPP cần nhập t',
+description: '-',
 fn: (stock)=>{
 const p=dash.params(), s = mv.sel(p);
 const rows=stock.filter((r)=>(!s.region||s.region.has(r.region))&&(!s.zone||s.zone.has(r.zone))&&(!s.npp||s.npp.has(r.distributor))&&(!s.ss||(r.ss||'').split('|').some((x)=>s.ss.has(x))));
@@ -921,7 +920,7 @@ return out;
 
 dash.calc('kpi', {
 inputs: ['inv'], title: 'Chỉ số chính',
-description: 'Gross.VNĐ, EC mua, số ch',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const stores=new Set(rows.map((r)=>r.store)).size;
@@ -931,8 +930,8 @@ return [{ revenue, stores, pcs, drop: stores ? mv.r1(pcs / stores) : 0, vpo: sto
 });
 
 dash.calc('bytype', {
-inputs: ['inv'], title: 'Theo loại sản phẩm',
-description: 'Mỗi loại: Gross.VNĐ, EC',
+inputs: ['inv'], title: 'Theo loại sản',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const all=new Set(rows.map((r)=>r.store)).size, total = d3.sum(rows, (r)=>r.value);
@@ -945,8 +944,8 @@ return { product_type, revenue, share: total ? revenue / total : 0, stores, reac
 });
 
 dash.calc('matrix', {
-inputs: ['inv', 'focus'], title: 'Bảng hiệu quả Zone → NPP → NVBH',
-description: 'Ma trận Zone/NPP/NVBH th',
+inputs: ['inv', 'focus'], title: 'Bảng hiệu quả',
+description: '-',
 fn: (inv, focus)=>{
 const rows=mv.filter(inv, dash.params());
 const total=d3.sum(rows, (r)=>r.value);
@@ -978,8 +977,8 @@ return out;
 });
 
 dash.calc('daily', {
-inputs: ['inv'], title: 'Theo ngày đặt hàng',
-description: 'Gross.VNĐ và EC theo từn',
+inputs: ['inv'], title: 'Theo ngày đặt',
+description: '-',
 fn: (inv)=>{
 const p=dash.params();
 const rows=mv.filter(inv, p, ['date']);
@@ -989,8 +988,8 @@ return d3.sort(Array.from(d3.group(rows, (r)=>r.order_date), ([order_date, rs])=
 });
 
 dash.calc('rep', {
-inputs: ['inv'], title: 'Mua lại (cùng SKU)',
-description: 'Mua lại cùng SKU theo lo',
+inputs: ['inv'], title: 'Mua lại (cùng',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const rp=mv.repeats(rows);
@@ -1008,8 +1007,8 @@ return [
 });
 
 dash.calc('reptype', {
-inputs: ['inv'], title: 'Mua lại theo loại sản phẩm',
-description: 'Phần mua lại cùng SKU củ',
+inputs: ['inv'], title: 'Mua lại theo l',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const rp=mv.repeats(rows);
@@ -1024,7 +1023,7 @@ return { product_type: t, m_stores: a[0], m_value: a[1], m_pcs: a[2], m_drop: a[
 
 dash.calc('stores', {
 inputs: ['inv'], title: 'Chi tiết EC',
-description: 'Mỗi dòng là một EC trong',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 return Array.from(d3.group(rows, (r)=>r.store), ([key, rs])=>{
@@ -1042,10 +1041,9 @@ return o;
 
 window.mvGh=(rows, focus)=>{ const s=new Set(rows.map((r)=>r.salesrep)), g=new Map(); for (const r of mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku'])) if (!s.has(r.salesrep)&&!g.has(r.salesrep)) g.set(r.salesrep, { region: r.region, zone: r.zone, supervisor: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, g: 1 }); return rows.concat([...g.values()]); };
 dash.calc('tree', {
-inputs: ['inv', 'focus'], title: 'Cây Zone → SS → NPP → NVBH',
-description: 'Cây performance theo Zon',
+inputs: ['inv', 'focus'], title: 'Cây Zone → SS',
+description: '-',
 fn: (inv, focus)=>{
-window.mvPS=new Set(inv.filter((r)=>r.ps).map((r)=>r.store));
 const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...mv.metrics(rows) }];
@@ -1062,9 +1060,22 @@ return out;
 }
 });
 
+dash.calc('pstree', {
+inputs: ['inv', 'psu'], title: 'Perfect Store',
+description: '-',
+fn: (inv, psu)=>{
+const P=dash.params(), A=mv.filter(inv, P).filter((r)=>r.ps).concat(mv.filter(psu, P, ['date', 'cat', 'ptype', 'sku']).map((r)=>({ ...r, g: 1 })));
+const LV=['zone', 'supervisor', 'distributor', 'salesrep'], f=(rs)=>({ ...mv.metrics(rs.filter((r)=>!r.g)), psn: rs.filter((r)=>r.g).length });
+const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...f(A) }];
+const walk=(rs, l, p)=>{ if (l >= LV.length) return; for (const [n, s] of d3.group(rs, (r)=>r[LV[l]])) { const k=p ? p + ' › ' + n : n; out.push({ key: k, name: n, level: l + 1, parent: p, ...f(s) }); walk(s, l + 1, k); } };
+walk(A, 0, '');
+return out;
+}
+});
+
 dash.calc('zsku', {
-inputs: ['inv'], title: 'Zone → SS → NPP → NVBH theo nhóm hàng',
-description: 'Cây Zone theo nhóm hàng.',
+inputs: ['inv'], title: 'Zone → SS → NP',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
@@ -1083,8 +1094,8 @@ return out;
 });
 
 dash.calc('skuperf', {
-inputs: ['inv'], title: 'Performance theo SKU',
-description: 'Mỗi SKU: Gross.VNĐ T11,',
+inputs: ['inv'], title: 'Performance th',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params(), ['sku']);
 const total=d3.sum(rows, (r)=>r.value);
@@ -1099,7 +1110,7 @@ return out;
 
 dash.calc('skus', {
 inputs: ['inv'], title: 'Theo SKU',
-description: 'Gross.VNĐ, chai, EC mua',
+description: '-',
 fn: (inv)=>{
 const rows=mv.filter(inv, dash.params());
 const total=d3.sum(rows, (r)=>r.value);
@@ -1128,6 +1139,7 @@ const LVNAME=['', 'Zone', 'NPP', 'NVBH'];
 const openSets={ ov: new Set(), zone: new Set(), sku: new Set(), zsku: new Set(), stock: new Set(), stockreg: new Set(), stockall: new Set(), stockfe: new Set(), stockfo: new Set(), focus: new Set() };
 const LVN={ stockall: ['', 'Zone', 'NPP'], stockfe: ['', 'Zone', 'NPP'], stockfo: ['', 'Zone', 'NPP'], focus: ['', 'Zone', 'SS', 'NPP', 'NVBH'] }; LVN.zone = LVN.sku = LVN.zsku = LVN.focus, FILT = {};
 const BODY={ ov: 'matrix-body', zone: 'zone-body', sku: 'skutree-body', zsku: 'zsku-body', stock: 'stock-body', stockreg: 'stockreg-body', stockall: 'sa-body', stockfe: 'sa-body-fe', stockfo: 'sa-body-fo', focus: 'focus-body' };
+{ const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); g.children[0].after(el('th', 'gb', 'PS')); h.children[0].after(el('th', 'gb', 'Số PS')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
 document.querySelectorAll('#sa-npp').forEach((t)=>{
 let prev=t;
 for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]) {
@@ -1710,9 +1722,9 @@ let h0=(location.hash||'').replace('#p-', ''); try { if (!h0&&!localStorage.mvTo
 showPage(h0); tgSync();
 
 const treeRows=(id)=>{ const d=dash.data(id); return d.status==='ok' ? d.data : null; };
-const SRCOF={ ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', stockfe: 'satree_fe', stockfo: 'satree_fo', focus: 'focustree' };
-const MAXL={ ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2, stockfe: 2, stockfo: 2, focus: 4 };
-const FLAT=window.mvFlat = window.mvFlat||{}, LVOK = { ov: 1, zone: 1, sku: 1, zsku: 1, stockreg: 1, stockall: 1, stockfe: 1, stockfo: 1, focus: 1 };
+const SRCOF={ ov: 'matrix', zone: 'tree', sku: 'tree', zsku: 'zsku', stock: 'stocktree', stockreg: 'stockreg', stockall: 'satree', stockfe: 'satree_fe', stockfo: 'satree_fo', focus: 'focustree', ps: 'pstree' };
+const MAXL={ ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2, stockfe: 2, stockfo: 2, focus: 4, ps: 4 };
+const FLAT=window.mvFlat = window.mvFlat||{}, LVOK = { ov: 1, zone: 1, sku: 1, zsku: 1, stockreg: 1, stockall: 1, stockfe: 1, stockfo: 1, focus: 1, ps: 1 };
 const lvNames=(page)=>(page==='ov' ? LVNAME : LVN[page]||LVNAME);
 const lvPage=(n)=>{ const g=n.closest('.drill'), d = g&&g.querySelector('[data-drill]'); return d ? d.dataset.open : ''; };
 dash.draw('lvl-ctl', (box)=>{ const p=lvPage(box), M = MAXL[p]||0, f = FLAT[p]||0; if (!LVOK[p]||M < 2) { box.replaceChildren(); return; }
@@ -1741,7 +1753,6 @@ tdv(x.rev12, 'gb'), tdv(x.rev12_new, 'sub'), tdv(x.rev12_ret, 'sub'),
 tdv(x.revenue, 'gb'), tdv(x.rev_first, 'sub'), tdv(x.rev_rep, 'sub'),
 td(nf0.format(x.st11), 'gb'), td(nf0.format(x.new12)), td(nf0.format(x.ret12)),
 td(nf0.format(x.st12)), td(nf0.format(x.stores)), td(nf0.format(x.rep2x)), td(pct(x.rep_rate), judgeT(x.rep_rate, t.rep_rate)),
-...['st11', 'new12', 'ret12', 'st12', 'stores', 'rep2x'].map((k, i)=>td(nf0.format(x['ps_' + k]||0), i ? '' : 'gb')), td(pct(x.ps_rep_rate||0)),
 td(nf1.format(x.drop), 'gb ' + judgeT(x.drop, t.drop)), tdv(x.vpo),
 ...TYPES.map(([, k], i)=>td(x['drop_' + k] ? nf1.format(x['drop_' + k]) : '–', (i ? '' : 'gb ') + (x['drop_' + k] ? judgeT(x['drop_' + k], t['drop_' + k]) : 'zero')))
 ];
@@ -1803,8 +1814,10 @@ const tr=el('tr'); tr.dataset.key = encodeURIComponent('Tổng');
 tr.append(td(T('Tổng')), ...cols(t, t).map((c)=>{ c.classList.remove('hi', 'lo'); return c; }));
 tf.replaceChildren(tr);
 };
-{ const E=[...document.querySelector('[data-draw=zone-body]').parentNode.querySelectorAll('tr.c th')].slice(8, 15); let a=E[6]; for (const e of E) { const c=e.cloneNode(1); c.dataset.field='ps_' + e.dataset.field; a.after(c); a=c; } }
-dash.draw('zone-body', (tb)=>drawTree(tb, 'zone', ZCOLS, 28));
+dash.draw('zone-body', (tb)=>drawTree(tb, 'zone', ZCOLS, 21));
+const PCOLS=(x, t)=>[td(nf0.format(x.psn||0), 'gb'), ...ZCOLS(x, t)];
+dash.draw('ps-body', (tb)=>drawTree(tb, 'ps', PCOLS, 22, 'pstree'));
+dash.draw('ps-foot', (tf)=>drawFoot(tf, PCOLS, 'pstree'));
 dash.draw('zone-foot', (tf)=>drawFoot(tf, ZCOLS));
 dash.draw('skutree-body', (tb)=>drawTree(tb, 'sku', SCOLS, 10));
 const ZM=[['nr', 'Gross.VNĐ'], ['ec', 'EC'], ['drop', 'Drop'], ['rep', '% ML']];
