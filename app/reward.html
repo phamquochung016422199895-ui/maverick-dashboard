@@ -3,6 +3,9 @@
 <title>Trả thưởng SR, SS</title>
 <style>
 :root{--g:#014fa1;--g2:#c8e67a;--gl:#e8f1fb;--gx:#f3f8fd;--k:#014fa1;--ln:#cfe0f3;--mu:#5a6b80;--ok:#1f8a4c;--no:#c8372d;--bl:#1E88E5}
+.mxbar{display:flex;justify-content:flex-end;margin:0 0 4px}.mxb{font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border-radius:7px;border:1px solid #014fa1;background:#fff;color:#014fa1;cursor:pointer}.mxb:hover{background:#014fa1;color:#fff}
+.mxf{position:fixed!important;inset:0!important;z-index:9999!important;border-radius:0!important;background:#fff!important;overflow:auto!important;margin:0!important;padding:8px!important}
+.mxw:fullscreen{background:#fff;overflow:auto;padding:8px}.mxf .tw,.mxw:fullscreen .tw{max-height:calc(100vh - 52px)}
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1f1f;background:#fff}
 .w{padding:10px 12px 30px;max-width:1500px;margin:0 auto}
 h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:0 0 8px}
@@ -234,4 +237,13 @@ else { const R = ecRows(); SH = [{ name: 'Chi tiet CH', title: 'Chi tiết cửa
 const b = xlBook(SH, TH), f = (id === 'fp' ? 'Tra_thuong_SR_SS' : 'Chi_tiet_CH_tinh_thuong') + '.xlsx';
 if (window.parent && parent !== window && parent.mvSave) await parent.mvSave(b, f); else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
 };
-</script></body></html>
+</script><script>(()=>{const L=(b,on)=>b.textContent=on?'✕ Thu nhỏ':'⛶ Phóng to';
+function add(){document.querySelectorAll('.tw,.card').forEach(el=>{if(el.dataset.mx)return;if(el.classList.contains('card')&&!el.querySelector('table'))return;el.dataset.mx=1;
+let box=el;if(el.classList.contains('tw')){box=document.createElement('div');el.before(box);box.append(el)}
+box.classList.add('mxw');const bar=document.createElement('div');bar.className='mxbar';const b=document.createElement('button');b.type='button';b.className='mxb';L(b,0);bar.append(b);box.prepend(bar);
+b.onclick=()=>{const on=document.fullscreenElement===box||box.classList.contains('mxf');
+if(on){if(document.fullscreenElement)document.exitFullscreen();box.classList.remove('mxf');L(b,0);return}
+if(box.requestFullscreen&&document.fullscreenEnabled)box.requestFullscreen().then(()=>L(b,1)).catch(()=>{box.classList.add('mxf');L(b,1)});else{box.classList.add('mxf');L(b,1)}}})}
+document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.mxw').forEach(x=>L(x.querySelector('.mxb'),document.fullscreenElement===x||x.classList.contains('mxf'))));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mxf').forEach(x=>{x.classList.remove('mxf');L(x.querySelector('.mxb'),0)})});
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})()</script></body></html>
