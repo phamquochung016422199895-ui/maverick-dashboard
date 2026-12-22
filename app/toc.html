@@ -51,7 +51,7 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
     <h2>Cách dùng nhanh</h2>
     <ol class="steps">
       <li><b>Lọc khu vực của mình</b>Ở thanh BỘ LỌC trên cùng, chọn Miền, Zone, Giám sát (SS) hoặc NPP. Mọi tab tự lọc theo.</li>
-      <li><b>Chọn nhóm, rồi chọn tab</b>Bấm PERFORMANCE, FOCUS T12 hoặc TỒN KHO, sau đó chọn tab ở hàng dưới.</li>
+      <li><b>Chọn nhóm, rồi chọn tab</b>Bấm MAVERICK, FOCUS T12, TỒN KHO, TRẢ THƯỞNG SR hoặc CATEGORY, sau đó chọn tab ở hàng dưới.</li>
       <li><b>Mở chi tiết trong bảng</b>Bấm ▸ để mở Zone → SS → NPP → NVBH. Bấm tiêu đề cột để sắp xếp.</li>
       <li><b>Tải và xem to</b>Mỗi bảng có nút Tải Excel và Phóng to. File gốc nằm ở nút ⤓ Tải data raw góc trên.</li>
     </ol>
@@ -64,7 +64,7 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
       <button data-go="focus" style="--c:var(--red)"><span>Gửi danh sách KH cần bán cho NVBH (ảnh)</span><em>Hoạt động Focus T12</em></button>
       <button data-go="sachet" style="--c:var(--red)"><span>Theo dõi dầu gội dây, Top 1000 cửa hàng</span><em>Dầu gội dây T12</em></button>
       <button data-go="overview"><span>Nắm nhanh doanh số Maverick, EC, drop size</span><em>Tổng quan</em></button>
-      <button data-go="zone"><span>So sánh T12 với T11, tìm NVBH đang tụt</span><em>Performance theo Zone</em></button>
+      <button data-go="zone"><span>So sánh T12 với T11, tìm NVBH đang tụt</span><em>Maverick › Theo Zone</em></button>
       <button data-go="stockall" style="--c:var(--blue)"><span>Xem NPP sắp hết hàng, cần nhập bao nhiêu</span><em>Tồn kho NPP</em></button>
       <button data-go="dc" style="--c:var(--blue)"><span>Kiểm tra DC còn hàng, hàng CO, phân bổ NPP</span><em>Tồn kho DC</em></button>
       <button data-go="reward" style="--c:#b8892f"><span>Xem SR, SS nào được thưởng bao nhiêu, SĐT trả thưởng</span><em>Trả thưởng SR, SS</em></button>
@@ -77,14 +77,11 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
   </section>
 
   <section class="grp" style="--c:var(--ink)">
-    <div class="gh"><h2>Performance</h2><small>Doanh số Maverick (X-Men for Boss) T11–T12</small></div>
+    <div class="gh"><h2>Maverick</h2><small>Doanh số Maverick (X-Men for Boss) T11–T12</small></div>
     <div class="cards">
       <article class="card"><h3>Tổng quan</h3><p><b>Xem:</b> Gross.VNĐ, EC mua, drop size, VPO, % mua lại. Bảng hiệu quả Zone → NPP → NVBH, doanh số theo ngày, mua lại, chi tiết từng EC và theo SKU.</p><p class="use">Dùng khi cần nắm nhanh tình hình mỗi sáng.</p><button data-go="overview">Mở tab →</button></article>
-      <article class="card"><h3>Performance theo Zone</h3><p><b>Xem:</b> T12 so với T11, EC mới và EC mua lại theo Zone → SS → NPP → NVBH, cùng bảng Zone theo nhóm hàng.</p><p class="use">Dùng khi cần tìm NVBH, NPP đang tụt so với tháng trước.</p><button data-go="zone">Mở tab →</button></article>
-      <article class="card"><h3>Performance theo SKU</h3><p><b>Xem:</b> doanh số, EC của từng SKU Maverick, mở theo Zone → NPP → NVBH.</p><p class="use">Dùng khi cần xem SKU nào bán chậm, ở đâu.</p><button data-go="sku">Mở tab →</button></article>
-      <article class="card"><h3>Category cho Trade<span class="new">NEW</span></h3><p><b>Xem:</b> trang điều hành cho Trade: dự kiến đạt mục tiêu, 8 chỉ số chính, bảng ngành hàng, miền và Zone, khuyến mãi, cửa hàng, NPP chậm mục tiêu, SKU tồn thấp. Các mục sau mở từng cấp theo sản phẩm, vùng, cửa hàng (PS và ngoài PS), khuyến mãi, tồn kho.</p><p class="use">Dùng khi review category, chỉnh khuyến mãi hoặc lên kế hoạch hàng CO.</p><button data-go="trade">Mở tab →</button></article>
-      <article class="card"><h3>Cơ hội tăng trưởng<span class="new">NEW</span></h3><p><b>Xem:</b> báo cáo cơ hội Male GT: độ phủ EC, khoảng trống ngành hàng theo Zone → SS → NPP, lịch sử T6–T12, SKU/size tiềm năng từng khu vực, thị trường và đối thủ.</p><p class="use">Dùng khi lên kế hoạch tháng tới, chọn khu vực và SKU cần đẩy.</p><button data-go="opp">Mở tab →</button></article>
-      <article class="card"><h3>Nielsen thị trường<span class="new">NEW</span></h3><p><b>Xem:</b> thị phần và quy mô ngành nam theo quý, bảng nhãn, thị phần theo vùng GT, phân khúc dây/chai và size, biến thể, khoảng trống và việc nên làm từ số Nielsen.</p><p class="use">Dùng khi cần biết X-Men đang thắng hay thua đối thủ ở vùng, phân khúc nào.</p><button data-go="nielsen">Mở tab →</button></article>
+      <article class="card"><h3>Theo Zone</h3><p><b>Xem:</b> T12 so với T11, EC mới và EC mua lại theo Zone → SS → NPP → NVBH, cùng bảng Zone theo nhóm hàng.</p><p class="use">Dùng khi cần tìm NVBH, NPP đang tụt so với tháng trước.</p><button data-go="zone">Mở tab →</button></article>
+      <article class="card"><h3>Theo SKU</h3><p><b>Xem:</b> doanh số, EC của từng SKU Maverick, mở theo Zone → NPP → NVBH.</p><p class="use">Dùng khi cần xem SKU nào bán chậm, ở đâu.</p><button data-go="sku">Mở tab →</button></article>
     </div>
   </section>
 
@@ -107,9 +104,18 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
   </section>
 
   <section class="grp" style="--c:#b8892f">
-    <div class="gh"><h2>🏆 Trả thưởng</h2><small>Thưởng SR, SS, Zone</small></div>
+    <div class="gh"><h2>🏆 Trả thưởng SR</h2><small>Thưởng SR, SS, Zone</small></div>
     <div class="cards">
       <article class="card"><h3>Trả thưởng SR, SS<span class="new">NEW</span></h3><p><b>Xem:</b> bục vinh quang Zone, SS, SR; tiền thưởng từng SR, SS (Zone, NPP, SĐT, banker min, thực đạt); chi tiết cửa hàng được tính thưởng. Có nút Tải Excel.</p><p class="use">Dùng khi chốt danh sách trả thưởng Maverick T11, dây sang chai.</p><button data-go="reward">Mở tab →</button></article>
+    </div>
+  </section>
+
+  <section class="grp" style="--c:#3c4f6b">
+    <div class="gh"><h2>Category</h2><small>Nielsen · Category cho Trade · Cơ hội tăng trưởng</small></div>
+    <div class="cards">
+      <article class="card"><h3>Nielsen thị trường<span class="new">NEW</span></h3><p><b>Xem:</b> thị phần và quy mô ngành nam theo quý, bảng nhãn, thị phần theo vùng GT, phân khúc dây/chai và size, biến thể, khoảng trống và việc nên làm từ số Nielsen.</p><p class="use">Dùng khi cần biết X-Men đang thắng hay thua đối thủ ở vùng, phân khúc nào.</p><button data-go="nielsen">Mở tab →</button></article>
+      <article class="card"><h3>Category cho Trade<span class="new">NEW</span></h3><p><b>Xem:</b> trang điều hành cho Trade: dự kiến đạt mục tiêu, 8 chỉ số chính, bảng ngành hàng, miền và Zone, khuyến mãi, cửa hàng, NPP chậm mục tiêu, SKU tồn thấp. Các mục sau mở từng cấp theo sản phẩm, vùng, cửa hàng (PS và ngoài PS), khuyến mãi, tồn kho.</p><p class="use">Dùng khi review category, chỉnh khuyến mãi hoặc lên kế hoạch hàng CO.</p><button data-go="trade">Mở tab →</button></article>
+      <article class="card"><h3>Cơ hội tăng trưởng<span class="new">NEW</span></h3><p><b>Xem:</b> báo cáo cơ hội Male GT: độ phủ EC, khoảng trống ngành hàng theo Zone → SS → NPP, lịch sử T6–T12, SKU/size tiềm năng từng khu vực, thị trường và đối thủ.</p><p class="use">Dùng khi lên kế hoạch tháng tới, chọn khu vực và SKU cần đẩy.</p><button data-go="opp">Mở tab →</button></article>
     </div>
   </section>
 
