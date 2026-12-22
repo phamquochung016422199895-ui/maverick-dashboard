@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261222160437">
+<meta name="mv-version" content="20261222160734">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1705,7 +1705,7 @@ const go=(i)=>i&&E ? (f.srcdoc = JSON.parse(E.textContent)) : i < U.length&&fetc
 go(location.protocol==='https:'&&!/github|raw\./.test(location.host) ? 0 : 1);
 };
 const GH='https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
-const scLoad=()=>ifLoad('sc-if', ['/_blob/f688a886e3559b3aec57d51e2a88345d', GH + 'sachet/index.html'], ()=>scPost());
+const scLoad=()=>ifLoad('sc-if', ['/_blob/7e89876216ab873b1123d209858973fa', GH + 'sachet/index.html'], ()=>scPost());
 const scPost=()=>{
 const d=dash.data('focus'); if (d.status!=='ok') return;
 const p=params(), on = ['region', 'zone', 'ss', 'npp'].some((k)=>(p[k]||[]).length);
@@ -1730,9 +1730,9 @@ if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/1e2e43d5e55b582b5817c8c537b078e5', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
 if (name==='stockall') ifLoad('rs-if', ['/_blob/069135b6975275489b037e0bb37fde51', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
-if (name==='reward') ifLoad('rw-if', ['/_blob/434f84772d123cfbe0092bbcc3e3866e', GH + 'app/reward.html'], ()=>scPost());
+if (name==='reward') ifLoad('rw-if', ['/_blob/120bf11373469299d88581fa3842eea2', GH + 'app/reward.html'], ()=>scPost());
 if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/64ce172bc9821ae34438e29331e64bcc', GH + 'app/trade.html']);
-if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/5a35bc86b03009997ed6a55a4765f62d', GH + 'review/index.html']);
+if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/e01b9a2be2aee82ccf0b4dcb4f3c3784', GH + 'review/index.html']);
 if (!lk&&name==='opp') ifLoad('op-if', ['/_blob/84f24ca3e84205951ebc97107089bbdf', GH + 'app/opp.html']);
 if (!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/f989dce81f558806ad6ae1c9a91f3d54', GH + 'nielsen/index.html']);
 if (name==='toc') ifLoad('tc-if', ['/_blob/dc60cf8dac40545b62c3783ffa753d3f', GH + 'app/toc.html']);

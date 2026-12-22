@@ -10,13 +10,13 @@
    PICTURE: two stacked-column charts by store slab and a run-rate strip
    COLOUR and TYPE: app tokens (#faf9f7 ground, gold #c9a55c), coloured column-group bands like the NPP stock tables, system sans
    LAYOUT: filter cards, KPI row, run-rate panel, monthly panel, slab panels, Zone/SS/NPP panel */
-:root{--bg:#faf9f7;--fg:#1f1e1c;--mut:#6b6862;--panel:#f2f0ec;--line:#e2dfd8;--gold:#c9a55c;--th:color-mix(in srgb,#c9a55c 13%,#faf9f7);--thg:color-mix(in srgb,#c9a55c 24%,#faf9f7);--ok:#2f8a55;--bad:#c8372d;--zero:color-mix(in srgb,#c8372d 11%,#faf9f7)}
+:root{--bg:#f6f9fd;--fg:#14233a;--mut:#5a6b80;--panel:#eaf2fb;--line:#d5e2f0;--gold:#014fa1;--acc:#96c61c;--th:#dbe8f6;--thg:#c4daf1;--ok:#2f8a55;--bad:#c8372d;--zero:color-mix(in srgb,#c8372d 11%,#faf9f7)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .wrap{display:flex;flex-direction:column;gap:16px;padding:12px}
 .ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.ttl h1{margin:0;font-size:18px;font-weight:700}
+.ttl h1{margin:0;font-size:18px;font-weight:700;color:#014fa1}
 .chip{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff}
 .flt{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
 .fc{position:relative;display:flex;flex-direction:column;min-width:150px;flex:1 1 150px;max-width:260px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 30px 5px 9px}
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-app
 .kpi-v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi-c{font-size:12px;color:var(--mut)}
 .up{color:var(--ok);font-weight:600}.dn{color:var(--bad);font-weight:600}
-.vis{border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vis{border:1px solid var(--line);border-top:3px solid #014fa1;border-radius:8px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px}
 .vis-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .vis-h h2{margin:0;font-size:15px;font-weight:600;margin-right:4px}
 .bar-r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -40,7 +40,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-app
 .seg{display:inline-flex}
 .seg button{border-radius:0;margin-left:-1px}
 .seg button:first-child{border-radius:5px 0 0 5px;margin-left:0}.seg button:last-child{border-radius:0 5px 5px 0}
-.seg button.on{background:#18181b;color:#fff;border-color:#18181b}
+.seg button.on{background:#014fa1;color:#fff;border-color:#014fa1}
 button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .vis.fs{position:fixed;inset:0;z-index:50;border-radius:0;overflow:auto}
 .vis.fs .tw{max-height:none}
@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .mt th,.mt td{padding:5px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 .mt thead{position:sticky;top:0;z-index:3}
 .mt thead th{background:var(--th);font-weight:600;line-height:1.25;vertical-align:bottom;white-space:normal}
-.mt thead tr:last-child th{border-bottom:2px solid var(--gold)}
+.mt thead tr:last-child th{border-bottom:2px solid var(--acc)}
 .mt thead tr.g th{font-size:11.5px;text-align:center;color:#fff;font-weight:700;letter-spacing:.02em;border-bottom:0;border-left:1px solid rgba(255,255,255,.5)}
 .mt th:first-child,.mt td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:120px;max-width:260px;white-space:normal;box-shadow:1px 0 0 var(--line)}
 .mt thead th:first-child{background:var(--th);z-index:4}
@@ -61,8 +61,8 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .mt tfoot{position:sticky;bottom:0;z-index:3}
 .mt tfoot td{background:color-mix(in srgb,var(--gold) 10%,var(--panel));font-weight:700;border-top:2px solid var(--mut);border-bottom:0}
 .mt tfoot td:first-child{z-index:4}
-.mt tr.lz td{background:color-mix(in srgb,var(--gold) 16%,#fff);font-weight:700}
-.mt tr.ls td{background:color-mix(in srgb,var(--gold) 7%,#fff);font-weight:600}
+.mt tr.lz td{background:#d6e6f7;font-weight:700}
+.mt tr.ls td{background:#eef5fc;font-weight:600}
 .mt tr.lz td:first-child,.mt tr.ls td:first-child{z-index:2}
 .mt td.zero{background:var(--zero)!important;color:var(--bad)}
 .tg{display:inline-grid;place-items:center;width:15px;height:15px;margin-right:6px;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:8px;color:var(--mut);cursor:pointer;vertical-align:1px;padding:0}
@@ -81,12 +81,12 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .rr .bar{height:26px;border-radius:4px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;white-space:nowrap;font-size:12.5px}
 .rr .bar span{margin-left:auto;padding-left:10px;font-weight:600}
 .dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.dl{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #d9d2c3;border-top:4px solid #c9a55c;border-radius:8px;background:#fff;color:var(--fg);text-decoration:none}
-.dl:hover{border-color:#c9a55c;background:color-mix(in srgb,#c9a55c 7%,#fff)}
+.dl{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #d5e2f0;border-top:4px solid #014fa1;border-radius:8px;background:#fff;color:var(--fg);text-decoration:none}
+.dl:hover{border-color:#014fa1;background:color-mix(in srgb,#014fa1 6%,#fff)}
 .dl b{font-size:13.5px;color:#1f6fb2}.dl span{font-size:12px;color:var(--mut)}.dl i{font-style:normal;font-size:11px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
 .ch2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bx{border:1px solid #d9d2c3;border-radius:8px;padding:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.bx{border:1px solid #d5e2f0;border-radius:8px;padding:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .bx.gv{border-top:4px solid #1f6fb2}.bx.ec{border-top:4px solid #2a9d8f}
 .bx.gv h2{color:#1f6fb2}.bx.ec h2{color:#1d7a6f}
 .fig{position:relative;height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -104,7 +104,7 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
-<div class="ttl"><h1>Dầu gội dây X-Men &amp; X-Men for Boss</h1><span class="chip" id="hd"></span><a class="chip" href="#p-dl" style="text-decoration:none;color:#1f6fb2;border-color:#c9a55c">⤓ Tải data raw</a><div class="seg" id="bt" hidden><button type="button" data-b="ALL" class="on">Tất cả</button><button type="button" data-b="XM">X-Men</button><button type="button" data-b="XMB">X-Men for Boss</button></div></div>
+<div class="ttl"><h1>Dầu gội dây X-Men &amp; X-Men for Boss</h1><span class="chip" id="hd"></span><a class="chip" href="#p-dl" style="text-decoration:none;color:#014fa1;border-color:#014fa1">⤓ Tải data raw</a><div class="seg" id="bt" hidden><button type="button" data-b="ALL" class="on">Tất cả</button><button type="button" data-b="XM">X-Men</button><button type="button" data-b="XMB">X-Men for Boss</button></div></div>
 <div class="flt">
 <label class="fc"><span>Nhãn</span><select id="fb"><option value="ALL">Tất cả</option><option value="XM">X-Men</option><option value="XMB">X-Men for Boss</option></select></label>
 <label class="fc"><span>Zone</span><select id="fz"></select></label>
