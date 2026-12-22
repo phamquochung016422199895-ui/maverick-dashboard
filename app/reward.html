@@ -237,13 +237,13 @@ else { const R = ecRows(); SH = [{ name: 'Chi tiet CH', title: 'Chi tiết cửa
 const b = xlBook(SH, TH), f = (id === 'fp' ? 'Tra_thuong_SR_SS' : 'Chi_tiet_CH_tinh_thuong') + '.xlsx';
 if (window.parent && parent !== window && parent.mvSave) await parent.mvSave(b, f); else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
 };
-</script><script>(()=>{const L=(b,on)=>b.textContent=on?'✕ Thu nhỏ':'⛶ Phóng to';
+</script><script>(()=>{const P=v=>{try{parent!==window&&parent.postMessage({mvfs:v},'*')}catch(e){}};const L=(b,on)=>b.textContent=on?'✕ Thu nhỏ':'⛶ Phóng to';
 function add(){document.querySelectorAll('.tw,.card').forEach(el=>{if(el.dataset.mx)return;if(el.classList.contains('card')&&!el.querySelector('table'))return;el.dataset.mx=1;
 let box=el;if(el.classList.contains('tw')){box=document.createElement('div');el.before(box);box.append(el)}
 box.classList.add('mxw');const bar=document.createElement('div');bar.className='mxbar';const b=document.createElement('button');b.type='button';b.className='mxb';L(b,0);bar.append(b);box.prepend(bar);
 b.onclick=()=>{const on=document.fullscreenElement===box||box.classList.contains('mxf');
-if(on){if(document.fullscreenElement)document.exitFullscreen();box.classList.remove('mxf');L(b,0);return}
+if(on){if(document.fullscreenElement)document.exitFullscreen();box.classList.remove('mxf');L(b,0);P(0);return}P(1);
 if(box.requestFullscreen&&document.fullscreenEnabled)box.requestFullscreen().then(()=>L(b,1)).catch(()=>{box.classList.add('mxf');L(b,1)});else{box.classList.add('mxf');L(b,1)}}})}
-document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.mxw').forEach(x=>L(x.querySelector('.mxb'),document.fullscreenElement===x||x.classList.contains('mxf'))));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mxf').forEach(x=>{x.classList.remove('mxf');L(x.querySelector('.mxb'),0)})});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!document.querySelector('.mxf'))P(0)});document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.mxw').forEach(x=>L(x.querySelector('.mxb'),document.fullscreenElement===x||x.classList.contains('mxf'))));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mxf').forEach(x=>{x.classList.remove('mxf');L(x.querySelector('.mxb'),0);P(0)})});
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})()</script></body></html>
