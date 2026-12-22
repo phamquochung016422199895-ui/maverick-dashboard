@@ -44,6 +44,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-app
 button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 .vis.fs{position:fixed;inset:0;z-index:50;border-radius:0;overflow:auto}
 .vis.fs .tw{max-height:none}
+.bx.fs{position:fixed;inset:0;z-index:60;border-radius:0;overflow:auto;padding:14px}
+.bx.fs .tw{max-height:none}
 .tw{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .tw.short{max-height:none}
 .mt{border-collapse:separate;border-spacing:0;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -120,8 +122,8 @@ button:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}
 <div class="bx ec"><div class="vis-h" style="margin-bottom:4px"><h2 id="h2"></h2></div><div class="fig" id="c2"><svg></svg><div class="tip"></div></div></div>
 </div>
 <div class="grid2">
-<div class="bx gv"><div class="vis-h" style="margin-bottom:6px"><h2 id="h1b"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t1"></table></div></div>
-<div class="bx ec"><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
+<div class="bx gv"><div class="vis-h" style="margin-bottom:6px"><h2 id="h1b"></h2><div class="bar-r"><button class="btn xl" data-t="t1" data-n="Slab_GrossVND" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div><div class="tw short"><table class="mt" id="t1"></table></div></div>
+<div class="bx ec"><div class="vis-h" style="margin-bottom:6px"><h2 id="h2b"></h2><div class="bar-r"><button class="btn xl" data-t="t2" data-n="Slab_EC" type="button">⤓ <span class="lb">Tải Excel</span></button><button class="btn mx" type="button">⛶ <span class="lb">Phóng to</span></button></div></div><div class="tw short"><table class="mt" id="t2"></table></div></div>
 </div></section>
 
 <section class="vis" id="p-r"><div class="vis-h"><h2>Performance theo Zone / slab</h2>
@@ -397,9 +399,9 @@ document.getElementById('rseg').addEventListener('click',e=>{const t=e.target.cl
 function setDepth(d){depth=Math.max(0,Math.min(2,d));open.clear();for(const u of U){if(depth>=1)open.add('z|'+u[0]);if(depth>=2)open.add('s|'+u[0]+'|'+u[1])}}
 document.querySelector('#p-n .seg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=+t.dataset.d;setDepth(d===9?2:depth+d);render()});
 document.getElementById('tn').addEventListener('click',e=>{const t=e.target.closest('button.tg');if(!t)return;const k=t.dataset.k;open.has(k)?open.delete(k):open.add(k);render()});
-document.addEventListener('click',e=>{const m=e.target.closest('.mx');if(m){const v=m.closest('.vis');const on=v.classList.toggle('fs');m.innerHTML=on?'✕ <span class="lb">Thu nhỏ</span>':'⛶ <span class="lb">Phóng to</span>';for(const k in draws)draws[k]();return}
+document.addEventListener('click',e=>{const m=e.target.closest('.mx');if(m){const v=m.closest('.bx,.vis');const on=v.classList.toggle('fs');m.innerHTML=on?'✕ <span class="lb">Thu nhỏ</span>':'⛶ <span class="lb">Phóng to</span>';if(EMB)try{parent.postMessage({mvfs:document.querySelector('.fs')?1:0},'*')}catch(_){}for(const k in draws)draws[k]();return}
  const x=e.target.closest('.xl');if(x)xlExport(x.dataset.t,x.dataset.n)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vis.fs .mx').forEach(b=>b.click())});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')[...document.querySelectorAll('.fs')].reverse().map(x=>x.querySelector('.mx')).forEach(b=>b.click())});
 fb.onchange=render;fz.onchange=()=>{fs.value='';fn.value='';sync();render()};fs.onchange=()=>{fn.value='';sync();render()};fn.onchange=render;
 if(EMB){document.querySelector('.flt').hidden=true;const bt=document.getElementById('bt');
  bt.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;fb.value=t.dataset.b;bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));render()});
