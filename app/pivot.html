@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tự tạo bảng</title>
 <style>
-:root{--bg:var(--color-bg,#faf9f7);--fg:var(--color-fg,#17171a);--mut:var(--color-fg-muted,#6b6862);--line:var(--color-border-line,#e2dfd8);--card:#fff;--gold:#c9a55c;--navy:#18181b;--sel:#1f6fb2;font-family:var(--font-anthropic-sans,system-ui,-apple-system,'Segoe UI',sans-serif)}
+:root{--bg:var(--color-bg,#faf9f7);--fg:var(--color-fg,#17171a);--mut:var(--color-fg-muted,#6b6862);--line:var(--color-border-line,#e2dfd8);--card:#fff;--gold:#1572d0;--navy:#014fa1;--sel:#1f6fb2;font-family:var(--font-anthropic-sans,system-ui,-apple-system,'Segoe UI',sans-serif)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--fg);font-size:13px;line-height:1.4}
 .wrap{display:flex;flex-direction:column;gap:12px;padding:2px 0 16px}
@@ -41,6 +41,7 @@ h2{margin:0 0 2px;font-size:17px}
 .btn:disabled{opacity:.5;cursor:default}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+.card.big{position:fixed;inset:0;z-index:99;border-radius:0;overflow:auto}.card:fullscreen{overflow:auto}.card.big .tw,.card:fullscreen .tw{max-height:calc(100vh - 90px)}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
 th{position:sticky;top:0;background:#f3efe6;font-weight:700;z-index:1;color:var(--fg)}
@@ -85,7 +86,7 @@ tbody tr:hover td{background:#fbf8f1}
   </div>
   <div class="card">
     <div class="pfb" id="pfb"></div>
-    <div class="bar"><div class="flt" id="flt"></div><div style="display:flex;gap:8px"><button class="btn" id="clr">Xoá bảng</button><button class="btn" id="raw">⤓ Tải data gốc</button><button class="btn pri" id="xl">⤓ Tải Excel</button></div></div>
+    <div class="bar"><div class="flt" id="flt"></div><div style="display:flex;gap:8px"><button class="btn" id="fs">⛶ Phóng to</button><button class="btn" id="clr">Xoá bảng</button><button class="btn" id="raw">⤓ Tải data gốc</button><button class="btn pri" id="xl">⤓ Tải Excel</button></div></div>
     <div class="tw" id="out"></div>
   </div>
 </div>
@@ -316,6 +317,9 @@ return zip([
     }
     await saveX(await xlBook(shs, ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']), 'Data_goc_' + DS[cur].file + '_' + stamp() + '.xlsx');
   });
+  { const fb = document.getElementById('fs'), cd = fb.closest('.card'), on = () => document.fullscreenElement || cd.classList.contains('big'), sy = () => { fb.textContent = on() ? '✕ Thu nhỏ' : '⛶ Phóng to'; };
+    document.addEventListener('fullscreenchange', sy);
+    fb.addEventListener('click', () => { if (on()) { if (document.fullscreenElement) document.exitFullscreen(); cd.classList.remove('big'); sy(); return; } if (cd.requestFullscreen && document.fullscreenEnabled) cd.requestFullscreen().catch(() => { cd.classList.add('big'); sy(); }); else { cd.classList.add('big'); sy(); } }); }
   document.getElementById('xl').addEventListener('click', async () => {
     const pv = window.__pv; if (!pv) return; const { b, V, vv, multi } = pv;
     const lab = (v) => vLab(v), head = [], rows = [];
