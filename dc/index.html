@@ -60,7 +60,7 @@ tr.tot td{font-weight:700;background:var(--th)}
 .code{font-weight:700;font-variant-numeric:tabular-nums;cursor:copy;border-bottom:1px dashed var(--mut)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:3px;margin:1px 2px;letter-spacing:.03em}
 .t-co{background:var(--cob);color:#fff}
-.t-pb{background:var(--pb);color:#fff;cursor:pointer}
+.t-pb{background:var(--pb);color:#fff;cursor:pointer}.pbh,.t-pb{display:none!important}
 .neg{color:var(--bad);font-weight:700}
 .pbar{display:inline-block;width:70px;height:8px;border-radius:4px;background:#eee;vertical-align:middle;margin-right:5px;overflow:hidden}
 .pbar b{display:block;height:100%;background:#2f8a55}
@@ -84,22 +84,22 @@ tr.tot td{font-weight:700;background:var(--th)}
     <div class="fl">Nhóm hàng <select id="cat"></select></div>
     <div class="fl">Mùi hương <select id="var"></select></div>
     <label class="tg"><input type="checkbox" id="onlyco"> Chỉ hàng CO</label>
-    <label class="tg"><input type="checkbox" id="onlypb"> Chỉ mã phân bổ</label>
+    <label class="tg pbh"><input type="checkbox" id="onlypb"> Chỉ mã phân bổ</label>
     <input type="search" id="q" placeholder="Tìm mã hoặc tên SP">
   </div>
   <div class="kpis">
     <div class="kpi"><div class="kpi-l">Mã có tồn GT</div><div class="kpi-v" id="k1"></div></div>
     <div class="kpi"><div class="kpi-l">Mã CO có tồn (ưu tiên đặt)</div><div class="kpi-v" id="k2"></div></div>
-    <div class="kpi"><div class="kpi-l">Mã đi theo phân bổ</div><div class="kpi-v" id="k3"></div></div>
-    <div class="kpi red"><div class="kpi-l">NPP × mã vượt phân bổ</div><div class="kpi-v" id="k4"></div></div>
+    <div class="kpi pbh"><div class="kpi-l">Mã đi theo phân bổ</div><div class="kpi-v" id="k3"></div></div>
+    <div class="kpi red pbh"><div class="kpi-l">NPP × mã vượt phân bổ</div><div class="kpi-v" id="k4"></div></div>
   </div>
   <section class="vis">
     <div class="vis-h"><h2>Tồn kho DC có thể lấy cho GT</h2>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="cp1">📋 Copy danh sách</button><button class="btn" id="xl1">⤓ Tải Excel</button></div></div>
-    <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm mã SP: copy mã, mã có phân bổ thì lọc luôn bảng phân bổ bên dưới. Bấm Nhãn / Nhóm hàng / Mùi hương để lọc theo, bấm lại để bỏ lọc</span></div>
+    <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span class="pbh"><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm mã SP: copy mã. Bấm Nhãn / Nhóm hàng / Mùi hương để lọc theo, bấm lại để bỏ lọc</span></div>
     <div class="tw"><table id="t1"></table></div>
   </section>
-  <section class="vis" id="sec-m">
+  <section class="vis pbh" id="sec-m">
     <div class="vis-h"><span class="badge">MALE</span><h2>Chi tiết phân bổ theo NPP (đã đi T11 + T12)</h2>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" data-xl="m">⤓ Tải Excel</button></div></div>
     <div class="skus" id="skus-m"></div>
@@ -107,7 +107,7 @@ tr.tot td{font-weight:700;background:var(--th)}
     <div class="tw"><table id="t-m"></table></div>
     <div class="note" id="pbnote"></div>
   </section>
-  <section class="vis" id="sec-f">
+  <section class="vis pbh" id="sec-f">
     <div class="vis-h"><span class="badge">FOOD</span><h2>Phân bổ hàng CO Food theo NPP (số thùng, T11 + T12)</h2>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" data-xl="f">⤓ Tải Excel</button></div></div>
     <div class="skus" id="skus-f"></div>
@@ -273,10 +273,10 @@ return zip([
     if (f) { const i = IT[f.dataset.c], k = f.dataset.f, v = k === 'br' ? i.brand : i[k]; if (st[k] === v) { st[k] = ''; if (k === 'br') st.cat = st.vr = ''; if (k === 'cat') st.vr = ''; } else { st[k] = v; st.biz = i.biz; if (k !== 'br') st.br = i.brand; if (k === 'vr') st.cat = i.cat; } draw(); toast(st[k] ? 'Đã lọc: ' + v : 'Đã bỏ lọc ' + v); return; }
     const c = e.target.closest('.code'); if (!c) return;
     copy(c.dataset.c, 'Đã copy mã ' + c.dataset.c);
-    if (c.closest('#t1') && alloc.some((r) => r.sku === c.dataset.c)) goPb(c.dataset.c);
+    if (0 && c.closest('#t1') && alloc.some((r) => r.sku === c.dataset.c)) goPb(c.dataset.c);
   });
   $('cp1').onclick = () => copy(['Mã SP\tTên sản phẩm\t' + dcs1.map((d) => DCV[d]).join('\t')].concat(rows1.map((r) => r.i.code + '\t' + r.i.name + '\t' + r.v.join('\t'))).join('\n'), 'Đã copy ' + rows1.length + ' mã');
-  $('xl1').onclick = () => csv('Ton_kho_DC_GT', [['Mã SP', 'Tên sản phẩm', 'DP Name', 'Ngành hàng', 'Nhãn', 'Nhóm hàng', 'Mùi hương', 'CO', 'Phân bổ', ...dcs1.map((d) => DCV[d] + ' tồn GT')]].concat(rows1.map((r) => [r.i.code, r.i.name, r.i.dp, r.i.biz, r.i.brand, r.i.cat, r.i.vr, r.i.co ? 'CO' : '', r.i.pb ? 'Phân bổ' : '', ...r.v])), 'Tồn kho DC cho kênh GT', rows1.map((r) => (r.i.co ? 5 : 0)));
+  $('xl1').onclick = () => csv('Ton_kho_DC_GT', [['Mã SP', 'Tên sản phẩm', 'DP Name', 'Ngành hàng', 'Nhãn', 'Nhóm hàng', 'Mùi hương', 'CO', ...dcs1.map((d) => DCV[d] + ' tồn GT')]].concat(rows1.map((r) => [r.i.code, r.i.name, r.i.dp, r.i.biz, r.i.brand, r.i.cat, r.i.vr, r.i.co ? 'CO' : '', ...r.v])), 'Tồn kho DC cho kênh GT', rows1.map((r) => (r.i.co ? 5 : 0)));
   document.querySelectorAll('[data-xl]').forEach((b) => { b.onclick = () => { const g = b.dataset.xl, F = g === 'f'; csv(F ? 'Phan_bo_CO_Food_NPP' : 'Phan_bo_Male_NPP', [['DC', 'Zone', 'Mã NPP', 'Nhà phân phối', 'Tỉnh', 'SS', 'Mã SP', 'Tên sản phẩm', ...(F ? ['Phân bổ T11', 'Phân bổ T12'] : []), 'Tổng phân bổ', 'Đã đi T11', 'Đã đi T12', 'Tổng đã đi', 'Còn lại', 'Vượt phân bổ']].concat(rows2[g].map((r) => [r.n.dc, r.n.zone, r.n.code, r.n.name, r.n.prov, r.n.ss, r.sku, r.sname, ...(F ? [r.a11, r.a12] : []), r.al, r.t11, r.t12, r.used, r.rem, r.rem < 0 ? 'Vượt' : ''])), F ? 'Phân bổ CO Food theo NPP' : 'Phân bổ Male theo NPP', rows2[g].map((r) => (r.rem < 0 ? 4 : 0))); }; });
   addEventListener('message', (e) => { const d = e.data; if (!d || typeof d !== 'object' || !('mvf' in d)) return; PF = Array.isArray(d.mvf) ? new Set(d.mvf.map((x) => String(x).trim())) : null; draw(); });
   draw();
