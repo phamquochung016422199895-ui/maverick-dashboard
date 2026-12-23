@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261223090104">
+<meta name="mv-version" content="20261223093426">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1718,8 +1718,8 @@ document.querySelectorAll('#scbr').forEach((l)=>l.addEventListener('change', (e)
 addEventListener('message', (e)=>{ const d=e.data; if (d&&d.mvready) scPost(); if (d&&d.mvgo) { showPage(d.mvgo); tgSync(); scrollTo(0, 0); } if (d&&('mvfs' in d||'mvbig' in d)) document.querySelectorAll('.mv iframe').forEach((f)=>{ if (f.contentWindow===e.source) f.classList.toggle('if-fs', !!(d.mvfs||d.mvbig)); }); });
 dash.draw('scf', ()=>{ scPost(); const g=document.getElementById('pv-if'); if (g&&g.contentWindow) g.contentWindow.postMessage({ mvp: 1 }, '*'); });
 const CATP=/^(trade|opp|nielsen|review)$/;
-const catOk=()=>{ if (window.mvCatOk) return 1; try { return localStorage.mvCat==='1'||!!localStorage.nlAuth||!!localStorage.opAuth; } catch (e) { return 0; } };
-const catGate=(name)=>{ let f=document.getElementById('mv-cl'); if (!f) { f=document.createElement('form'); f.id='mv-cl'; f.innerHTML='<b>🔒 CATEGORY</b><input name="u" placeholder="Tài khoản" autocomplete="username"><input name="p" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button>Đăng nhập</button><span></span>'; f.onsubmit=async (e)=>{ e.preventDefault(); const u=f.u.value.trim(), p=f.p.value; const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(u + ':' + p)))].map((b)=>b.toString(16).padStart(2, '0')).join(''); if (h!=='19c52d7671c8556593db2a23ddc495d243bab5285df1a1e71ee378d7c195065d') { f.querySelector('span').textContent='Sai tài khoản hoặc mật khẩu'; return; } window.mvCatOk=1; try { localStorage.mvCat='1'; localStorage.opAuth=localStorage.nlAuth=JSON.stringify([u, p]); } catch (x) {} showPage(mv.page); }; } document.getElementById(PAGES[name]).prepend(f); };
+const catOk=()=>{ if (window.mvCatOk) return 1; try { return localStorage.mvCat==='2'; } catch (e) { return 0; } };
+const catGate=(name)=>{ let f=document.getElementById('mv-cl'); if (!f) { f=document.createElement('form'); f.id='mv-cl'; f.innerHTML='<b>🔒 CATEGORY</b><input name="u" placeholder="Tài khoản" autocomplete="username"><input name="p" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button>Đăng nhập</button><span></span>'; f.onsubmit=async (e)=>{ e.preventDefault(); const u=f.u.value.trim(), p=f.p.value; const te=new TextEncoder(), k=await crypto.subtle.importKey('raw', te.encode(u.toLowerCase() + ':' + p), 'PBKDF2', false, ['deriveBits']); const h=[...new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('mv-cat-2312'), iterations: 250000 }, k, 256))].map((b)=>b.toString(16).padStart(2, '0')).join(''); if (h!=='676db81beed9dc16112007a8450366b2ce1c9167f028820f58e97a2a103e16c5') { f.querySelector('span').textContent='Sai tài khoản hoặc mật khẩu'; return; } window.mvCatOk=1; try { localStorage.mvCat='2'; localStorage.opAuth=localStorage.nlAuth=JSON.stringify(['Male', p]); } catch (x) {} showPage(mv.page); }; } document.getElementById(PAGES[name]).prepend(f); };
 const showPage=(name)=>{
 if (!PAGES[name]) name = 'overview';
 const lk=CATP.test(name)&&!catOk(); if (lk) catGate(name);
@@ -1731,10 +1731,10 @@ if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/c1df675c48fca20d6e0dd09aaa9dcfaa', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
 if (name==='stockall') ifLoad('rs-if', ['/_blob/75d1e8e7c172bec2169012b4baac6d92', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
 if (name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
-if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/bd9d2e1b3b67eec58508d03abcffe4d3', GH + 'app/trade.html']);
-if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/4a3304a9522d60fbb7408c901a71b2a1', GH + 'review/index.html']);
-if (!lk&&name==='opp') ifLoad('op-if', ['/_blob/67d2e7112df2ae87307d338926246cca', GH + 'app/opp.html']);
-if (!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/e4407ae42d535e07a5ba340831e4b08f', GH + 'nielsen/index.html']);
+if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/b351b8c70210479cbfdf1b2bc2dc19a6', GH + 'app/trade.html']);
+if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/113b49f1dc348b8ae65b0f5e8c95ad60', GH + 'review/index.html']);
+if (!lk&&name==='opp') ifLoad('op-if', ['/_blob/d3b1ba47a0572d43f038a11dfec6e594', GH + 'app/opp.html']);
+if (!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/e9c29d8ee07335f779f5820faa39cf42', GH + 'nielsen/index.html']);
 if (name==='toc') ifLoad('tc-if', ['/_blob/dc60cf8dac40545b62c3783ffa753d3f', GH + 'app/toc.html']);
 if (name==='pivot') ifLoad('pv-if', ['/_blob/101befae14311206c01d460daea4493b', GH + 'app/pivot.html']);
 const was=mv.page; mv.page = name;
