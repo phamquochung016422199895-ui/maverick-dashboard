@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261222174554">
+<meta name="mv-version" content="20261223022655">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1373,7 +1373,7 @@ const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
 e.textContent = t ? '🕒 ' + T('Dữ liệu cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] + ' ▾' : '';
 });
 {
-const UPD=[['Doanh số Maverick', 'inv', '14:45 22/12'], ['Focus T12 · One Page', 'focus', '14:45 22/12'], ['Dầu gội dây T12', '23:59 21/12', '14:45 22/12'], ['Tồn kho Maverick', 'stock', '14:45 22/12'], ['Tồn kho NPP', 'stockall', '11:40 22/12'], ['Tồn kho DC', 'File SA 22/12 · DC Daily 7', '11:40 22/12'], ['Data Raw tồn kho', 'Tồn 10:56 22/12 · DS 23:59 21/12', '14:45 22/12']];
+const UPD=[['Doanh số Maverick', 'inv', '14:45 22/12'], ['Focus T12 · One Page', 'focus', '14:45 22/12'], ['Dầu gội dây T12', '23:59 21/12', '14:45 22/12'], ['Tồn kho Maverick', 'stock', '14:45 22/12'], ['Tồn kho NPP', 'stockall', '11:40 22/12'], ['Tồn kho DC', 'File SA 23/12 · DC Daily 7', '09:30 23/12'], ['Data Raw tồn kho', 'Tồn 10:56 22/12 · DS 23:59 21/12', '14:45 22/12']];
 const hm=(k)=>{ const d=dash.data(k), m = d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>/cập nhật lúc/.test(x.label)) : null, t = m&&/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value); return t ? t[3] + ':' + t[4] + ' ' + t[2] + '/' + t[1] : '–'; };
 const b=document.getElementById('mv-upb'), pn = document.createElement('div');
 pn.className = 'mv-upd'; pn.hidden = true; document.body.append(pn);
@@ -1728,7 +1728,7 @@ document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at=nav.querySelecto
 for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s)=>{ s.hidden = id!==PAGES[name]; });
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
-if (name==='dc') ifLoad('dc-if', ['/_blob/1e2e43d5e55b582b5817c8c537b078e5', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
+if (name==='dc') ifLoad('dc-if', ['/_blob/5e7b9ff0d9b648a2df9326676af7ebae', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
 if (name==='stockall') ifLoad('rs-if', ['/_blob/069135b6975275489b037e0bb37fde51', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
 if (name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
 if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/be12a796411ea1aabb8c63667ab704b6', GH + 'app/trade.html']);
