@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261223100105">
+<meta name="mv-version" content="20261223161740">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1373,7 +1373,7 @@ const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
 e.textContent = t ? '🕒 ' + T('Dữ liệu cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] + ' ▾' : '';
 });
 {
-const UPD=[['Doanh số Maverick', 'inv', '09:45 23/12'], ['Focus T12 · One Page', 'focus', '09:45 23/12'], ['Dầu gội dây T12', '23:59 22/12', '09:45 23/12'], ['Tồn kho Maverick', 'stock', '09:45 23/12'], ['Tồn kho NPP', 'stockall', '11:40 22/12'], ['Tồn kho DC', 'File SA 23/12 · DC Daily 7', '09:30 23/12'], ['Data Raw tồn kho', 'Tồn 10:56 22/12 · DS 23:59 22/12', '09:45 23/12']];
+const UPD=[['Doanh số Maverick', 'inv', '23:20 23/12'], ['Focus T12 · One Page', 'focus', '23:20 23/12'], ['Dầu gội dây T12', '23:59 22/12', '23:20 23/12'], ['Tồn kho Maverick', 'stock', '23:20 23/12'], ['Tồn kho NPP', 'stockall', '23:20 23/12'], ['Tồn kho DC', 'File SA 23/12 · DC Daily 7', '09:30 23/12'], ['Data Raw tồn kho', 'Tồn 22:41 23/12 · DS 23/12 (một phần)', '23:20 23/12']];
 const hm=(k)=>{ const d=dash.data(k), m = d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>/cập nhật lúc/.test(x.label)) : null, t = m&&/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value); return t ? t[3] + ':' + t[4] + ' ' + t[2] + '/' + t[1] : '–'; };
 const b=document.getElementById('mv-upb'), pn = document.createElement('div');
 pn.className = 'mv-upd'; pn.hidden = true; document.body.append(pn);
@@ -1705,7 +1705,7 @@ const go=(i)=>i&&E ? (f.srcdoc = JSON.parse(E.textContent)) : i < U.length&&fetc
 go(location.protocol==='https:'&&!/github|raw\./.test(location.host) ? 0 : 1);
 };
 const GH='https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
-const scLoad=()=>ifLoad('sc-if', ['/_blob/742e6b3ff5d78a07392a448d776f997f', GH + 'sachet/index.html'], ()=>scPost());
+const scLoad=()=>ifLoad('sc-if', ['/_blob/b8780d25e9c254f50665dd771d186644', GH + 'sachet/index.html'], ()=>scPost());
 const scPost=()=>{
 const d=dash.data('focus'); if (d.status!=='ok') return;
 const p=params(), on = ['region', 'zone', 'ss', 'npp'].some((k)=>(p[k]||[]).length);
@@ -1729,14 +1729,14 @@ for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + 
 if (dash.setLink) dash.setLink(PAGES[name]);
 if (name==='sachet') scLoad();
 if (name==='dc') ifLoad('dc-if', ['/_blob/c1df675c48fca20d6e0dd09aaa9dcfaa', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
-if (name==='stockall') ifLoad('rs-if', ['/_blob/75d1e8e7c172bec2169012b4baac6d92', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
+if (name==='stockall') ifLoad('rs-if', ['/_blob/5872d4fc60ae7ce4137ad91ffae77194', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
 if (name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
 if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/b351b8c70210479cbfdf1b2bc2dc19a6', GH + 'app/trade.html']);
 if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/ffe7f243d87ea570d0e2444788acd8e1', GH + 'review/index.html']);
 if (!lk&&name==='opp') ifLoad('op-if', ['/_blob/d3b1ba47a0572d43f038a11dfec6e594', GH + 'app/opp.html']);
 if (!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/e9c29d8ee07335f779f5820faa39cf42', GH + 'nielsen/index.html']);
 if (name==='toc') ifLoad('tc-if', ['/_blob/1b33dc4b5bcbd2dbb330d1ca450e7466', GH + 'app/toc.html']);
-if (name==='pivot') ifLoad('pv-if', ['/_blob/101befae14311206c01d460daea4493b', GH + 'app/pivot.html']);
+if (name==='pivot') ifLoad('pv-if', ['/_blob/65b18bd12b6e21425795d520f3a338dc', GH + 'app/pivot.html']);
 const was=mv.page; mv.page = name;
 document.querySelectorAll('.mv').forEach((m)=>{ m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name==='sachet'); m.classList.toggle('pg-nof', CATP.test(name)); m.classList.toggle('pg-lock', lk); m.classList.toggle('pg-px', !!PX[name]); if (PX[name]) pxDraw(name); });
 if (/^(focus|sachet)$/.test(was)!==/^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k)=>{ dash.draw('sl-' + k); dash.draw('st-' + k); });
