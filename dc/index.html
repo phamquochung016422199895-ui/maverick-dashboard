@@ -61,7 +61,7 @@ tr.tot td{font-weight:700;background:var(--th)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:3px;margin:1px 2px;letter-spacing:.03em}
 .t-co{background:var(--cob);color:#fff}
 .t-pb{background:var(--pb);color:#fff;cursor:pointer}.pbh,.t-pb{display:none!important}
-td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d6;color:#8a5a00;font-weight:700}tr.slp{cursor:pointer}tr.slp td:first-child::before{content:'▸ ';color:var(--mut)}tr.slp.op td:first-child::before{content:'▾ '}tr.slb td{background:#f7fbff;font-size:.92em}
+td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d6;color:#8a5a00;font-weight:700}tr.slp{cursor:pointer}tr.slp td:first-child::before{content:'▸ ';color:var(--mut)}tr.slp.op td:first-child::before{content:'▾ '}tr.slb td{background:#f7fbff;font-size:.92em}tr.dcr td{background:#eaf6ff;font-weight:600}
 .neg{color:var(--bad);font-weight:700}
 .pbar{display:inline-block;width:70px;height:8px;border-radius:4px;background:#eee;vertical-align:middle;margin-right:5px;overflow:hidden}
 .pbar b{display:block;height:100%;background:#2f8a55}
@@ -104,6 +104,7 @@ td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d
     <div class="vis-h"><h2>Tồn kho DC theo % date (hạn dùng còn lại)</h2><span class="chip" id="slasof"></span>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="xlsl">⤓ Tải Excel</button></div></div>
     <div class="lg"><span><i style="background:#fde8e6;border:1px solid #c0392b"></i>Dưới 50% date</span><span><i style="background:#fff4d6;border:1px solid #b8860b"></i>50–70% date</span><span>Tồn tổng của DC theo lô (mọi kênh). Bấm 1 dòng để xem từng lô</span></div>
+    <div class="tw" style="max-height:none;margin-bottom:12px"><table id="tsldc"></table></div>
     <div class="tw"><table id="tsl"></table></div>
   </section>
   <section class="vis pbh" id="sec-m">
@@ -235,11 +236,14 @@ return zip([
   const pct = (p) => Math.round(p * 100) + '%', bk = (p) => (p < 0.5 ? 0 : p < 0.7 ? 1 : 2);
   const drawSL = () => {
     const ds = new Set(scopeDcs()), q = st.q.trim().toLowerCase(), G = {};
-    SL.forEach((b) => { const i = IT[b.code]; if (!i || !ds.has(b.dc) || !okI(i) || (st.co && !i.co) || (q && !(i.code + ' ' + i.name + ' ' + i.dp + ' ' + i.vr).toLowerCase().includes(q))) return; const g = G[b.code] || (G[b.code] = { i, v: [0, 0, 0], t: 0, mn: 9, b: [] }); g.v[bk(b.p)] += b.q; g.t += b.q; g.mn = Math.min(g.mn, b.p); g.b.push(b); });
+    const K = {}, kk = (k, b) => { const x = K[k] || (K[k] = { v: [0, 0, 0], n: [new Set(), new Set(), new Set()], t: 0 }); x.v[bk(b.p)] += b.q; x.n[bk(b.p)].add(b.code); x.t += b.q; };
+    SL.forEach((b) => { const i = IT[b.code]; if (!i || !ds.has(b.dc) || !okI(i) || (st.co && !i.co) || (q && !(i.code + ' ' + i.name + ' ' + i.dp + ' ' + i.vr).toLowerCase().includes(q))) return; kk(b.dc, b); kk(b.dc + '|' + i.biz, b); kk('', b); const g = G[b.code] || (G[b.code] = { i, v: [0, 0, 0], t: 0, mn: 9, b: [] }); g.v[bk(b.p)] += b.q; g.t += b.q; g.mn = Math.min(g.mn, b.p); g.b.push(b); });
     rowsSL = Object.values(G).sort((x, y) => y.v[0] - x.v[0] || y.v[1] - x.v[1] || x.mn - y.mn);
     const c = (v, k) => '<td class="num' + (v ? (k === 0 ? ' s50' : k === 1 ? ' s70' : '') : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>';
     const h = '<thead><tr><th class="l">Mã SP</th><th class="l">Tên sản phẩm</th><th>Nhãn</th><th>Nhóm hàng</th><th class="dc">Dưới 50%</th><th class="dc">50–70%</th><th class="dc">Từ 70%</th><th class="dc">Tổng tồn</th><th>% date thấp nhất</th><th>Số lô</th></tr></thead>';
     const b = rowsSL.map((g) => '<tr class="slp' + (slOpen.has(g.i.code) ? ' op' : '') + '" data-sl="' + g.i.code + '"><td class="l"><span class="code" data-c="' + g.i.code + '">' + g.i.code + '</span></td><td class="l nm">' + esc(g.i.name) + '</td><td>' + esc(g.i.brand) + '</td><td>' + esc(g.i.cat) + '</td>' + g.v.map(c).join('') + '<td class="num"><b>' + nf.format(g.t) + '</b></td><td class="num' + (g.mn < 0.5 ? ' s50' : g.mn < 0.7 ? ' s70' : '') + '">' + pct(g.mn) + '</td><td class="num">' + g.b.length + '</td></tr>' + (slOpen.has(g.i.code) ? g.b.sort((x, y) => x.p - y.p).map((x) => '<tr class="slb tot"><td class="l">' + DCV[x.dc] + '</td><td class="l">Lô ' + esc(x.lot) + ' · NSX ' + esc(x.nsx) + ' · HSD ' + esc(x.hsd) + (x.note ? ' · ' + esc(x.note) : '') + '</td><td></td><td></td>' + [0, 1, 2].map((k) => c(bk(x.p) === k ? x.q : 0, k)).join('') + '<td class="num">' + nf.format(x.q) + '</td><td class="num' + (x.p < 0.5 ? ' s50' : x.p < 0.7 ? ' s70' : '') + '">' + pct(x.p) + '</td><td></td></tr>').join('') : '')).join('');
+    const dr = (k, lab, cls) => { const x = K[k]; if (!x) return ''; return '<tr class="' + cls + '"><td class="l">' + lab + '</td>' + [0, 1, 2].map((j) => c(x.v[j], j) + '<td class="num">' + (x.n[j].size || '–') + '</td>').join('') + '<td class="num"><b>' + nf.format(x.t) + '</b></td><td class="num' + ((x.v[0] + x.v[1]) / x.t >= 0.05 ? ' s50' : '') + '">' + (Math.round((x.v[0] + x.v[1]) / x.t * 1000) / 10).toLocaleString('vi-VN') + '%</td></tr>'; };
+    $('tsldc').innerHTML = '<thead><tr><th class="l" rowspan="2">DC</th><th class="dc" colspan="2">Dưới 50%</th><th class="dc" colspan="2">50–70%</th><th class="dc" colspan="2">Từ 70%</th><th class="dc" rowspan="2">Tổng tồn</th><th rowspan="2">% tồn dưới 70%</th></tr><tr><th>Tồn</th><th>Số mã</th><th>Tồn</th><th>Số mã</th><th>Tồn</th><th>Số mã</th></tr></thead><tbody>' + (K[''] ? DCS.filter((d) => K[d]).map((d) => dr(d, '<b>' + DCV[d] + '</b>', 'dcr') + BIZ.map((z) => dr(d + '|' + z, '&nbsp;&nbsp;&nbsp;' + z, 'dcz')).join('')).join('') + dr('', '<b>Tổng</b>', 'dcr') : '<tr><td colspan="9" class="note">Không có lô nào khớp bộ lọc.</td></tr>') + '</tbody>';
     $('tsl').innerHTML = h + '<tbody>' + (b || '<tr><td colspan="10" class="note">Không có lô nào khớp bộ lọc.</td></tr>') + '</tbody>';
   };
   const rows2 = { m: [], f: [] };
