@@ -79,8 +79,8 @@ td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d
 <div class="wrap">
   <div class="ttl"><span class="badge">TỒN KHO DC</span><h1>Hàng có tồn cho kênh GT</h1><span class="chip" id="asof"></span><span class="chip" id="fnpp" hidden></span></div>
   <div class="flt">
-    <div class="fl">Ngành hàng <span class="seg" id="bizseg"></span></div>
-    <div class="fl">DC <span class="seg" id="dcseg"></span></div>
+    <div class="fl">Ngành hàng <span class="seg" data-m="1" id="bizseg"></span></div>
+    <div class="fl">DC <span class="seg" data-m="1" id="dcseg"></span></div>
     <div class="fl">Nhãn <select id="br"></select></div>
     <div class="fl">Nhóm hàng <select id="cat"></select></div>
     <div class="fl">Mùi hương <select id="var"></select></div>
@@ -139,17 +139,19 @@ td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d
   const alloc = D.alloc.map((r) => { const n = NPP[r[0]]; const used = r[4] + r[5]; return { n, sku: r[1], sname: r[6] === 'f' ? r[2] : NAME[r[1]] || r[2], al: r[3], t11: r[4], t12: r[5], used, rem: r[3] - used, g: r[6], a11: r[7], a12: r[8] }; });
   const BRAND = {}; items.forEach((i) => { BRAND[i.code] = i.brand; });
   const pbSkus = items.filter((i) => i.pb).map((i) => i.code);
-  const st = { biz: '', dc: '', br: '', cat: '', vr: '', co: false, pb: false, q: '', sku: { m: '', f: '' } };
+  const st = { biz: [], dc: [], br: [], cat: [], vr: [], co: false, pb: false, q: '', sku: { m: '', f: '' } };
   let PF = null;
   const a = D.asof.split('-'); $('asof').textContent = 'Cập nhật ' + a[2] + '/' + a[1] + '/' + a[0];
   const BIZ = ['Male', 'Food'], IT = {}; items.forEach((i) => { IT[i.code] = i; });
-  const okI = (i) => !i || ((!st.biz || i.biz === st.biz) && (!st.br || i.brand === st.br) && (!st.cat || i.cat === st.cat) && (!st.vr || i.vr === st.vr));
-  const opts = (id, k, pool) => { const s = $(id), vals = [...new Set(pool.map((i) => i[k]))].sort((x, y) => (x === 'Khác') - (y === 'Khác') || x.localeCompare(y, 'vi')); if (!vals.includes(st[k === 'brand' ? 'br' : k])) st[k === 'brand' ? 'br' : k] = ''; s.replaceChildren(new Option('Tất cả', ''), ...vals.map((v) => new Option(v, v))); s.value = st[k === 'brand' ? 'br' : k]; };
+  const has = (a, v) => !a.length || a.includes(v), tg = (a, v) => (v === '' ? [] : a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
+  const qT = () => st.q.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean), qOk = (i, T) => !T.length || T.some((q) => (i.code + ' ' + i.name + ' ' + i.dp + ' ' + i.vr).toLowerCase().includes(q));
+  const okI = (i) => !i || (has(st.biz, i.biz) && has(st.br, i.brand) && has(st.cat, i.cat) && has(st.vr, i.vr));
+  const opts = (id, k, pool) => { const s = $(id), vals = [...new Set(pool.map((i) => i[k]))].sort((x, y) => (x === 'Khác') - (y === 'Khác') || x.localeCompare(y, 'vi')); const K = k === 'brand' ? 'br' : k; st[K] = st[K].filter((v) => vals.includes(v)); s.multiple = true; s.replaceChildren(new Option('Tất cả', '', 0, !st[K].length), ...vals.map((v) => new Option(v, v, 0, st[K].includes(v)))); };
   const drawOpts = () => {
-    $('bizseg').replaceChildren(...['', ...BIZ].map((b) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = b || 'Tất cả'; e.setAttribute('aria-pressed', String(st.biz === b)); e.onclick = () => { st.biz = b; draw(); }; return e; }));
-    let p = items.filter((i) => !st.biz || i.biz === st.biz); opts('br', 'brand', p);
-    p = p.filter((i) => !st.br || i.brand === st.br); opts('cat', 'cat', p);
-    p = p.filter((i) => !st.cat || i.cat === st.cat); opts('var', 'vr', p);
+    $('bizseg').replaceChildren(...['', ...BIZ].map((b) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = b || 'Tất cả'; e.setAttribute('aria-pressed', String(b ? st.biz.includes(b) : !st.biz.length)); e.onclick = () => { st.biz = tg(st.biz, b); draw(); }; return e; }));
+    let p = items.filter((i) => has(st.biz, i.biz)); opts('br', 'brand', p);
+    p = p.filter((i) => has(st.br, i.brand)); opts('cat', 'cat', p);
+    p = p.filter((i) => has(st.cat, i.cat)); opts('var', 'vr', p);
   };
   const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 1400); };
   const copy = (t, msg) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg), () => { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); try { document.execCommand('copy'); toast(msg); } catch (e) {} x.remove(); }); };
@@ -199,11 +201,11 @@ return zip([
     const u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = f; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
   // NPPs in scope (app filter) and DCs they are served from
   const scopeNpp = () => Object.values(NPP).filter((n) => !PF || PF.has(n.name));
-  const scopeDcs = () => { const s = new Set(scopeNpp().map((n) => n.dc)); return DCS.filter((d) => (!PF || s.has(d)) && (!st.dc || st.dc === d)); };
+  const scopeDcs = () => { const s = new Set(scopeNpp().map((n) => n.dc)); return DCS.filter((d) => (!PF || s.has(d)) && has(st.dc, d)); };
   const drawSeg = () => {
     const avail = PF ? new Set(scopeNpp().map((n) => n.dc)) : new Set(DCS);
-    if (st.dc && !avail.has(st.dc)) st.dc = '';
-    $('dcseg').replaceChildren(...['', ...DCS].map((d) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d ? DCV[d] : 'Tất cả'; b.setAttribute('aria-pressed', String(st.dc === d)); b.disabled = !!d && !avail.has(d); b.onclick = () => { st.dc = d; draw(); }; return b; }));
+    st.dc = st.dc.filter((d) => avail.has(d));
+    $('dcseg').replaceChildren(...['', ...DCS].map((d) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d ? DCV[d] : 'Tất cả'; b.setAttribute('aria-pressed', String(d ? st.dc.includes(d) : !st.dc.length)); b.disabled = !!d && !avail.has(d); b.onclick = () => { st.dc = tg(st.dc, d); draw(); }; return b; }));
     const f = $('fnpp'); f.hidden = !PF; if (PF) { const n = scopeNpp(); f.textContent = 'Theo bộ lọc app: ' + n.length + ' NPP → ' + [...new Set(n.map((x) => DCV[x.dc]))].join(', '); f.classList.add('on'); }
   };
   const SO = {};
@@ -221,12 +223,12 @@ return zip([
   let rows1 = [], dcs1 = [];
   const draw1 = () => {
     dcs1 = scopeDcs();
-    const q = st.q.trim().toLowerCase();
-    rows1 = items.filter((i) => (!st.biz || i.biz === st.biz) && (!st.br || i.brand === st.br) && (!st.cat || i.cat === st.cat) && (!st.vr || i.vr === st.vr) && (!st.co || i.co) && (!st.pb || i.pb) && (!q || (i.code + ' ' + i.name + ' ' + i.dp + ' ' + i.vr).toLowerCase().includes(q)))
+    const T = qT();
+    rows1 = items.filter((i) => okI(i) && (!st.co || i.co) && (!st.pb || i.pb) && qOk(i, T))
       .map((i) => ({ i, v: dcs1.map((d) => i.gt[DCS.indexOf(d)]) })).map((r) => ({ ...r, t: r.v.reduce((x, y) => x + y, 0) })).filter((r) => r.t > 0)
       .sort((x, y) => y.i.co - x.i.co || x.i.brand.localeCompare(y.i.brand) || y.t - x.t);
     const h = '<thead><tr><th class="l">Mã SP</th><th class="l">Tên sản phẩm</th><th>Nhãn</th><th>Nhóm hàng</th><th>Mùi hương</th><th>Loại</th>' + dcs1.map((d) => '<th class="dc">' + DCV[d] + '<br><small>Tồn GT</small></th>').join('') + (dcs1.length > 1 ? '<th class="dc">Tổng</th>' : '') + '</tr></thead>';
-    const b = rows1.map((r) => '<tr class="' + (r.i.co ? 'co' : '') + '"><td class="l"><span class="code" data-c="' + r.i.code + '">' + r.i.code + '</span></td><td class="l nm">' + esc(r.i.name) + '<small>' + esc(r.i.dp) + '</small></td><td class="fx' + (st.br ? ' on' : '') + '" data-f="br" data-c="' + r.i.code + '">' + esc(r.i.brand) + '</td><td class="fx' + (st.cat ? ' on' : '') + '" data-f="cat" data-c="' + r.i.code + '">' + esc(r.i.cat) + '</td><td class="fx' + (st.vr ? ' on' : '') + '" data-f="vr" data-c="' + r.i.code + '">' + esc(r.i.vr) + '</td><td>' + (r.i.co ? '<span class="tag t-co">CO</span>' : '') + (r.i.pb ? '<span class="tag t-pb" data-pb="' + r.i.code + '">PHÂN BỔ</span>' : '') + '</td>' + r.v.map((v) => '<td class="num' + (v ? '' : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>').join('') + (dcs1.length > 1 ? '<td class="num"><b>' + nf.format(r.t) + '</b></td>' : '') + '</tr>').join('');
+    const b = rows1.map((r) => '<tr class="' + (r.i.co ? 'co' : '') + '"><td class="l"><span class="code" data-c="' + r.i.code + '">' + r.i.code + '</span></td><td class="l nm">' + esc(r.i.name) + '<small>' + esc(r.i.dp) + '</small></td><td class="fx' + (st.br.length ? ' on' : '') + '" data-f="br" data-c="' + r.i.code + '">' + esc(r.i.brand) + '</td><td class="fx' + (st.cat.length ? ' on' : '') + '" data-f="cat" data-c="' + r.i.code + '">' + esc(r.i.cat) + '</td><td class="fx' + (st.vr.length ? ' on' : '') + '" data-f="vr" data-c="' + r.i.code + '">' + esc(r.i.vr) + '</td><td>' + (r.i.co ? '<span class="tag t-co">CO</span>' : '') + (r.i.pb ? '<span class="tag t-pb" data-pb="' + r.i.code + '">PHÂN BỔ</span>' : '') + '</td>' + r.v.map((v) => '<td class="num' + (v ? '' : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>').join('') + (dcs1.length > 1 ? '<td class="num"><b>' + nf.format(r.t) + '</b></td>' : '') + '</tr>').join('');
     $('t1').innerHTML = h + '<tbody>' + (b || '<tr><td colspan="10" class="note">Không có mã nào khớp bộ lọc.</td></tr>') + '</tbody>';
     sortT('t1');
     $('k1').textContent = nf.format(rows1.length); $('k2').textContent = nf.format(rows1.filter((r) => r.i.co).length);
@@ -236,9 +238,9 @@ return zip([
   let rowsSL = [];
   const pct = (p) => Math.round(p * 100) + '%', bk = (p) => (p < 0.5 ? 0 : p < 0.7 ? 1 : 2);
   const drawSL = () => {
-    const ds = new Set(scopeDcs()), q = st.q.trim().toLowerCase(), G = {};
+    const ds = new Set(scopeDcs()), T = qT(), G = {};
     const K = {}, kk = (k, b) => { const x = K[k] || (K[k] = { v: [0, 0, 0], n: [new Set(), new Set(), new Set()], t: 0 }); x.v[bk(b.p)] += b.q; x.n[bk(b.p)].add(b.code); x.t += b.q; };
-    SL.forEach((b) => { const i = IT[b.code]; if (!i || !ds.has(b.dc) || !okI(i) || (st.co && !i.co) || (q && !(i.code + ' ' + i.name + ' ' + i.dp + ' ' + i.vr).toLowerCase().includes(q))) return; kk(b.dc, b); kk(b.dc + '|' + i.biz, b); kk('', b); const g = G[b.code] || (G[b.code] = { i, v: [0, 0, 0], t: 0, mn: 9, b: [] }); g.v[bk(b.p)] += b.q; g.t += b.q; g.mn = Math.min(g.mn, b.p); g.b.push(b); });
+    SL.forEach((b) => { const i = IT[b.code]; if (!i || !ds.has(b.dc) || !okI(i) || (st.co && !i.co) || !qOk(i, T)) return; kk(b.dc, b); kk(b.dc + '|' + i.biz, b); kk('', b); const g = G[b.code] || (G[b.code] = { i, v: [0, 0, 0], t: 0, mn: 9, b: [] }); g.v[bk(b.p)] += b.q; g.t += b.q; g.mn = Math.min(g.mn, b.p); g.b.push(b); });
     rowsSL = Object.values(G).sort((x, y) => y.v[0] - x.v[0] || y.v[1] - x.v[1] || x.mn - y.mn);
     const c = (v, k) => '<td class="num' + (v ? (k === 0 ? ' s50' : k === 1 ? ' s70' : '') : ' zero') + '">' + (v ? nf.format(v) : '–') + '</td>';
     const h = '<thead><tr><th class="l">Mã SP</th><th class="l">Tên sản phẩm</th><th>Nhãn</th><th>Nhóm hàng</th><th class="dc">Dưới 50%</th><th class="dc">50–70%</th><th class="dc">Từ 70%</th><th class="dc">Tổng tồn</th><th>% date thấp nhất</th><th>Số lô</th></tr></thead>';
@@ -273,9 +275,7 @@ return zip([
   const draw2 = () => { drawA('m'); drawA('f'); kpi4(); };
   const drawSP = () => { const s = $('sp'), o = items.filter((i) => okI(i) && i.gt.some((v) => v)).sort((x, y) => x.code.localeCompare(y.code)).map((i) => i.code + ' · ' + i.name).join('|'); if (s.dataset.o === o) return; s.dataset.o = o; s.replaceChildren(...o.split('|').filter(Boolean).map((t) => new Option(t, t.split(' · ')[0]))); };
   const draw = () => { drawOpts(); drawSeg(); draw1(); draw2(); drawSL(); drawSP(); };
-  $('br').onchange = (e) => { st.br = e.target.value; draw(); };
-  $('cat').onchange = (e) => { st.cat = e.target.value; draw(); };
-  $('var').onchange = (e) => { st.vr = e.target.value; draw(); };
+  [['br', 'br'], ['cat', 'cat'], ['var', 'vr']].forEach(([id, k]) => { $(id).onchange = (e) => { const v = [...e.target.selectedOptions].map((o) => o.value); st[k] = st[k].length && v.includes('') ? [] : v.filter(Boolean); draw(); }; });
   $('onlyco').onchange = (e) => { st.co = e.target.checked; draw(); };
   $('onlypb').onchange = (e) => { st.pb = e.target.checked; draw(); };
   $('q').oninput = (e) => { st.q = e.target.value; draw1(); drawSL(); };
@@ -299,7 +299,7 @@ return zip([
     const p = e.target.closest('[data-pb]');
     if (p) { goPb(p.dataset.pb); return; }
     const f = e.target.closest('[data-f]');
-    if (f) { const i = IT[f.dataset.c], k = f.dataset.f, v = k === 'br' ? i.brand : i[k]; if (st[k] === v) { st[k] = ''; if (k === 'br') st.cat = st.vr = ''; if (k === 'cat') st.vr = ''; } else { st[k] = v; st.biz = i.biz; if (k !== 'br') st.br = i.brand; if (k === 'vr') st.cat = i.cat; } draw(); toast(st[k] ? 'Đã lọc: ' + v : 'Đã bỏ lọc ' + v); return; }
+    if (f) { const i = IT[f.dataset.c], k = f.dataset.f, v = k === 'br' ? i.brand : i[k]; if (st[k].length === 1 && st[k][0] === v) { st[k] = []; if (k === 'br') st.cat = st.vr = []; if (k === 'cat') st.vr = []; } else { st[k] = [v]; st.biz = [i.biz]; if (k !== 'br') st.br = [i.brand]; if (k === 'vr') st.cat = [i.cat]; } draw(); toast(st[k].length ? 'Đã lọc: ' + v : 'Đã bỏ lọc ' + v); return; }
     const c = e.target.closest('.code'); if (!c) return;
     copy(c.dataset.c, 'Đã copy mã ' + c.dataset.c);
     if (0 && c.closest('#t1') && alloc.some((r) => r.sku === c.dataset.c)) goPb(c.dataset.c);

@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261224033629">
+<meta name="mv-version" content="20261224044813">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1632,19 +1632,19 @@ syncFs();
 const PX={ dc: ['dc-if', '.flt{display:none!important}', ['Ngành hàng', '#bizseg'], ['DC', '#dcseg'], ['Nhãn', '#br'], ['Nhóm hàng', '#cat'], ['Mùi hương', '#var'], ['Loại hàng', '#onlyco,#onlypb'], ['Tìm SP', '#q']], stockall: ['rs-if', '.flt>.fl:not(:has(#dep)){display:none!important}', ['Ngành', '#biz'], ['Nhãn', '#br'], ['Nhóm hàng', '#grp'], ['Mùi hương', '#var'], ['Hàng CO', '#co'], ['Tìm NPP, SKU', '#q']] };
 const pxS=[...document.querySelectorAll('#slicers .px')];
 pxS.forEach((d)=>d.addEventListener('toggle', ()=>{ const n=d.lastElementChild.style, r=d.getBoundingClientRect().left + 300 > innerWidth; n.left = r ? 'auto' : 0; n.right = r ? 0 : 'auto'; }));
-const pxO=(D, q)=>[...D.querySelectorAll(q)].flatMap((e)=>e.tagName==='SELECT' ? [...e.options].map((o)=>[o.text, o.selected, ()=>{ e.value = o.value; e.dispatchEvent(new Event('change')); }]) : e.type==='checkbox' ? [[e.parentNode.textContent.trim(), e.checked, ()=>e.click(), 1]] : [...e.children].map((b)=>[b.textContent, b.getAttribute('aria-pressed')==='true', ()=>b.click()]));
+const pxO=(D, q)=>[...D.querySelectorAll(q)].flatMap((e)=>e.tagName==='SELECT' ? [...e.options].map((o)=>[o.text, o.selected, ()=>{ e.multiple ? o.selected=!o.selected : e.value = o.value; e.dispatchEvent(new Event('change')); }, e.multiple]) : e.type==='checkbox' ? [[e.parentNode.textContent.trim(), e.checked, ()=>e.click(), 1]] : [...e.children].map((b)=>[b.textContent, b.getAttribute('aria-pressed')==='true', ()=>b.click(), e.dataset.m]));
 const pxDoc=(n)=>{ const f=PX[n]&&document.getElementById(PX[n][0]), D=f&&f.contentDocument; return D&&D.querySelector('.flt') ? D : null; };
 const pxDraw=(n)=>{
 const D=pxDoc(n); pxS.forEach((d, i)=>{
 const c=D&&PX[n][i + 2]; d.hidden = !c; if(!c) return;
 const st=d.querySelector('.sl-state'), L=d.querySelector('.sl-list'); d.querySelector('summary span').textContent = c[0];
-if(c[1]==='#q'){ const q=D.querySelector('#q'); let e=L.querySelector('input[type=search]'); if(!e||e.dataset.n!==n){ e = el('input', 'sl-search'); e.type = 'search'; e.dataset.n = n; e.placeholder = q.placeholder; e.setAttribute('aria-label', c[0]); e.oninput = ()=>{ q.value = e.value; q.dispatchEvent(new Event('input')); pxDraw(n); }; L.replaceChildren(e); } if(e.value!==q.value) e.value = q.value; st.textContent = q.value||'Tất cả'; const sp=D.querySelector('#sp'); if(sp){ let k=L.querySelector('.sl-pick'); if(!k){ k = el('div', 'sl-pick'); k.style.cssText = 'max-height:320px;overflow:auto;margin-top:6px'; L.append(k); } const v=e.value.trim().toLowerCase(); k.replaceChildren(...[...sp.options].filter((o)=>!v||o.text.toLowerCase().includes(v)).slice(0, 80).map((o)=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = 'radio'; x.name = 'pxq'; x.checked = q.value===o.value; x.onchange = ()=>{ q.value = o.value; q.dispatchEvent(new Event('input')); d.open = false; pxDraw(n); }; l.append(x, o.text); return l; })); } return; }
+if(c[1]==='#q'){ const q=D.querySelector('#q'); let e=L.querySelector('input[type=search]'); if(!e||e.dataset.n!==n){ e = el('input', 'sl-search'); e.type = 'search'; e.dataset.n = n; e.placeholder = q.placeholder; e.setAttribute('aria-label', c[0]); e.oninput = ()=>{ q.value = e.value; q.dispatchEvent(new Event('input')); pxDraw(n); }; L.replaceChildren(e); } if(e.value!==q.value) e.value = q.value; st.textContent = q.value||'Tất cả'; const sp=D.querySelector('#sp'); if(sp){ let k=L.querySelector('.sl-pick'); if(!k){ k = el('div', 'sl-pick'); k.style.cssText = 'max-height:320px;overflow:auto;margin-top:6px'; L.append(k); } const C=q.value.split(/\s*,\s*/), v=C.pop().toLowerCase(); k.replaceChildren(...[...sp.options].filter((o)=>!v||o.text.toLowerCase().includes(v)).slice(0, 80).map((o)=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = 'checkbox'; x.checked = C.includes(o.value); x.onchange = ()=>{ q.value = (x.checked ? [...C, o.value] : C.filter((s)=>s!==o.value)).map((s)=>s + ',').join(''); q.dispatchEvent(new Event('input')); pxDraw(n); }; l.append(x, o.text); return l; })); } return; }
 const O=pxO(D, c[1]); st.textContent = O.filter((o)=>o[1]).map((o)=>o[0]).join(', ')||'Tất cả';
 L.replaceChildren(...O.map(([t, on, go, m])=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = m ? 'checkbox' : 'radio'; x.name = 'px' + i; x.checked = on; x.onchange = ()=>{ if(!m) d.open = false; go(); pxDraw(n); }; l.append(x, t); return l; }));
 });
 if(D&&n==='stockall'){ const P=dash.params(), o={}; PX[n].slice(2, 7).forEach((c, i)=>{ const v=(pxO(D, c[1]).find((x)=>x[1])||[''])[0].replace('Tất cả', ''); if((P['sf' + i]||'')!==v) o['sf' + i] = v; }); if(Object.keys(o).length) dash.setParams(o); }
 };
-const pxAll=(D, n)=>PX[n].slice(2).forEach((c)=>{ if(c[1]==='#q'){ const q=D.querySelector('#q'); if(q.value){ q.value = ''; q.dispatchEvent(new Event('input')); } } else pxO(D, c[1]).forEach(([t, on, go, m])=>{ if(m ? on : t==='Tất cả'&&!on) go(); }); });
+const pxAll=(D, n)=>PX[n].slice(2).forEach((c)=>{ if(c[1]==='#q'){ const q=D.querySelector('#q'); if(q.value){ q.value = ''; q.dispatchEvent(new Event('input')); } } else pxO(D, c[1]).forEach(([t, on, go, m])=>{ if(m===1 ? on : t==='Tất cả'&&!on) go(); }); });
 const pxInit=(n)=>{ const D=pxDoc(n); if(!D) return; D.head.append(Object.assign(D.createElement('style'), { textContent: PX[n][1] })); pxAll(D, n); let w=0; new MutationObserver(()=>{ if(!w) w = setTimeout(()=>{ w = 0; if(mv.page===n) pxDraw(n); }, 0); }).observe(D.querySelector('.flt'), { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] }); if(mv.page===n) pxDraw(n); };
 document.querySelectorAll('#slicers').forEach((p)=>{
 const nav=p.closest('.mv')&&p.closest('.mv').querySelector('.mv-tabs');
@@ -1728,7 +1728,7 @@ document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at=nav.querySelecto
 for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s)=>{ s.hidden = id!==PAGES[name]; });
 if(dash.setLink) dash.setLink(PAGES[name]);
 if(name==='sachet') scLoad();
-if(name==='dc') ifLoad('dc-if', ['/_blob/d2591e5e5bee12d03a856db6bf4ed734', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
+if(name==='dc') ifLoad('dc-if', ['/_blob/5c1d6768ccede1f2d6d7ddfbf73be2e8', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
 if(name==='stockall') ifLoad('rs-if', ['/_blob/5872d4fc60ae7ce4137ad91ffae77194', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
 if(name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
 if(!lk&&name==='trade') ifLoad('ct-if', ['/_blob/9a1f155cac4b5bbced787ae6d0a1cd18', GH + 'app/trade.html']);
