@@ -61,7 +61,7 @@ tr.tot td{font-weight:700;background:var(--th)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:3px;margin:1px 2px;letter-spacing:.03em}
 .t-co{background:var(--cob);color:#fff}
 .t-pb{background:var(--pb);color:#fff;cursor:pointer}.pbh,.t-pb{display:none!important}
-td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d6;color:#8a5a00;font-weight:700}tr.slp{cursor:pointer}tr.slp td:first-child::before{content:'▸ ';color:var(--mut)}tr.slp.op td:first-child::before{content:'▾ '}tr.slb td{background:#f7fbff;font-size:.92em}tr.dcr td{background:#eaf6ff;font-weight:600}
+td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d6;color:#8a5a00;font-weight:700}tr.slp{cursor:pointer}tr.slp td:first-child::before{content:'▸ ';color:var(--mut)}tr.slp.op td:first-child::before{content:'▾ '}tr.slb td{background:#f7fbff;font-size:.92em}tr.dcr td{background:#eaf6ff;font-weight:600}.dst{display:flex;gap:0;border-bottom:2px solid var(--line);margin:4px 0 2px}.dst button{border:0;background:none;padding:8px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.dst button[aria-pressed=true]{color:var(--pb);border-bottom-color:var(--pb)}body.v-sl .vgt,body:not(.v-sl) .vsl{display:none!important}
 .neg{color:var(--bad);font-weight:700}
 .pbar{display:inline-block;width:70px;height:8px;border-radius:4px;background:#eee;vertical-align:middle;margin-right:5px;overflow:hidden}
 .pbar b{display:block;height:100%;background:#2f8a55}
@@ -88,19 +88,20 @@ td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d
     <label class="tg pbh"><input type="checkbox" id="onlypb"> Chỉ mã phân bổ</label>
     <input type="search" id="q" placeholder="Tìm mã hoặc tên SP"><select id="sp" hidden></select>
   </div>
-  <div class="kpis">
+  <div class="dst" id="dst"><button type="button" data-v="gt" aria-pressed="true">Tồn kho GT</button><button type="button" data-v="sl" aria-pressed="false">Cận date (% date)</button></div>
+  <div class="kpis vgt">
     <div class="kpi"><div class="kpi-l">Mã có tồn GT</div><div class="kpi-v" id="k1"></div></div>
     <div class="kpi"><div class="kpi-l">Mã CO có tồn (ưu tiên đặt)</div><div class="kpi-v" id="k2"></div></div>
     <div class="kpi pbh"><div class="kpi-l">Mã đi theo phân bổ</div><div class="kpi-v" id="k3"></div></div>
     <div class="kpi red pbh"><div class="kpi-l">NPP × mã vượt phân bổ</div><div class="kpi-v" id="k4"></div></div>
   </div>
-  <section class="vis">
+  <section class="vis vgt">
     <div class="vis-h"><h2>Tồn kho DC có thể lấy cho GT</h2>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="cp1">📋 Copy danh sách</button><button class="btn" id="xl1">⤓ Tải Excel</button></div></div>
     <div class="lg"><span><i style="background:var(--co);border:1px solid var(--cob)"></i>Hàng CO (có consumer offer): ưu tiên đặt</span><span class="pbh"><span class="tag t-pb">PHÂN BỔ</span> đi theo phân bổ, bấm để xem chi tiết NPP</span><span>Bấm mã SP: copy mã. Bấm Nhãn / Nhóm hàng / Mùi hương để lọc theo, bấm lại để bỏ lọc</span></div>
     <div class="tw"><table id="t1"></table></div>
   </section>
-  <section class="vis" id="sec-sl">
+  <section class="vis vsl" id="sec-sl">
     <div class="vis-h"><h2>Tồn kho DC theo % date (hạn dùng còn lại)</h2><span class="chip" id="slasof"></span>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="xlsl">⤓ Tải Excel</button></div></div>
     <div class="lg"><span><i style="background:#fde8e6;border:1px solid #c0392b"></i>Dưới 50% date</span><span><i style="background:#fff4d6;border:1px solid #b8860b"></i>50–70% date</span><span>Tồn tổng của DC theo lô (mọi kênh). Bấm 1 dòng để xem từng lô</span></div>
@@ -278,7 +279,8 @@ return zip([
   $('onlyco').onchange = (e) => { st.co = e.target.checked; draw(); };
   $('onlypb').onchange = (e) => { st.pb = e.target.checked; draw(); };
   $('q').oninput = (e) => { st.q = e.target.value; draw1(); drawSL(); };
-  if (D.slasof) { const z = D.slasof.split('-'); $('slasof').textContent = 'File lô ' + z[2] + '/' + z[1] + '/' + z[0]; } else $('sec-sl').hidden = true;
+  document.querySelectorAll('#dst button').forEach((b) => { b.onclick = () => { document.body.classList.toggle('v-sl', b.dataset.v === 'sl'); document.querySelectorAll('#dst button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }; });
+  if (D.slasof) { const z = D.slasof.split('-'); $('slasof').textContent = 'File lô ' + z[2] + '/' + z[1] + '/' + z[0]; } else { $('sec-sl').hidden = true; $('dst').hidden = true; }
   document.addEventListener('click', (e) => { if (e.target.closest('.code,th')) return; const r = e.target.closest('tr[data-sl]'); if (!r) return; const k = r.dataset.sl; slOpen.has(k) ? slOpen.delete(k) : slOpen.add(k); drawSL(); });
   $('xlsl').onclick = () => csv('Ton_kho_DC_theo_date', [['DC', 'Mã SP', 'Tên sản phẩm', 'Nhãn', 'Nhóm hàng', 'Số lô', 'NSX', 'HSD', '% date (%)', 'Nhóm % date', 'Tồn', 'Ghi chú']].concat(rowsSL.flatMap((g) => g.b.map((x) => [DCV[x.dc], g.i.code, g.i.name, g.i.brand, g.i.cat, x.lot, x.nsx, x.hsd, Math.round(x.p * 1000) / 10, ['Dưới 50%', '50–70%', 'Từ 70%'][bk(x.p)], x.q, x.note]))), 'Tồn kho DC theo % date');
   const fsOn = () => document.fullscreenElement || document.querySelector('.vis.big');
