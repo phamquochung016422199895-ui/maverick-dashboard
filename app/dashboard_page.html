@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261223164258">
+<meta name="mv-version" content="20261224033118">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -565,14 +565,14 @@
 </div>
 
 <script>
-(function () {
+(function (){
 const DIM={ region: 'region', zone: 'zone', ss: 'supervisor', npp: 'distributor', nvbh: 'salesrep', cat: 'category', ptype: 'product_type', sku: 'sku', date: 'order_date' };
 const NAME={ region: 'Miền', zone: 'Zone', ss: 'SS', npp: 'NPP', nvbh: 'NVBH', cat: 'Ngành', ptype: 'Loại SP', sku: 'SKU', date: 'Ngày' };
 const TYPES=[['Dầu gội', 'dg'], ['Tắm gội 3in1', 'g3'], ['Lăn khử mùi', 'lan'], ['Xịt khử mùi', 'xit']];
 const CAT={ Shampoo: 'Dầu gội (Shampoo)', '3IN1': 'Tắm gội (3IN1)', Deodorant: 'Khử mùi (Deodorant)' };
 const EN={"X-Men for Boss Maverick · Sales Performance GT": "X-Men for Boss Maverick · GT Sales Performance", "Ẩn bộ lọc": "Hide filters", "Hiện bộ lọc": "Show filters", "Toàn màn hình": "Full screen", "Thoát toàn màn hình": "Exit full screen", "Xoá tất cả bộ lọc": "Clear all filters", "Tổng quan": "Overview", "Performance theo Zone": "Performance by Zone", "Performance theo SKU": "Performance by SKU", "Bộ lọc": "Filters", "Phóng to": "Expand", "Thu nhỏ": "Collapse", "Mở tới:": "Expand to:", "Tất cả": "All", "tất cả": "all", "Dữ liệu cập nhật lúc ": "Data updated ", "Hạng mục": "Data", "Số liệu tính đến": "Data as of", "Lên app lúc": "Uploaded", "Doanh số Maverick": "Maverick sales", "Dầu gội dây T12": "Sachet shampoo Dec", "Tồn kho Maverick": "Maverick stock", "Tồn kho NPP": "Distributor stock", "Tồn kho DC": "DC stock", "Ngày bán hàng": "Order date", "Cả tháng 11": "All of Nov", "Tất cả ngày": "All dates", "Miền": "Region", "Vùng": "Zone", "Giám sát (SS)": "Supervisor (SS)", "Nhà phân phối": "Distributor", "Nhân viên bán hàng": "Sales rep", "Ngành hàng": "Category", "Loại sản phẩm": "Product type", "Tháng 11/2026": "Nov 2026", "Tháng 12/2026": "Dec 2026", "T2": "Mo", "T3": "Tu", "T4": "We", "T5": "Th", "T6": "Fr", "T7": "Sa", "CN": "Su", " đã chọn": " selected", " SKU đã chọn": " SKUs selected", " ngày": " days", " mục": " items", "Còn ": "", " mục, gõ để tìm.": " more, type to search.", "Không có giá trị nào khớp.": "No matching values.", "Bỏ lọc ": "Remove filter ", "Ngành": "Category", "Loại SP": "Product type", "Ngày": "Date", "Dầu gội (Shampoo)": "Shampoo", "Tắm gội (3IN1)": "3in1 body & hair", "Khử mùi (Deodorant)": "Deodorant", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Lăn khử mùi": "Roll-on deo", "Xịt khử mùi": "Spray deo", "Khử mùi": "Deodorant", "Lăn": "Roll-on", "Xịt": "Spray", "3in1": "3in1", "EC mua": "Buying EC", "Số chai": "Pieces", "% mua lại cùng SKU": "% same-SKU repurchase", "Drop size theo loại sản phẩm": "Drop size by product type", "chai / EC": "pcs / EC", "Độ phủ": "Reach", "Bảng hiệu quả theo": "Performance table by", "Tổng": "Total", "Chai": "Pcs", "Mua lại": "Repurchase", "EC mua lại cùng SKU": "EC repurchasing same SKU", "% mua lại": "% rep.", "Gross.VNĐ và drop size theo": "Gross.VNĐ and drop size by", "Gross.VNĐ theo ngày đặt hàng": "Gross.VNĐ by order date", "Gross.VNĐ theo loại SP": "Gross.VNĐ by product type", " EC · ": " EC · ", " chai": " pcs", "Mua lại (repurchase)": "Repurchase", "Mua T11, mua lại cùng SKU T12": "Bought in Nov, same SKU again in Dec", "Mua lại cùng SKU ≥2 lần": "Same SKU ≥2x", "% EC mua T12 là khách T11": "% of Dec EC who bought in Nov", "Giá trị mua lại (T12)": "Repurchase value (Dec)", "Chai mua lại": "Repurchased pcs", "Chai / EC mua lại": "Pcs / repurchasing EC", "% trên EC mua T11": "% of Nov EC", "% trên EC mua": "% of buying EC", "Giá trị các lần mua lại": "Value of repeat purchases", "Tổng Gross.VNĐ của nhóm này": "Total Gross.VNĐ of this group", "Giá trị": "Value", "Chai/EC": "Pcs/EC", "Chi tiết EC": "EC detail", "Mã KH": "Customer code", "Loại EC": "EC class", "Lần mua": "Purchases", "Lần đầu": "First", "Gần nhất": "Latest", "T11 và T12": "Nov & Dec", "≥2 lần": "≥2 times", "Theo SKU": "By SKU", "Loại": "Type", "Gross.VNĐ T11": "Gross.VNĐ Nov", "Gross.VNĐ T12": "Gross.VNĐ Dec", "Gross.VNĐ Tổng": "Gross.VNĐ Total", "T11": "Nov", "T12": "Dec", "EC mới": "New EC", "EC mua lại": "Returning EC", "Mua lần đầu": "First purchase", "Mua lại cùng SKU": "Same-SKU rep.", "Mua T11": "Bought Nov", "Mở mới T12": "New in Dec", "EC T11 mua lại T12": "Nov EC back in Dec", "Mua lại cùng SKU T11→T12": "Same SKU Nov→Dec", "Bao phủ T12": "Cov. Dec", "Bao phủ YTD": "Cov. YTD", "Drop size theo loại": "Drop size by type", "Zone theo nhóm hàng": "Zone by product group", "Drop size": "Drop size", "% ML": "% Rep.", "Zone / NPP / NVBH": "Zone / Dist. / Rep", "Zone / SS / NPP / NVBH": "Zone / SS / Dist. / Rep", "Gross.VNĐ T11 ": "Gross.VNĐ Nov", "Tổng Gross.VNĐ": "Total Gross.VNĐ", "theo Zone → NPP → NVBH": "by Zone → Distributor → Sales rep", "Zone → NPP → NVBH": "Zone → Distributor → Sales rep", "Bấm để xem SKU này theo Zone → NPP → NVBH": "Click to see this SKU by Zone → Distributor → Sales rep", "Đang tải…": "Loading…", "Không tải được bảng này.": "Couldn't load this table.", "Không tải được biểu đồ này.": "Couldn't load this chart.", "Không tải được phần này.": "Couldn't load this section.", "Không tải được dữ liệu.": "Couldn't load the data.", "Lỗi": "Error", "Không có hoá đơn nào trong bộ lọc này.": "No invoices match these filters.", "Không có dữ liệu trong bộ lọc này.": "No data for these filters.", "Không có EC nào khớp.": "No matching EC.", "Mở ": "Expand ", "Đóng ": "Collapse ", "Phóng to khung này": "Expand this panel", "Thu nhỏ khung này": "Collapse this panel", "Cuộn bảng sang trái": "Scroll table left", "Cuộn bảng sang phải": "Scroll table right", "Cỡ chữ bảng": "Table text size", "Phóng to chữ": "Larger text", "Thu nhỏ chữ": "Smaller text", "Chỉ số": "Metric", "Chỉ số chính": "Key metrics", "Trang": "Pages", "Tìm EC": "Search EC", "Tìm NPP": "Search distributor", "Tìm giám sát": "Search supervisor", "Tìm nhà phân phối": "Search distributor", "Tìm nhân viên bán hàng": "Search sales rep", "Tìm tên hoặc mã EC": "Search EC name or code", "Tìm tên hoặc mã NVBH": "Search sales rep name or code", "Gross.VNĐ và drop size theo cấp đang xem": "Gross.VNĐ and drop size at the current level", "Gross.VNĐ và drop size": "Gross.VNĐ and drop size", "Gross.VNĐ theo ngày": "Gross.VNĐ by date", "Ngôn ngữ": "Language"};
 let LANG='vi';
-try { if (localStorage.getItem('mv-lang')==='en') LANG = 'en'; } catch (e) { }
+try { if(localStorage.getItem('mv-lang')==='en') LANG = 'en'; } catch (e){ }
 Object.assign(EN, { 'Hết': 'Out', 'Hết tồn': 'Out of stock', ' NPP hết tồn': ' distributors out', 'Tồn (tr)': 'Stock (m)', 'Ngày tồn': 'Days of stock', 'Nhóm hết tồn': 'Groups out', 'Tổng brand': 'Brand total', 'Tổng nhóm': 'Group total', 'Xem tồn theo hương': 'Show stock by variant', 'Thu gọn hương': 'Hide variants', 'Sáp khử mùi': 'Deo stick', 'Dung dịch vệ sinh': 'Intimate wash', 'Zone / NPP': 'Zone / Distributor', 'Dầu gội chai': 'Bottle shampoo', 'Dầu gội dây': 'Sachet shampoo', 'Tắm gội 2in1/3in1': '2in1/3in1 body & hair', 'Sữa tắm': 'Shower gel', 'Nước hoa': 'Fragrance', 'Sữa rửa mặt': 'Face wash', 'Tạo kiểu tóc': 'Hair styling', 'Dưới 1 thùng': 'Under 1 case', 'nhóm': 'groups' });
 const T=(x)=>(LANG==='en'&&typeof x==='string'&&Object.prototype.hasOwnProperty.call(EN, x) ? EN[x] : x);
 const nfx=(o)=>{ const f={ vi: new Intl.NumberFormat('vi-VN', o), en: new Intl.NumberFormat('en-US', o) }; return { format: (v)=>f[LANG].format(v) }; };
@@ -580,67 +580,67 @@ const nf0=nfx({ maximumFractionDigits: 0 });
 const nf1=nfx({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2=nfx({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const vnd=(v)=>{
-if (v == null||isNaN(v)) return '—';
+if(v == null||isNaN(v)) return '—';
 const a=Math.abs(v);
-if (a >= 1e9) return nf2.format(v / 1e9) + (LANG==='en' ? 'B' : ' tỷ');
-if (a >= 1e6) return nf1.format(v / 1e6) + (LANG==='en' ? 'M' : ' tr');
-if (a >= 1e3) return nf0.format(v / 1e3) + 'k';
+if(a >= 1e9) return nf2.format(v / 1e9) + (LANG==='en' ? 'B' : ' tỷ');
+if(a >= 1e6) return nf1.format(v / 1e6) + (LANG==='en' ? 'M' : ' tr');
+if(a >= 1e3) return nf0.format(v / 1e3) + 'k';
 return nf0.format(v);
 };
 const pct=(v)=>(v == null||isNaN(v) ? '—' : nf1.format(v * 100) + '%');
-const sel=(p)=>{ const s={}; for (const k in DIM) { const v=p[k]; if (Array.isArray(v)&&v.length) s[k] = new Set(v); } return s; };
+const sel=(p)=>{ const s={}; for (const k in DIM){ const v=p[k]; if(Array.isArray(v)&&v.length) s[k] = new Set(v); } return s; };
 const filter=(rows, p, except)=>{
 const s=sel(p);
 const ks=Object.keys(s).filter((k)=>!(except||[]).includes(k));
-if (!ks.length) return rows;
+if(!ks.length) return rows;
 return rows.filter((r)=>ks.every((k)=>s[k].has(r[DIM[k]])));
 };
 const r1=(x)=>Math.round(x * 10) / 10;
 const repeats=(rs)=>{
 const g=new Map();
-for (const r of rs) { const k=r.store + '|' + r.sku; let a=g.get(k); if (!a) g.set(k, (a = [])); a.push(r); }
+for (const r of rs){ const k=r.store + '|' + r.sku; let a=g.get(k); if(!a) g.set(k, (a = [])); a.push(r); }
 const m2=[], later = [], s2m = new Set(), s2x = new Set();
-for (const a of g.values()) {
+for (const a of g.values()){
 let first=a[0].order_date, n11 = false, n12 = false;
-for (const r of a) { if (r.order_date < first) first = r.order_date; if (r.order_date.slice(5, 7)==='11') n11 = true; else n12 = true; }
-for (const r of a) {
-if (n11&&n12&&r.order_date.slice(5, 7)==='12') { m2.push(r); s2m.add(r.store); }
-if (r.order_date > first) { later.push(r); s2x.add(r.store); }
+for (const r of a){ if(r.order_date < first) first = r.order_date; if(r.order_date.slice(5, 7)==='11') n11 = true; else n12 = true; }
+for (const r of a){
+if(n11&&n12&&r.order_date.slice(5, 7)==='12'){ m2.push(r); s2m.add(r.store); }
+if(r.order_date > first){ later.push(r); s2x.add(r.store); }
 }
 }
 return { m2, later, s2m, s2x };
 };
 const metrics=(rs)=>{
 const st=new Map();
-for (const r of rs) {
+for (const r of rs){
 let s=st.get(r.store);
-if (!s) st.set(r.store, (s = { m11: false, m12: false }));
-if (r.order_date.slice(5, 7)==='11') s.m11 = true; else s.m12 = true;
+if(!s) st.set(r.store, (s = { m11: false, m12: false }));
+if(r.order_date.slice(5, 7)==='11') s.m11 = true; else s.m12 = true;
 }
 let st11=0, st12 = 0, new12 = 0, ret12 = 0;
-for (const s of st.values()) {
-if (s.m11) st11++;
-if (s.m12) st12++;
-if (s.m12&&!s.m11) new12++;
-if (s.m11&&s.m12) ret12++;
+for (const s of st.values()){
+if(s.m11) st11++;
+if(s.m12) st12++;
+if(s.m12&&!s.m11) new12++;
+if(s.m11&&s.m12) ret12++;
 }
 let revenue=0, rev11 = 0, rev12 = 0, rev12_new = 0, rev12_ret = 0, pcs = 0;
-for (const r of rs) {
+for (const r of rs){
 revenue += r.value; pcs += r.pcs;
-if (r.order_date.slice(5, 7)==='11') rev11 += r.value;
-else { rev12 += r.value; if (st.get(r.store).m11) rev12_ret += r.value; else rev12_new += r.value; }
+if(r.order_date.slice(5, 7)==='11') rev11 += r.value;
+else { rev12 += r.value; if(st.get(r.store).m11) rev12_ret += r.value; else rev12_new += r.value; }
 }
 const rp=repeats(rs);
 const rev_rep=d3.sum(rp.later, (r)=>r.value);
 const stores=st.size;
 const sd=new Map();
-for (const r of rs) { let x=sd.get(r.store); if (!x) sd.set(r.store, (x = new Set())); x.add(r.order_date); }
-let nAny=0; for (const x of sd.values()) if (x.size > 1) nAny++;
+for (const r of rs){ let x=sd.get(r.store); if(!x) sd.set(r.store, (x = new Set())); x.add(r.order_date); }
+let nAny=0; for (const x of sd.values()) if(x.size > 1) nAny++;
 const o={ revenue, rev11, rev12, rev12_new, rev12_ret, rev_first: revenue - rev_rep, rev_rep, pcs, stores, st11, st12, new12, ret12,
 rep2m: rp.s2m.size, rep2x: rp.s2x.size, rep2x_any: nAny, rep_rate_any: stores ? nAny / stores : 0, rep_rate: stores ? rp.s2x.size / stores : 0, drop: stores ? r1(pcs / stores) : 0, vpo: stores ? Math.round(revenue / stores) : 0 };
-for (const [t, k] of TYPES) {
+for (const [t, k] of TYPES){
 const ts=new Set(); let tp=0;
-for (const r of rs) if (r.product_type===t) { ts.add(r.store); tp += r.pcs; }
+for (const r of rs) if(r.product_type===t){ ts.add(r.store); tp += r.pcs; }
 o['drop_' + k] = ts.size ? r1(tp / ts.size) : 0;
 }
 return o;
@@ -652,18 +652,18 @@ const GROUPS=[
 ];
 const groupStats=(rs)=>{
 const g=new Map();
-for (const r of rs) {
-let a=g.get(r.category); if (!a) g.set(r.category, (a = { nr: 0, pcs: 0, st: new Map() }));
+for (const r of rs){
+let a=g.get(r.category); if(!a) g.set(r.category, (a = { nr: 0, pcs: 0, st: new Map() }));
 a.nr += r.value; a.pcs += r.pcs;
-let m=a.st.get(r.store); if (!m) a.st.set(r.store, (m = new Map()));
-let d=m.get(r.sku); if (!d) m.set(r.sku, (d = new Set())); d.add(r.order_date);
+let m=a.st.get(r.store); if(!m) a.st.set(r.store, (m = new Map()));
+let d=m.get(r.sku); if(!d) m.set(r.sku, (d = new Set())); d.add(r.order_date);
 }
 const o={};
 GROUPS.forEach(([cat], i)=>{
 const a=g.get(cat), n = i + 1;
-if (!a) { o['nr_' + n] = 0; o['ec_' + n] = 0; o['drop_' + n] = 0; o['rep_' + n] = 0; return; }
+if(!a){ o['nr_' + n] = 0; o['ec_' + n] = 0; o['drop_' + n] = 0; o['rep_' + n] = 0; return; }
 const ec=a.st.size; let rep=0;
-for (const m of a.st.values()) { for (const d of m.values()) if (d.size > 1) { rep++; break; } }
+for (const m of a.st.values()){ for (const d of m.values()) if(d.size > 1){ rep++; break; } }
 o['nr_' + n] = a.nr; o['ec_' + n] = ec; o['drop_' + n] = ec ? r1(a.pcs / ec) : 0; o['rep_' + n] = ec ? rep / ec : 0;
 });
 return o;
@@ -679,12 +679,12 @@ const stockGroupOf=(c)=>{ const k=STOCK_SKUS.find((x)=>x.code===c); return k ? k
 const stockCases=(r)=>{ const k=STOCK_SKUS.find((x)=>x.code===r.sku_code); return Math.max(0, r.qty) / (k ? k.case : 1); };
 const stockNeed=(list)=>{
 const by=new Map();
-for (const r of list) { const g=stockGroupOf(r.sku_code); if (!g) continue; const o=by.get(g)||{ sold: false, cases: 0 }; o.sold = o.sold||!!r.sold; o.cases += stockCases(r); by.set(g, o); }
+for (const r of list){ const g=stockGroupOf(r.sku_code); if(!g) continue; const o=by.get(g)||{ sold: false, cases: 0 }; o.sold = o.sold||!!r.sold; o.cases += stockCases(r); by.set(g, o); }
 const out=new Map();
-for (const [g, o] of by) if (o.sold&&o.cases < 1) out.set(g, o.cases);
+for (const [g, o] of by) if(o.sold&&o.cases < 1) out.set(g, o.cases);
 return out;
 };
-window.mv = { STOCK_SKUS, STOCK_GROUPS, stockGroupOf, stockCases, stockNeed, T, lang: ()=>LANG, setLang: (l)=>{ LANG = l==='en' ? 'en' : 'vi'; try { localStorage.setItem('mv-lang', LANG); } catch (e) { } }, DIM, NAME, TYPES, CAT, GROUPS, nf0, nf1, vnd, pct, sel, filter, r1, metrics, repeats, groupStats };
+window.mv = { STOCK_SKUS, STOCK_GROUPS, stockGroupOf, stockCases, stockNeed, T, lang: ()=>LANG, setLang: (l)=>{ LANG = l==='en' ? 'en' : 'vi'; try { localStorage.setItem('mv-lang', LANG); } catch (e){ } }, DIM, NAME, TYPES, CAT, GROUPS, nf0, nf1, vnd, pct, sel, filter, r1, metrics, repeats, groupStats };
 })();
 </script>
 
@@ -722,20 +722,20 @@ const rows=stock.filter((r)=>(!s.region||s.region.has(r.region))&&(!s.zone||s.zo
 const SG=mv.STOCK_GROUPS;
 const node=(rs)=>{
 const o={ value: 0, avg: 0 };
-for (const [g] of SG) { o['gv_' + g] = 0; o['gn_' + g] = 0; o['gh_' + g] = 0; o['gc_' + g] = 0; o['gs_' + g] = ''; }
-for (const r of rs) {
+for (const [g] of SG){ o['gv_' + g] = 0; o['gn_' + g] = 0; o['gh_' + g] = 0; o['gc_' + g] = 0; o['gs_' + g] = ''; }
+for (const r of rs){
 o.value += r.value; o.avg += r.avg_day;
-const g=mv.stockGroupOf(r.sku_code); if (g) { o['gv_' + g] += r.value; o['gh_' + g] = 1; o['gc_' + g] += mv.stockCases(r); }
+const g=mv.stockGroupOf(r.sku_code); if(g){ o['gv_' + g] += r.value; o['gh_' + g] = 1; o['gc_' + g] += mv.stockCases(r); }
 }
 const byNpp=d3.group(rs, (r)=>r.npp_code);
 let nppNeed=0, nppZero = 0;
-for (const list of byNpp.values()) {
+for (const list of byNpp.values()){
 const ng=mv.stockNeed(list);
 for (const g of ng.keys()) o['gn_' + g]++;
-if (ng.size) nppNeed++;
-if (d3.sum(list, (r)=>r.value) <= 0) nppZero++;
+if(ng.size) nppNeed++;
+if(d3.sum(list, (r)=>r.value) <= 0) nppZero++;
 }
-if (byNpp.size===1) for (const [g] of SG) o['gs_' + g] = o['gh_' + g] ? mv.nf1.format(o['gc_' + g]) + ' ' + mv.T('thùng') : '';
+if(byNpp.size===1) for (const [g] of SG) o['gs_' + g] = o['gh_' + g] ? mv.nf1.format(o['gc_' + g]) + ' ' + mv.T('thùng') : '';
 o.npp = byNpp.size; o.npp_need = nppNeed; o.npp_zero = nppZero;
 o.need = d3.sum(SG, ([g])=>o['gn_' + g]);
 o.value_m = mv.r1(o.value / 1e6);
@@ -743,17 +743,17 @@ o.doh = o.avg > 0 ? Math.round(o.value / o.avg) : null;
 return o;
 };
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
-for (const [zone, zr] of d3.group(rows, (r)=>r.zone)) {
+for (const [zone, zr] of d3.group(rows, (r)=>r.zone)){
 out.push({ key: zone, name: zone, level: 1, parent: '', region: zr[0].region, ...node(zr) });
-for (const [ss, sr] of d3.group(zr, (r)=>r.ss||'(Chưa có SS)')) {
+for (const [ss, sr] of d3.group(zr, (r)=>r.ss||'(Chưa có SS)')){
 const sk=zone + ' ‹SS› ' + ss;
 out.push({ key: sk, name: ss, level: 1.5, parent: zone, zone, ...node(sr) });
 for (const [, nr] of d3.group(sr, (r)=>r.npp_code)) out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: sk, zone, ...node(nr) });
 }
 }
 const rk=['value_m', ...SG.map(([g])=>'gv_' + g)], rd = (k, v)=>(k==='value_m' ? mv.r1(v) : Math.round(v / 1e5) * 1e5);
-for (const x of out) if (x.level===2) for (const k of rk) x[k] = rd(k, x[k]);
-for (const x of out) if (x.level < 2) for (const k of rk) x[k] = rd(k, d3.sum(out, (y)=>(y.level===2&&(!x.level||(x.level===1 ? y.zone===x.key : y.parent===x.key)) ? y[k] : 0)));
+for (const x of out) if(x.level===2) for (const k of rk) x[k] = rd(k, x[k]);
+for (const x of out) if(x.level < 2) for (const k of rk) x[k] = rd(k, d3.sum(out, (y)=>(y.level===2&&(!x.level||(x.level===1 ? y.zone===x.key : y.parent===x.key)) ? y[k] : 0)));
 return out;
 }
 });
@@ -785,15 +785,15 @@ for (const [k, rs] of d3.group(st, (r)=>r.brand + '|' + r.group)) SK[k] = d3.gro
 mv.SA[bz][1] = SK;
 const skus=Object.values(SK).flat().map(([c])=>c);
 const NN=new Set(st.map((r)=>r.npp_code)).size, CORE = new Set();
-for (const [k, rs] of d3.group(st, (r)=>r.brand + '|' + r.group)) if (new Set(rs.map((r)=>r.npp_code)).size >= NN / 2) CORE.add(k);
+for (const [k, rs] of d3.group(st, (r)=>r.brand + '|' + r.group)) if(new Set(rs.map((r)=>r.npp_code)).size >= NN / 2) CORE.add(k);
 const npps=[];
-for (const [code, nr] of d3.group(rows, (r)=>r.npp_code)) {
+for (const [code, nr] of d3.group(rows, (r)=>r.npp_code)){
 const o={ code, zone: nr[0].zone, region: nr[0].region, name: nr[0].distributor, value: 0, avg: 0, dv: 0, out0: 0, low: 0 };
-for (const r of nr) { o.value += r.val||0; o.avg += r.avg; o.dv += r.days * r.avg; const v=vk(r); o['s_' + v] = (o['s_' + v]||0) + (r.val||0); o['q_' + v] = (o['q_' + v]||0) + r.qty; }
+for (const r of nr){ o.value += r.val||0; o.avg += r.avg; o.dv += r.days * r.avg; const v=vk(r); o['s_' + v] = (o['s_' + v]||0) + (r.val||0); o['q_' + v] = (o['q_' + v]||0) + r.qty; }
 for (const c of skus) o['so_' + c] = o['q_' + c] != null&&o['q_' + c] <= 0 ? 1 : 0;
-for (const [b, gs] of BR) {
+for (const [b, gs] of BR){
 o['bv_' + b] = d3.sum(nr, (r)=>(r.brand===b ? r.val||0 : 0));
-for (const g of gs) {
+for (const g of gs){
 const k=b + '|' + g, gr = nr.filter((r)=>r.brand===b&&r.group===g);
 const v=d3.sum(gr, (r)=>r.val||0), q = d3.sum(gr, (r)=>r.qty), c = d3.sum(gr, (r)=>r.qty / (r.case||1)), a = d3.sum(gr, (r)=>r.avg);
 o['v_' + k] = v;
@@ -809,14 +809,14 @@ const r1m=(v)=>mv.r1(v / 1e6);
 const fin=(o, list)=>{
 o.value_m = 0;
 for (const [b] of BR) o['bv_' + b] = 0;
-for (const k of keys) { o['v_' + k] = 0; o['o_' + k] = 0; o['l_' + k] = 0; }
-for (const c of skus) { o['s_' + c] = 0; o['so_' + c] = 0; }
+for (const k of keys){ o['v_' + k] = 0; o['o_' + k] = 0; o['l_' + k] = 0; }
+for (const c of skus){ o['s_' + c] = 0; o['so_' + c] = 0; }
 o.out0 = 0; o.low = 0; o.avg = 0; o.dv = 0; o.npp = list.length; o.npp_need = 0;
-for (const n of list) {
-o.value_m += n.value_m; o.avg += n.avg; o.dv += n.dv; o.out0 += n.out0; o.low += n.low; if (n.out0) o.npp_need++;
+for (const n of list){
+o.value_m += n.value_m; o.avg += n.avg; o.dv += n.dv; o.out0 += n.out0; o.low += n.low; if(n.out0) o.npp_need++;
 for (const [b] of BR) o['bv_' + b] += n['bv_' + b];
-for (const k of keys) { o['v_' + k] += n['v_' + k]; o['o_' + k] += n['o_' + k]; o['l_' + k] += n['l_' + k]; }
-for (const c of skus) { o['s_' + c] += n['s_' + c]||0; o['so_' + c] += n['so_' + c]; }
+for (const k of keys){ o['v_' + k] += n['v_' + k]; o['o_' + k] += n['o_' + k]; o['l_' + k] += n['l_' + k]; }
+for (const c of skus){ o['s_' + c] += n['s_' + c]||0; o['so_' + c] += n['so_' + c]; }
 }
 o.value_m = mv.r1(o.value_m);
 for (const [b] of BR) o['bv_' + b] = mv.r1(o['bv_' + b]);
@@ -827,13 +827,13 @@ o.need = o.out0;
 o.revenue = o.value_m + 1e-6;
 return o;
 };
-for (const n of npps) {
-n.value_m = r1m(n.value); for (const [b] of BR) n['bv_' + b] = r1m(n['bv_' + b]); for (const k of keys) n['v_' + k] = r1m(n['v_' + k]); for (const c of skus) if (n['q_' + c] != null) n['s_' + c] = r1m(n['s_' + c]);
+for (const n of npps){
+n.value_m = r1m(n.value); for (const [b] of BR) n['bv_' + b] = r1m(n['bv_' + b]); for (const k of keys) n['v_' + k] = r1m(n['v_' + k]); for (const c of skus) if(n['q_' + c] != null) n['s_' + c] = r1m(n['s_' + c]);
 n.doh = n.avg > 0 ? Math.round(n.dv / n.avg) : null; n.npp = 1; n.npp_need = n.out0 ? 1 : 0; n.need = n.out0;
 n.revenue = n.out0 * 1e6 + n.low * 1e3 + 1 / (1 + n.value_m);
 }
 const out=[fin({ key: 'Tổng', name: 'Tổng', level: 0, parent: '' }, npps)];
-for (const [zone, zn] of d3.group(npps, (n)=>n.zone)) {
+for (const [zone, zn] of d3.group(npps, (n)=>n.zone)){
 out.push(fin({ key: zone, name: zone, level: 1, parent: '', region: zn[0].region }, zn));
 for (const n of zn) out.push({ ...n, key: zone + ' › ' + n.name, level: 2, parent: zone });
 }
@@ -861,11 +861,11 @@ const rows=mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku']);
 const node=(rs)=>{
 const srA=new Set(), srS = new Set();
 const o={ mv_t: 0, mv_c: 0, mv_r: 0, dg_t: 0, dg_c: 0, dg_r: 0, ps: 0, ps_nmv: 0, ps_ndg: 0, ps_none: 0, ps_opp: 0 };
-for (const r of rs) {
-if (r.t_mv) o.mv_t++; if (r.nw&&r.mv > 0) o.mv_c++; if (r.nw&&r.mv >= 500000) o.mv_r++;
-const sk=r.distributor + '|' + r.salesrep; srA.add(sk); if (r.nw&&r.mv > 0) srS.add(sk);
-if (r.t_dg) { o.dg_t++; if (r.dg > 0) o.dg_c++; if (r.dg >= 250000) o.dg_r++; }
-if (r.perfect) { o.ps++; const nm=!(r.mv > 0), nd = r.t_dg&&!(r.dg > 0); if (nm) o.ps_nmv++; if (nd) o.ps_ndg++; if (nm&&nd) o.ps_none++; if (nm||nd) o.ps_opp++; }
+for (const r of rs){
+if(r.t_mv) o.mv_t++; if(r.nw&&r.mv > 0) o.mv_c++; if(r.nw&&r.mv >= 500000) o.mv_r++;
+const sk=r.distributor + '|' + r.salesrep; srA.add(sk); if(r.nw&&r.mv > 0) srS.add(sk);
+if(r.t_dg){ o.dg_t++; if(r.dg > 0) o.dg_c++; if(r.dg >= 250000) o.dg_r++; }
+if(r.perfect){ o.ps++; const nm=!(r.mv > 0), nd = r.t_dg&&!(r.dg > 0); if(nm) o.ps_nmv++; if(nd) o.ps_ndg++; if(nm&&nd) o.ps_none++; if(nm||nd) o.ps_opp++; }
 }
 o.mv_l = Math.max(0, o.mv_t - o.mv_c); o.dg_l = o.dg_t - o.dg_c;
 o.mv_rate = o.mv_t ? o.mv_c / o.mv_t : null; o.dg_rate = o.dg_t ? o.dg_c / o.dg_t : null;
@@ -875,12 +875,12 @@ o.revenue = o.mv_t + o.dg_t + o.ps / 1e6;
 return o;
 };
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
-for (const [zone, zr] of d3.group(rows, (r)=>r.zone)) {
+for (const [zone, zr] of d3.group(rows, (r)=>r.zone)){
 out.push({ key: zone, name: zone, level: 1, parent: '', ...node(zr) });
-for (const [ss, sr0] of d3.group(zr, (r)=>r.supervisor||'—')) {
+for (const [ss, sr0] of d3.group(zr, (r)=>r.supervisor||'—')){
 const sk=zone + ' › ' + ss;
 out.push({ key: sk, name: ss, level: 2, parent: zone, ...node(sr0) });
-for (const [npp, nr] of d3.group(sr0, (r)=>r.distributor)) {
+for (const [npp, nr] of d3.group(sr0, (r)=>r.distributor)){
 const nk=sk + ' › ' + npp;
 out.push({ key: nk, name: npp, level: 3, parent: sk, ...node(nr) });
 for (const [sr, sr_rows] of d3.group(nr, (r)=>r.salesrep)) out.push({ key: nk + ' › ' + sr, name: sr, level: 4, parent: nk, ...node(sr_rows) });
@@ -900,19 +900,19 @@ const rows=stock.filter((r)=>(!s.region||s.region.has(r.region))&&(!s.zone||s.zo
 const SG=mv.STOCK_GROUPS;
 const node=(rs)=>{
 const o={ npp: 0, npp_need: 0 };
-for (const [g] of SG) { o['gn_' + g] = 0; o['gc_' + g] = null; }
+for (const [g] of SG){ o['gn_' + g] = 0; o['gc_' + g] = null; }
 const byNpp=d3.group(rs, (r)=>r.npp_code);
-for (const list of byNpp.values()) {
+for (const list of byNpp.values()){
 o.npp++;
 const ng=mv.stockNeed(list);
-for (const [g, c] of ng) { o['gn_' + g]++; if (byNpp.size===1) o['gc_' + g] = c; }
-if (ng.size) o.npp_need++;
+for (const [g, c] of ng){ o['gn_' + g]++; if(byNpp.size===1) o['gc_' + g] = c; }
+if(ng.size) o.npp_need++;
 }
 o.revenue = o.npp_need + o.npp / 1000;
 return o;
 };
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...node(rows) }];
-for (const [zone, zr] of d3.group(rows, (r)=>r.zone)) {
+for (const [zone, zr] of d3.group(rows, (r)=>r.zone)){
 out.push({ key: zone, name: zone, level: 1, parent: '', zone, ...node(zr) });
 for (const [, nr] of d3.group(zr, (r)=>r.npp_code)) out.push({ key: zone + ' › ' + nr[0].distributor, name: nr[0].distributor, level: 2, parent: zone, zone, npp_key: zone + ' › ' + nr[0].distributor, ...node(nr) });
 }
@@ -957,7 +957,7 @@ const node=(rs)=>{
 const stores=new Set(rs.map((r)=>r.store)).size, pcs = d3.sum(rs, (r)=>r.pcs), revenue = d3.sum(rs, (r)=>r.value);
 const rep2x=mv.repeats(rs).s2x.size;
 const o={ revenue, share: total ? revenue / total : 0, stores, pcs, drop: stores ? mv.r1(pcs / stores) : 0, vpo: stores ? Math.round(revenue / stores) : 0 };
-for (const [t, k] of mv.TYPES) {
+for (const [t, k] of mv.TYPES){
 const tr=rs.filter((r)=>r.product_type===t);
 const st=new Set(tr.map((r)=>r.store)).size, tp = d3.sum(tr, (r)=>r.pcs);
 o['rev_' + k] = d3.sum(tr, (r)=>r.value); o['st_' + k] = st; o['pcs_' + k] = tp; o['drop_' + k] = st ? mv.r1(tp / st) : 0;
@@ -966,8 +966,8 @@ o.rep2x = rep2x; o.rep2x_rate = stores ? rep2x / stores : 0;
 return o;
 };
 const walk=(rs, lvl, prefix)=>{
-if (lvl >= LV.length) return;
-for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])) {
+if(lvl >= LV.length) return;
+for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])){
 const key=prefix ? prefix + ' › ' + name : name;
 out.push({ key, name, level: lvl + 1, parent: prefix, ...node(sub.filter((r)=>!r.g)) });
 walk(sub, lvl + 1, key);
@@ -1041,7 +1041,7 @@ return o;
 }
 });
 
-window.mvGh=(rows, focus)=>{ const s=new Set(rows.map((r)=>r.salesrep)), g=new Map(); for (const r of mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku'])) if (!s.has(r.salesrep)&&!g.has(r.salesrep)) g.set(r.salesrep, { region: r.region, zone: r.zone, supervisor: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, g: 1 }); return rows.concat([...g.values()]); };
+window.mvGh=(rows, focus)=>{ const s=new Set(rows.map((r)=>r.salesrep)), g=new Map(); for (const r of mv.filter(focus, dash.params(), ['date', 'cat', 'ptype', 'sku'])) if(!s.has(r.salesrep)&&!g.has(r.salesrep)) g.set(r.salesrep, { region: r.region, zone: r.zone, supervisor: r.supervisor, distributor: r.distributor, salesrep: r.salesrep, g: 1 }); return rows.concat([...g.values()]); };
 dash.calc('tree', {
 inputs: ['inv', 'focus'], title: 'Cây Zone → SS',
 description: '-',
@@ -1050,8 +1050,8 @@ const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...mv.metrics(rows) }];
 const walk=(rs, lvl, prefix)=>{
-if (lvl >= LV.length) return;
-for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])) {
+if(lvl >= LV.length) return;
+for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])){
 const key=prefix ? prefix + ' › ' + name : name;
 out.push({ key, name, level: lvl + 1, parent: prefix, ...mv.metrics(sub.filter((r)=>!r.g)) });
 walk(sub, lvl + 1, key);
@@ -1069,7 +1069,7 @@ fn: (inv, psu)=>{
 const P=dash.params(), A=mv.filter(inv, P).filter((r)=>r.ps).concat(mv.filter(psu, P, ['date', 'cat', 'ptype', 'sku']).map((r)=>({ ...r, g: 1 }))), B=new Set(mv.filter(inv, P, ['date']).filter((r)=>r.ps).map((r)=>r.store));
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'], f=(rs)=>({ ...mv.metrics(rs.filter((r)=>!r.g)), psn: rs.filter((r)=>r.g).length, psc: rs.filter((r)=>r.g&&!B.has(r.store)).length });
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', ...f(A) }];
-const walk=(rs, l, p)=>{ if (l >= LV.length) return; for (const [n, s] of d3.group(rs, (r)=>r[LV[l]])) { const k=p ? p + ' › ' + n : n; out.push({ key: k, name: n, level: l + 1, parent: p, ...f(s) }); walk(s, l + 1, k); } };
+const walk=(rs, l, p)=>{ if(l >= LV.length) return; for (const [n, s] of d3.group(rs, (r)=>r[LV[l]])){ const k=p ? p + ' › ' + n : n; out.push({ key: k, name: n, level: l + 1, parent: p, ...f(s) }); walk(s, l + 1, k); } };
 walk(A, 0, '');
 return out;
 }
@@ -1083,8 +1083,8 @@ const rows=mv.filter(inv, dash.params());
 const LV=['zone', 'supervisor', 'distributor', 'salesrep'];
 const out=[{ key: 'Tổng', name: 'Tổng', level: 0, parent: '', revenue: d3.sum(rows, (r)=>r.value), ...mv.groupStats(rows) }];
 const walk=(rs, lvl, prefix)=>{
-if (lvl >= LV.length) return;
-for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])) {
+if(lvl >= LV.length) return;
+for (const [name, sub] of d3.group(rs, (r)=>r[LV[lvl]])){
 const key=prefix ? prefix + ' › ' + name : name;
 out.push({ key, name, level: lvl + 1, parent: prefix, revenue: d3.sum(sub, (r)=>r.value), ...mv.groupStats(sub) });
 walk(sub, lvl + 1, key);
@@ -1125,7 +1125,7 @@ return { sku, product_type: rs[0].product_type, revenue, share: total ? revenue 
 </script>
 
 <script>
-(function () {
+(function (){
 const { DIM, NAME, TYPES, CAT, nf0, nf1, vnd, pct, T } = mv;
 const TCOLOR={ 'Dầu gội': 'var(--t-dg)', 'Tắm gội 3in1': 'var(--t-g3)', 'Lăn khử mùi': 'var(--t-lan)', 'Xịt khử mùi': 'var(--t-xit)' };
 const BYNAME={ region: 'Miền', zone: 'Vùng', ss: 'Giám sát (SS)', npp: 'Nhà phân phối', nvbh: 'Nhân viên bán hàng' };
@@ -1134,7 +1134,7 @@ const list=(k)=>{ const v=params()[k]; return Array.isArray(v) ? v : []; };
 const setList=(k, arr)=>dash.setParams({ [k]: arr });
 const toggle=(k, v)=>{ const a=list(k); setList(k, a.includes(v) ? a.filter((x)=>x!==v) : a.concat([v])); };
 const fdate=(s)=>s.slice(8, 10) + '/' + s.slice(5, 7);
-const el=(tag, cls, text)=>{ const e=document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const el=(tag, cls, text)=>{ const e=document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const inv=()=>dash.data('inv');
 let sortKey='revenue', sortDir = -1, lastDate = null;
 const LVNAME=['', 'Zone', 'NPP', 'NVBH'];
@@ -1145,9 +1145,9 @@ const SVI=["<path d=\"M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4\" fill=\"none\" str
 { const s=document.getElementById('zone-perf'), c=s.cloneNode(true); c.id='ps-perf'; c.querySelector('h2 .l-vi').textContent='Perfect Store theo Zone'; c.querySelector('h2 .l-en').textContent='Perfect Store by Zone'; c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open='ps'; }); c.querySelector('[data-draw=zone-body]').dataset.draw='ps-body'; c.querySelector('[data-draw=zone-foot]').dataset.draw='ps-foot'; c.querySelector('table').dataset.source='pstree'; const [g, h]=c.querySelectorAll('thead tr'); const q=el('th', 'gb', 'PS'); q.colSpan=4; g.children[0].after(q); h.children[0].after(el('th', 'gb', 'Số PS'), el('th', '', 'PS đã bán YTD'), el('th', '', 'PS chưa bán YTD'), el('th', '', '% PS chưa bán YTD')); s.after(c); openSets.ps=new Set(); BODY.ps='ps-body'; LVN.ps=LVN.focus; }
 document.querySelectorAll('#sa-npp').forEach((t)=>{
 let prev=t;
-for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]) {
+for (const [sf, nm, en] of [['fo', 'Food (Thuận Phát)', 'Food'], ['fe', 'Female (Oliv, Purite, Lashe)', 'Female']]){
 const c=t.cloneNode(true); c.id = 'sa-npp-' + sf; c.dataset.k = 'stock' + sf;
-c.querySelectorAll('[data-draw^="sa-"]').forEach((e)=>{ if (/^sa-(head|body|foot)$/.test(e.dataset.draw)) e.dataset.draw += '-' + sf; });
+c.querySelectorAll('[data-draw^="sa-"]').forEach((e)=>{ if(/^sa-(head|body|foot)$/.test(e.dataset.draw)) e.dataset.draw += '-' + sf; });
 c.querySelectorAll('[data-open]').forEach((e)=>{ e.dataset.open = 'stock' + sf; });
 c.querySelectorAll('[data-source="satree"]').forEach((e)=>{ e.dataset.source = 'satree_' + sf; });
 const bt=c.querySelector('.sa-bzt'); bt.firstChild.textContent = en.toUpperCase(); bt.lastChild.textContent = nm.replace(/^\w+ \((.*)\)$/, '$1').replace(/, /g, ' · ');
@@ -1156,24 +1156,24 @@ prev.after(c); prev = c;
 });
 const SORT={};
 const srt=(name, list)=>{
-const st=SORT[name]; if (!st||!list) return list;
+const st=SORT[name]; if(!st||!list) return list;
 const { f, dir } = st;
 return list.slice().sort((a, b)=>{
 const x=a[f], y = b[f];
 const xn=x == null||x==='', yn = y == null||y==='';
-if (xn||yn) return xn&&yn ? 0 : xn ? 1 : -1;
+if(xn||yn) return xn&&yn ? 0 : xn ? 1 : -1;
 return (typeof x==='number'&&typeof y==='number' ? x - y : String(x).localeCompare(String(y), 'vi', { numeric: true })) * dir;
 });
 };
 document.addEventListener('click', (e)=>{
 const th=e.target.closest&&e.target.closest('table.mt thead th[data-field]');
-if (!th||th.closest('#matrix')||th.querySelector('input')) return;
+if(!th||th.closest('#matrix')||th.querySelector('input')) return;
 const table=th.closest('table'), tb = table.querySelector('tbody[data-draw]');
-if (!tb) return;
+if(!tb) return;
 const name=tb.dataset.draw, f = th.dataset.sortf||th.dataset.field;
 const cur=SORT[name];
 SORT[name] = { f, dir: cur&&cur.f===f ? -cur.dir : (f==='name'||f==='store_name'||f==='salesrep'||f==='sku' ? 1 : -1) };
-table.querySelectorAll('thead th[data-field]').forEach((h)=>{ if (h===th) h.setAttribute('aria-sort', SORT[name].dir < 0 ? 'descending' : 'ascending'); else h.removeAttribute('aria-sort'); });
+table.querySelectorAll('thead th[data-field]').forEach((h)=>{ if(h===th) h.setAttribute('aria-sort', SORT[name].dir < 0 ? 'descending' : 'ascending'); else h.removeAttribute('aria-sort'); });
 dash.draw(name);
 });
 
@@ -1181,7 +1181,7 @@ const syncControls=()=>{
 const by=params().by||'zone';
 document.querySelectorAll('.seg button[data-by]').forEach((b)=>b.setAttribute('aria-pressed', String(b.dataset.by===by)));
 document.querySelectorAll('#matrix th.sort').forEach((th)=>{
-if (th.dataset.sort===sortKey) th.setAttribute('aria-sort', sortDir < 0 ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
+if(th.dataset.sort===sortKey) th.setAttribute('aria-sort', sortDir < 0 ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
 });
 };
 dash.onData(syncControls);
@@ -1190,24 +1190,24 @@ const en=mv.lang()==='en';
 document.querySelectorAll('.mv').forEach((m)=>m.classList.toggle('mv-en', en));
 document.querySelectorAll('.mv-lang button').forEach((b)=>b.setAttribute('aria-pressed', String(b.dataset.lang===mv.lang())));
 ['aria-label', 'placeholder', 'title'].forEach((a)=>document.querySelectorAll('[data-en-' + a + ']').forEach((e)=>{
-if (!e.hasAttribute('data-vi-' + a)) e.setAttribute('data-vi-' + a, e.getAttribute(a)||'');
+if(!e.hasAttribute('data-vi-' + a)) e.setAttribute('data-vi-' + a, e.getAttribute(a)||'');
 e.setAttribute(a, en ? e.getAttribute('data-en-' + a) : e.getAttribute('data-vi-' + a));
 }));
 };
 applyLang();
 document.querySelectorAll('.mv-lang button').forEach((b)=>b.addEventListener('click', ()=>{
-if (b.dataset.lang===mv.lang()) return;
+if(b.dataset.lang===mv.lang()) return;
 mv.setLang(b.dataset.lang); applyLang();
 [...new Set([...document.querySelectorAll('[data-draw]')].map((e)=>e.dataset.draw))].forEach((nm)=>dash.draw(nm));
 }));
 document.querySelectorAll('.seg button[data-by]').forEach((b)=>b.addEventListener('click', ()=>dash.setParams({ by: b.dataset.by })));
 document.querySelectorAll('#matrix th.sort').forEach((th)=>th.addEventListener('click', ()=>{
 const k=th.dataset.sort;
-if (sortKey===k) sortDir = -sortDir; else { sortKey = k; sortDir = k==='key' ? 1 : -1; }
+if(sortKey===k) sortDir = -sortDir; else { sortKey = k; sortDir = k==='key' ? 1 : -1; }
 syncControls(); dash.draw('matrix-body');
 }));
 document.querySelectorAll('#mv-clear-all').forEach((b)=>b.addEventListener('click', ()=>{
-const o={}; Object.keys(DIM).forEach((k)=>{ o[k] = []; }); dash.setParams(o); for (const n in PX) { const D=pxDoc(n); if (D) { pxAll(D, n); if (mv.page===n) pxDraw(n); } }
+const o={}; Object.keys(DIM).forEach((k)=>{ o[k] = []; }); dash.setParams(o); for (const n in PX){ const D=pxDoc(n); if(D){ pxAll(D, n); if(mv.page===n) pxDraw(n); } }
 }));
 const allDates=()=>{ const d=inv(); return d.status==='ok' ? [...new Set(d.data.map((r)=>r.order_date))].sort() : []; };
 document.querySelectorAll('#d-nov').forEach((b)=>b.addEventListener('click', ()=>setList('date', allDates().filter((d)=>d.slice(5, 7)==='11'))));
@@ -1220,9 +1220,9 @@ dash.draw('active', (box)=>{
 box.replaceChildren();
 const p=params();
 let any=false;
-for (const k of Object.keys(DIM)) {
+for (const k of Object.keys(DIM)){
 const a=Array.isArray(p[k]) ? p[k] : [];
-if (!a.length) continue;
+if(!a.length) continue;
 any = true;
 const label=k==='date' ? (a.length > 3 ? a.length + T(' ngày') : a.map(fdate).join(', ')) : k==='cat' ? a.map((x)=>T(CAT[x]||x)).join(', ') : (a.length > 2 ? a.length + T(' mục') : a.join(', '));
 const b=el('button', 'mv-fchip'); b.type = 'button'; b.title = T('Bỏ lọc ') + NAME[k];
@@ -1246,7 +1246,7 @@ s.classList.toggle('on', n > 0);
 dash.draw('sl-' + k, (box)=>{
 const d=srcFor(k);
 box.classList.toggle('dash-skeleton', d.status==='loading');
-if (d.status!=='ok') { box.replaceChildren(el('span', 'sl-more', d.status==='error' ? 'Không tải được dữ liệu.' : '—')); return; }
+if(d.status!=='ok'){ box.replaceChildren(el('span', 'sl-more', d.status==='error' ? 'Không tải được dữ liệu.' : '—')); return; }
 const avail=availOf(k, d);
 const chosen=new Set(list(k));
 let values=[...new Set(d.data.map((r)=>r[DIM[k]]))];
@@ -1254,7 +1254,7 @@ values = opts&&opts.order ? opts.order.filter((v)=>values.includes(v)) : values.
 const q=(document.getElementById('q-' + k)||{}).value;
 const needle=q ? q.trim().toLowerCase() : '';
 let shown=values.filter((v)=>chosen.has(v)||avail.has(v));
-if (needle) shown = shown.filter((v)=>v.toLowerCase().includes(needle));
+if(needle) shown = shown.filter((v)=>v.toLowerCase().includes(needle));
 shown.sort((a, b)=>(chosen.has(b) - chosen.has(a)));
 const cap=150;
 box.replaceChildren(...shown.slice(0, cap).map((v)=>{
@@ -1262,12 +1262,12 @@ const lab=el('label', 'sl-opt' + (avail.has(v) ? '' : ' dim'));
 const cb=document.createElement('input'); cb.type = 'checkbox'; cb.checked = chosen.has(v);
 cb.addEventListener('change', ()=>toggle(k, v));
 lab.append(cb);
-if (opts&&opts.color) { const sw=el('i', 'sl-sw'); sw.style.background = opts.color(v); lab.append(sw); }
+if(opts&&opts.color){ const sw=el('i', 'sl-sw'); sw.style.background = opts.color(v); lab.append(sw); }
 lab.append(el('span', null, opts&&opts.label ? opts.label(v) : v));
 return lab;
 }));
-if (shown.length > cap) box.append(el('span', 'sl-more', T('Còn ') + (shown.length - cap) + T(' mục, gõ để tìm.')));
-if (!shown.length) box.append(el('span', 'sl-more', T('Không có giá trị nào khớp.')));
+if(shown.length > cap) box.append(el('span', 'sl-more', T('Còn ') + (shown.length - cap) + T(' mục, gõ để tìm.')));
+if(!shown.length) box.append(el('span', 'sl-more', T('Không có giá trị nào khớp.')));
 });
 };
 slicer('region', { order: ['NORTH', 'CENTRAL', 'SOUTH'] });
@@ -1282,18 +1282,18 @@ slicer('sku');
 dash.draw('st-date', (s)=>{ const n=list('date').length, tot = allDates().length; s.textContent = n ? n + '/' + tot + T(' ngày') : T('Tất cả') + (tot ? ' (' + tot + ')' : ''); s.classList.toggle('on', n > 0); });
 dash.draw('sl-date', (box)=>{
 const d=inv();
-if (d.status!=='ok') { box.replaceChildren(el('span', 'sl-more', '—')); return; }
+if(d.status!=='ok'){ box.replaceChildren(el('span', 'sl-more', '—')); return; }
 const avail=new Set(mv.filter(d.data, params(), ['date']).map((r)=>r.order_date));
 const chosen=new Set(list('date'));
 const all=allDates();
 const nodes=[];
 const months=[['2026-11', T('Tháng 11/2026'), 30], ['2026-12', T('Tháng 12/2026'), 31]];
-for (const [ym, title, days] of months) {
+for (const [ym, title, days] of months){
 nodes.push(el('div', 'cal-m', title));
 ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((w)=>nodes.push(el('div', 'cal-h', T(w))));
 const first=new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)).getUTCDay();
 for (let i=0; i < (first + 6) % 7; i++) nodes.push(el('div'));
-for (let day=1; day <= days; day++) {
+for (let day=1; day <= days; day++){
 const iso=ym + '-' + String(day).padStart(2, '0');
 const b=el('button', 'cal-d' + (chosen.has(iso) ? ' on' : ''), String(day));
 b.type = 'button';
@@ -1301,7 +1301,7 @@ b.disabled = !avail.has(iso)&&!chosen.has(iso);
 b.setAttribute('aria-pressed', String(chosen.has(iso)));
 b.setAttribute('aria-label', fdate(iso));
 b.addEventListener('click', (ev)=>{
-if (ev.shiftKey&&lastDate) {
+if(ev.shiftKey&&lastDate){
 const [a, z] = [lastDate, iso].sort();
 const range=all.filter((x)=>x >= a&&x <= z);
 setList('date', [...new Set(list('date').concat(range))]);
@@ -1317,7 +1317,7 @@ box.replaceChildren(...nodes);
 const single=(name, id, pick, fmt)=>dash.draw(name, (e)=>{
 const d=dash.data(id);
 e.classList.toggle('dash-skeleton', d.status==='loading');
-if (d.status!=='ok'||!d.data||!d.data.length) { e.textContent = d.status==='error' ? T('Lỗi') : '—'; return; }
+if(d.status!=='ok'||!d.data||!d.data.length){ e.textContent = d.status==='error' ? T('Lỗi') : '—'; return; }
 e.textContent = fmt(pick(d.data));
 });
 single('k-rev', 'kpi', (r)=>r[0].revenue, vnd);
@@ -1326,7 +1326,7 @@ single('k-drop', 'kpi', (r)=>r[0].drop, (v)=>nf1.format(v));
 single('k-vpo', 'kpi', (r)=>r[0].vpo, vnd);
 const seg=(s)=>(r)=>r.find((x)=>x.seg===s);
 single('k-rep', 'rep', (r)=>seg('2x')(r).rate, pct);
-for (const s of ['2m', '2x']) {
+for (const s of ['2m', '2x']){
 single(`r${s}-stores`, 'rep', (r)=>seg(s)(r).stores, (v)=>nf0.format(v));
 single(`r${s}-rate`, 'rep', (r)=>seg(s)(r).rate, pct);
 single(`r${s}-val`, 'rep', (r)=>seg(s)(r).rep_value, vnd);
@@ -1337,8 +1337,8 @@ single('r2x-tot', 'rep', (r)=>seg('2x')(r).total_value, vnd);
 
 dash.draw('types', (box)=>{
 const d=dash.data('bytype');
-if (d.status==='error') { box.replaceChildren(el('p', 'mv-err', 'Không tải được phần này.')); return; }
-if (d.status!=='ok') { box.replaceChildren(); box.classList.add('dash-skeleton'); return; }
+if(d.status==='error'){ box.replaceChildren(el('p', 'mv-err', 'Không tải được phần này.')); return; }
+if(d.status!=='ok'){ box.replaceChildren(); box.classList.add('dash-skeleton'); return; }
 box.classList.remove('dash-skeleton');
 box.replaceChildren(...d.data.map((t)=>{
 const c=el('div', 'tcard');
@@ -1354,18 +1354,18 @@ row(T('EC mua'), nf0.format(t.stores), 'stores');
 row(T('Độ phủ'), pct(t.reach), 'reach');
 row('VPO', vnd(t.vpo), 'vpo');
 const pk={ 'Dầu gội': 'dg', 'Tắm gội 3in1': 'g3', 'Lăn khử mùi': 'lan', 'Xịt khử mùi': 'xit' }[t.product_type];
-if (pk) { const im=el('i', 'pkimg pk-' + pk + ' tcard-pk'); im.setAttribute('aria-hidden', 'true'); c.classList.add('has-pk'); c.append(im); }
+if(pk){ const im=el('i', 'pkimg pk-' + pk + ' tcard-pk'); im.setAttribute('aria-hidden', 'true'); c.classList.add('has-pk'); c.append(im); }
 c.append(h, dr, dl);
 return c;
 }));
 });
 
 const dmy=(x)=>x.slice(8, 10) + '/' + x.slice(5, 7);
-dash.draw('period', (e)=>{ const a=allDates(); if (a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]) + '/' + a[a.length - 1].slice(0, 4); });
+dash.draw('period', (e)=>{ const a=allDates(); if(a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]) + '/' + a[a.length - 1].slice(0, 4); });
 const rng=(x, y)=>(x.slice(0, 7)===y.slice(0, 7)&&x.slice(8) <= '02' ? 'MTD ' : '') + (x===y ? '' : dmy(x) + ' – ') + dmy(y) + '/' + y.slice(0, 4);
-dash.draw('mtd', (e)=>{ const a=allDates(); if (!a.length) return; const s=list('date').length ? list('date').slice().sort() : a; e.textContent = rng(s[0], s[s.length - 1]); });
-dash.draw('mtdf', (e)=>{ const a=allDates(); if (a.length) { const z=a[a.length - 1]; e.textContent = rng(z.slice(0, 8) + '01', z); } });
-dash.draw('decl', (e)=>{ const a=allDates().filter((d)=>d.slice(5, 7)==='12'); if (a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]); });
+dash.draw('mtd', (e)=>{ const a=allDates(); if(!a.length) return; const s=list('date').length ? list('date').slice().sort() : a; e.textContent = rng(s[0], s[s.length - 1]); });
+dash.draw('mtdf', (e)=>{ const a=allDates(); if(a.length){ const z=a[a.length - 1]; e.textContent = rng(z.slice(0, 8) + '01', z); } });
+dash.draw('decl', (e)=>{ const a=allDates().filter((d)=>d.slice(5, 7)==='12'); if(a.length) e.textContent = dmy(a[0]) + ' – ' + dmy(a[a.length - 1]); });
 dash.draw('sync', (e)=>{
 const d=dash.data('inv');
 const m=d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>x.label==='Dữ liệu cập nhật lúc') : null;
@@ -1373,11 +1373,11 @@ const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value);
 e.textContent = t ? '🕒 ' + T('Dữ liệu cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t[3] + '/' + t[2] + '/' + t[1] + ' ▾' : '';
 });
 {
-const UPD=[['Doanh số Maverick', 'inv', '23:20 23/12'], ['Focus T12 · One Page', 'focus', '23:20 23/12'], ['Dầu gội dây T12', '23:59 22/12', '23:20 23/12'], ['Tồn kho Maverick', 'stock', '23:20 23/12'], ['Tồn kho NPP', 'stockall', '23:20 23/12'], ['Tồn kho DC', 'File SA 23/12 · DC Daily 7', '09:30 23/12'], ['Data Raw tồn kho', 'Tồn 22:41 23/12 · DS 23/12 (một phần)', '23:20 23/12']];
+const UPD=[['Doanh số Maverick', 'inv', '23:20 23/12'], ['Focus T12 · One Page', 'focus', '23:20 23/12'], ['Dầu gội dây T12', '23:59 22/12', '23:20 23/12'], ['Tồn kho Maverick', 'stock', '23:20 23/12'], ['Tồn kho NPP', 'stockall', '23:20 23/12'], ['Tồn kho DC', 'File SA 24/12 · Lô 24/12', '10:50 24/12'], ['Data Raw tồn kho', 'Tồn 22:41 23/12 · DS 23/12 (một phần)', '23:20 23/12']];
 const hm=(k)=>{ const d=dash.data(k), m = d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>/cập nhật lúc/.test(x.label)) : null, t = m&&/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.value); return t ? t[3] + ':' + t[4] + ' ' + t[2] + '/' + t[1] : '–'; };
 const b=document.getElementById('mv-upb'), pn = document.createElement('div');
 pn.className = 'mv-upd'; pn.hidden = true; document.body.append(pn);
-const el=(g, x, c)=>{ const n=document.createElement(g); n.textContent = x; if (c) n.className = c; return n; };
+const el=(g, x, c)=>{ const n=document.createElement(g); n.textContent = x; if(c) n.className = c; return n; };
 const open=()=>{
 const tb=document.createElement('table'), hr = document.createElement('tr');
 ['Hạng mục', 'Số liệu tính đến', 'Lên app lúc'].forEach((x)=>hr.append(el('th', T(x))));
@@ -1387,20 +1387,20 @@ pn.replaceChildren(tb); pn.hidden = false;
 const rc=b.getBoundingClientRect();
 pn.style.top = Math.round(rc.bottom + 6) + 'px'; pn.style.left = Math.max(12, Math.min(Math.round(rc.left), innerWidth - pn.offsetWidth - 12)) + 'px';
 };
-b.addEventListener('click', (e)=>{ e.stopPropagation(); if (pn.hidden) open(); else pn.hidden = true; });
-document.addEventListener('click', (e)=>{ if (!pn.contains(e.target)) pn.hidden = true; });
-addEventListener('keydown', (e)=>{ if (e.key==='Escape') pn.hidden = true; });
+b.addEventListener('click', (e)=>{ e.stopPropagation(); if(pn.hidden) open(); else pn.hidden = true; });
+document.addEventListener('click', (e)=>{ if(!pn.contains(e.target)) pn.hidden = true; });
+addEventListener('keydown', (e)=>{ if(e.key==='Escape') pn.hidden = true; });
 addEventListener('scroll', ()=>{ pn.hidden = true; }, { passive: true });
 }
 const timegone=()=>{
 const d=dash.data('inv');
 const m=d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>x.label==='Dữ liệu cập nhật lúc') : null;
 const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2})/.exec(m.value);
-if (!t) return null;
+if(!t) return null;
 const y=+t[1], mo = +t[2], day = +t[3], h = +t[4];
 const last=h >= 18 ? day : day - 1, dim = new Date(y, mo, 0).getDate();
 let total=0, gone = 0;
-for (let i=1; i <= dim; i++) if (new Date(y, mo - 1, i).getDay()!==0) { total++; if (i <= last) gone++; }
+for (let i=1; i <= dim; i++) if(new Date(y, mo - 1, i).getDay()!==0){ total++; if(i <= last) gone++; }
 return total ? gone / total : null;
 };
 window.mvTimegone = timegone;
@@ -1408,31 +1408,31 @@ dash.draw('timegone', (e)=>{
 const d=dash.data('inv');
 const m=d&&d.status==='ok'&&Array.isArray(d.meta) ? d.meta.find((x)=>x.label==='Dữ liệu cập nhật lúc') : null;
 const t=m&&/^(\d{4})-(\d{2})-(\d{2})T(\d{2})/.exec(m.value);
-if (!t) { e.replaceChildren(); return; }
+if(!t){ e.replaceChildren(); return; }
 const y=+t[1], mo = +t[2], day = +t[3], h = +t[4];
 const last=h >= 18 ? day : day - 1, dim = new Date(y, mo, 0).getDate();
 let total=0, gone = 0;
-for (let i=1; i <= dim; i++) if (new Date(y, mo - 1, i).getDay()!==0) { total++; if (i <= last) gone++; }
+for (let i=1; i <= dim; i++) if(new Date(y, mo - 1, i).getDay()!==0){ total++; if(i <= last) gone++; }
 e.replaceChildren(el('b', null, 'Timegone ' + pct(gone / total)));
 });
 dash.draw('by-label', (e)=>{ e.textContent = T('Zone → NPP → NVBH'); });
 dash.draw('by-label2', (e)=>{ e.textContent = 'Zone'; });
 dash.draw('by-col', (e)=>{ e.textContent = 'Zone / NPP / NVBH'; });
 const ZRE=/^(0|0,0|0\.0|0%|0,0%|0\.0%|–|—)$/;
-const td=(text, cls)=>{ const c=el('td', cls, text); if (typeof text==='string'&&ZRE.test(text.trim())&&!(cls||'').includes('nz')) c.classList.add('zero'); return c; };
-const tdv=(v, cls)=>{ const c=td(vnd(v), cls); if (v != null&&!isNaN(v)) c.dataset.v = v; return c; };
+const td=(text, cls)=>{ const c=el('td', cls, text); if(typeof text==='string'&&ZRE.test(text.trim())&&!(cls||'').includes('nz')) c.classList.add('zero'); return c; };
+const tdv=(v, cls)=>{ const c=td(vnd(v), cls); if(v != null&&!isNaN(v)) c.dataset.v = v; return c; };
 const judge=(v, avg)=>(!avg||!v ? '' : v > avg * 1.1 ? 'hi' : v < avg * 0.9 ? 'lo' : '');
 const msg=(tb, n, text, cls)=>{ const tr=el('tr'); const c=td(text, cls); c.colSpan = n; c.style.textAlign = 'left'; tr.append(c); tb.replaceChildren(tr); };
 
 dash.draw('matrix-body', (tb)=>{
 const d=dash.data('matrix');
-if (d.status==='loading') { msg(tb, 15, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 15, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
-if (!d.data.length) { msg(tb, 15, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
+if(d.status==='loading'){ msg(tb, 15, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 15, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
+if(!d.data.length){ msg(tb, 15, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
 const k=dash.data('kpi'), bt = dash.data('bytype'), rp = dash.data('rep');
 const avg={ drop: k.status==='ok' ? k.data[0].drop : 0, rep: rp.status==='ok' ? rp.data[1].rate : 0 };
-if (bt.status==='ok') TYPES.forEach(([t, key], i)=>{ avg['drop_' + key] = bt.data[i].drop; });
+if(bt.status==='ok') TYPES.forEach(([t, key], i)=>{ avg['drop_' + key] = bt.data[i].drop; });
 const kids=d3.group(d.data, (r)=>r.parent);
 const max=d3.max(d.data.filter((r)=>r.level===1), (x)=>x.revenue)||1;
 const open=openSets.ov;
@@ -1441,24 +1441,24 @@ const cmp=(a, b)=>{ const x=a[sk], y = b[sk]; return (typeof x==='string' ? x.lo
 const out=[];
 const FL=(window.mvFlat||{}).ov||0;
 const add=(parent)=>{
-for (const x of (FL ? d.data.filter((r)=>r.level===FL) : kids.get(parent)||[]).slice().sort(cmp)) {
+for (const x of (FL ? d.data.filter((r)=>r.level===FL) : kids.get(parent)||[]).slice().sort(cmp)){
 const tr=el('tr', FL ? 'lf' : 'l' + x.level);
 tr.dataset.key = encodeURIComponent(x.key);
-{ const o={ z: '', s: '', n: '' }; String(x.key).split(' › ').forEach((p, i)=>{ const l=LVNAME[i + 1]; if (l==='Zone') o.z = p; else if (l==='NPP') o.n = p; }); tr.dataset.org = JSON.stringify(o); }
+{ const o={ z: '', s: '', n: '' }; String(x.key).split(' › ').forEach((p, i)=>{ const l=LVNAME[i + 1]; if(l==='Zone') o.z = p; else if(l==='NPP') o.n = p; }); tr.dataset.org = JSON.stringify(o); }
 const hasKids=!FL&&x.level < 3&&kids.has(x.key);
 const name=td(null);
 const tg=el('button', 'tg' + (hasKids ? '' : ' leaf'), open.has(x.key) ? '▾' : '▸');
 tg.type = 'button';
 tg.setAttribute('aria-expanded', String(open.has(x.key)));
 tg.setAttribute('aria-label', (open.has(x.key) ? T('Đóng ') : T('Mở ')) + x.name);
-if (hasKids) tg.addEventListener('click', ()=>{ if (open.has(x.key)) open.delete(x.key); else open.add(x.key); dash.draw('matrix-body'); });
+if(hasKids) tg.addEventListener('click', ()=>{ if(open.has(x.key)) open.delete(x.key); else open.add(x.key); dash.draw('matrix-body'); });
 name.title = LVNAME[x.level] + ': ' + x.name;
-if (FL) { const w=el('span', null, x.name); if (x.parent) w.append(el('span', 'pp', x.parent)); name.append(tg, w); }
+if(FL){ const w=el('span', null, x.name); if(x.parent) w.append(el('span', 'pp', x.parent)); name.append(tg, w); }
 else name.append(tg, el('span', null, x.name));
 const rev=td(null); rev.dataset.v = x.revenue; const w=el('span', 'dbar'); const bar=el('i'); bar.style.width = Math.max(2, Math.min(1, x.revenue / max) * 28) + 'px';
 w.append(el('span', null, vnd(x.revenue)), bar); rev.append(w);
 const cells=[name, rev, td(nf0.format(x.stores)), td(nf1.format(x.drop), judge(x.drop, avg.drop)), tdv(x.vpo)];
-for (const [, key] of TYPES) {
+for (const [, key] of TYPES){
 const st=x['st_' + key];
 cells.push(td(st ? nf0.format(st) : '–', 'gb' + (st ? '' : ' zero')));
 cells.push(td(st ? nf1.format(x['drop_' + key]) : '–', st ? judge(x['drop_' + key], avg['drop_' + key]) : 'zero'));
@@ -1466,7 +1466,7 @@ cells.push(td(st ? nf1.format(x['drop_' + key]) : '–', st ? judge(x['drop_' + 
 cells.push(td(nf0.format(x.rep2x), 'gb'), td(pct(x.rep2x_rate), judge(x.rep2x_rate, avg.rep)));
 tr.append(...cells);
 out.push(tr);
-if (hasKids&&open.has(x.key)) add(x.key);
+if(hasKids&&open.has(x.key)) add(x.key);
 }
 };
 add('');
@@ -1475,10 +1475,10 @@ tb.replaceChildren(...out);
 
 dash.draw('matrix-foot', (tf)=>{
 const k=dash.data('kpi'), bt = dash.data('bytype'), rp = dash.data('rep');
-if (k.status!=='ok'||bt.status!=='ok'||rp.status!=='ok'||!k.data.length) { tf.replaceChildren(); return; }
+if(k.status!=='ok'||bt.status!=='ok'||rp.status!=='ok'||!k.data.length){ tf.replaceChildren(); return; }
 const t=k.data[0];
 const tr=el('tr');
-const mk=(text, src, field, where, cls)=>{ const c=td(text, cls); if (/revenue|vpo|value/.test(field)&&t[field] != null&&!where) c.dataset.v = t[field]; c.dataset.source = src; c.dataset.field = field; if (where) c.dataset.where = where; else c.dataset.row = '0'; return c; };
+const mk=(text, src, field, where, cls)=>{ const c=td(text, cls); if(/revenue|vpo|value/.test(field)&&t[field] != null&&!where) c.dataset.v = t[field]; c.dataset.source = src; c.dataset.field = field; if(where) c.dataset.where = where; else c.dataset.row = '0'; return c; };
 tr.append(td(T('Tổng')), mk(vnd(t.revenue), 'kpi', 'revenue'), mk(nf0.format(t.stores), 'kpi', 'stores'), mk(nf1.format(t.drop), 'kpi', 'drop'), mk(vnd(t.vpo), 'kpi', 'vpo'));
 bt.data.forEach((b)=>{
 const w='product_type=' + encodeURIComponent(b.product_type);
@@ -1490,9 +1490,9 @@ tf.replaceChildren(tr);
 
 dash.draw('reptype-body', (tb)=>{
 const d=dash.data('reptype');
-if (d.status==='loading') { msg(tb, 7, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 7, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
+if(d.status==='loading'){ msg(tb, 7, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 7, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
 tb.replaceChildren(...srt('reptype-body', d.data).map((x)=>{
 const tr=el('tr'); tr.dataset.key = encodeURIComponent(x.product_type);
 const name=td(null); const g=el('span', 'gh'); const i=el('i'); i.style.background = TCOLOR[x.product_type]; i.style.width = '9px'; i.style.height = '9px'; i.style.borderRadius = '2px'; i.style.display = 'inline-block';
@@ -1505,7 +1505,7 @@ return tr;
 
 const storeRows=()=>{
 const d=dash.data('stores');
-if (d.status!=='ok') return null;
+if(d.status!=='ok') return null;
 const q=(document.getElementById('q-store')||{}).value;
 const n=q ? q.trim().toLowerCase() : '';
 return n ? d.data.filter((x)=>x.store_name.toLowerCase().includes(n)||x.key.toLowerCase().includes(n)) : d.data;
@@ -1513,15 +1513,15 @@ return n ? d.data.filter((x)=>x.store_name.toLowerCase().includes(n)||x.key.toLo
 const CAP=200;
 dash.draw('stores-body', (tb)=>{
 const d=dash.data('stores');
-if (d.status==='loading') { msg(tb, 13, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 13, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status==='loading'){ msg(tb, 13, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 13, T('Không tải được bảng này.'), 'mv-err'); return; }
 const rows=storeRows();
-if (!rows) { tb.replaceChildren(); return; }
-if (!rows.length) { msg(tb, 13, T('Không có EC nào khớp.')); return; }
+if(!rows){ tb.replaceChildren(); return; }
+if(!rows.length){ msg(tb, 13, T('Không có EC nào khớp.')); return; }
 tb.replaceChildren(...srt('stores-body', rows).slice(0, CAP).map((x)=>{
 const tr=el('tr'); tr.dataset.key = encodeURIComponent(x.key);
 const tag=td(null);
-if (x.tag) tag.append(el('span', 'pill ' + (x.tag==='T11 và T12' ? 'p2m' : 'p2x'), T(x.tag)));
+if(x.tag) tag.append(el('span', 'pill ' + (x.tag==='T11 và T12' ? 'p2m' : 'p2x'), T(x.tag)));
 const z=(v)=>td(v ? nf0.format(v) : '–', v ? '' : 'zero');
 tr.append(td(x.store_name), td(x.key, 'l'), td(x.salesrep, 'l'), td(x.outlet_class, 'l'), tdv(x.revenue),
 (()=>{ const c=z(x.pcs_dg); c.classList.add('gb'); return c; })(), z(x.pcs_g3), z(x.pcs_lan), z(x.pcs_xit),
@@ -1532,10 +1532,10 @@ return tr;
 
 dash.draw('sku-body', (tb)=>{
 const d=dash.data('skus');
-if (d.status==='loading') { msg(tb, 5, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 5, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
-if (!d.data.length) { msg(tb, 5, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
+if(d.status==='loading'){ msg(tb, 5, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 5, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
+if(!d.data.length){ msg(tb, 5, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
 tb.replaceChildren(...srt('sku-body', d.data).map((x)=>{
 const tr=el('tr'); tr.dataset.key = encodeURIComponent(x.sku);
 tr.append(td(x.sku), td(T(x.product_type), 'l'), tdv(x.revenue), td(nf0.format(x.stores)), td(nf1.format(x.drop)));
@@ -1545,7 +1545,7 @@ return tr;
 
 document.querySelectorAll('.twbar').forEach((bar)=>{
 const tw=bar.nextElementSibling;
-if (!tw||!tw.classList.contains('tw')) return;
+if(!tw||!tw.classList.contains('tw')) return;
 const update=()=>{
 const over=tw.scrollWidth - tw.clientWidth > 2;
 bar.hidden = !over;
@@ -1555,25 +1555,25 @@ bar.querySelectorAll('.tw-l').forEach((b)=>b.addEventListener('click', ()=>tw.sc
 bar.querySelectorAll('.tw-r').forEach((b)=>b.addEventListener('click', ()=>tw.scrollBy({ left: Math.max(200, tw.clientWidth * 0.6), behavior: 'smooth' })));
 let down=null, moved = false;
 tw.addEventListener('pointerdown', (e)=>{
-if (e.pointerType!=='mouse'||e.button!==0||!tw.classList.contains('drag')||e.target.closest('button, input, a, select')) return;
+if(e.pointerType!=='mouse'||e.button!==0||!tw.classList.contains('drag')||e.target.closest('button, input, a, select')) return;
 down = { x: e.clientX, y: e.clientY, l: tw.scrollLeft, t: tw.scrollTop }; moved = false;
 });
 window.addEventListener('pointermove', (e)=>{
-if (!down) return;
+if(!down) return;
 const dx=e.clientX - down.x, dy = e.clientY - down.y;
-if (!moved&&Math.abs(dx) + Math.abs(dy) > 5) { moved = true; tw.classList.add('dragging'); }
-if (moved) { tw.scrollLeft = down.l - dx; tw.scrollTop = down.t - dy; }
+if(!moved&&Math.abs(dx) + Math.abs(dy) > 5){ moved = true; tw.classList.add('dragging'); }
+if(moved){ tw.scrollLeft = down.l - dx; tw.scrollTop = down.t - dy; }
 });
-window.addEventListener('pointerup', ()=>{ if (down) { down = null; tw.classList.remove('dragging'); } });
-tw.addEventListener('click', (e)=>{ if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-if (window.ResizeObserver) { const ro=new ResizeObserver(update); ro.observe(tw); const t=tw.querySelector('table'); if (t) ro.observe(t); }
+window.addEventListener('pointerup', ()=>{ if(down){ down = null; tw.classList.remove('dragging'); } });
+tw.addEventListener('click', (e)=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+if(window.ResizeObserver){ const ro=new ResizeObserver(update); ro.observe(tw); const t=tw.querySelector('table'); if(t) ro.observe(t); }
 update();
 });
 
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
 const fitZoom=(v)=>{
 const tw=v.querySelector('.tw'), t = tw&&tw.querySelector('.mt');
-if (!t) return;
+if(!t) return;
 v.style.setProperty('--mvz', '1');
 t.style.width = 'min-content';
 const w=t.offsetWidth, avail = tw.clientWidth - 18;
@@ -1594,36 +1594,36 @@ const on=!!v&&(cur===v||v.classList.contains('vis-fs-fallback'));
 b.querySelectorAll('.vm-on').forEach((s)=>{ s.hidden = on; });
 b.querySelectorAll('.vm-off').forEach((s)=>{ s.hidden = !on; });
 b.setAttribute('aria-label', on ? T('Thu nhỏ khung này') : T('Phóng to khung này'));
-if (on&&v&&!v.dataset.zfit) { v.dataset.zfit = '1'; requestAnimationFrame(()=>fitZoom(v)); }
-if (!on&&v) { delete v.dataset.zfit; v.style.removeProperty('--mvz'); }
+if(on&&v&&!v.dataset.zfit){ v.dataset.zfit = '1'; requestAnimationFrame(()=>fitZoom(v)); }
+if(!on&&v){ delete v.dataset.zfit; v.style.removeProperty('--mvz'); }
 });
 };
 const toggleFs=(target, fallbackClass)=>{
 const cur=fsEl();
-if (cur===target) { (document.exitFullscreen||document.webkitExitFullscreen).call(document).catch?.(()=>{}); return; }
-if (target.classList.contains(fallbackClass)) { target.classList.remove(fallbackClass); syncFs(); return; }
+if(cur===target){ (document.exitFullscreen||document.webkitExitFullscreen).call(document).catch?.(()=>{}); return; }
+if(target.classList.contains(fallbackClass)){ target.classList.remove(fallbackClass); syncFs(); return; }
 const req=target.requestFullscreen||target.webkitRequestFullscreen;
 const fallback=()=>{ target.classList.add(fallbackClass); syncFs(); };
 try {
 const r=req ? req.call(target) : null;
-if (r&&r.catch) r.catch(fallback); else if (!req) fallback();
-} catch (e) { fallback(); }
+if(r&&r.catch) r.catch(fallback); else if(!req) fallback();
+} catch (e){ fallback(); }
 };
 document.querySelectorAll('#mv-fs').forEach((b)=>b.addEventListener('click', ()=>toggleFs(b.closest('.mv'), 'mv-fs-fallback')));
 const narrow=()=>window.matchMedia&&window.matchMedia('(max-width: 640px)').matches;
-document.querySelectorAll('.vis-max').forEach((b)=>b.addEventListener('click', ()=>{ const v=b.closest('.vis'); if (!v) return; if (narrow()&&!fsEl()) { v.classList.toggle('vis-fs-fallback'); document.body.style.overflow = v.classList.contains('vis-fs-fallback') ? 'hidden' : ''; syncFs(); return; } toggleFs(v, 'vis-fs-fallback'); }));
+document.querySelectorAll('.vis-max').forEach((b)=>b.addEventListener('click', ()=>{ const v=b.closest('.vis'); if(!v) return; if(narrow()&&!fsEl()){ v.classList.toggle('vis-fs-fallback'); document.body.style.overflow = v.classList.contains('vis-fs-fallback') ? 'hidden' : ''; syncFs(); return; } toggleFs(v, 'vis-fs-fallback'); }));
 const ZS=[0.6, 0.7, 0.85, 1, 1.15, 1.3, 1.45, 1.6, 1.8, 2, 2.25];
 document.querySelectorAll('.vis-zoom .vz').forEach((b)=>b.addEventListener('click', ()=>{
-const v=b.closest('.vis'); if (!v) return;
+const v=b.closest('.vis'); if(!v) return;
 const cur=parseFloat(v.style.getPropertyValue('--mvz'))||1.35;
 const up=Number(b.dataset.z) > 0;
 const nz=up ? ZS.find((z)=>z > cur + 0.001) : [...ZS].reverse().find((z)=>z < cur - 0.001);
-if (nz) v.style.setProperty('--mvz', String(nz));
+if(nz) v.style.setProperty('--mvz', String(nz));
 }));
 document.addEventListener('fullscreenchange', syncFs);
 document.addEventListener('webkitfullscreenchange', syncFs);
 document.addEventListener('keydown', (e)=>{
-if (e.key!=='Escape') return;
+if(e.key!=='Escape') return;
 document.querySelectorAll('.mv-fs-fallback').forEach((x)=>x.classList.remove('mv-fs-fallback'));
 document.querySelectorAll('.vis-fs-fallback').forEach((x)=>x.classList.remove('vis-fs-fallback'));
 syncFs();
@@ -1636,25 +1636,25 @@ const pxO=(D, q)=>[...D.querySelectorAll(q)].flatMap((e)=>e.tagName==='SELECT' ?
 const pxDoc=(n)=>{ const f=PX[n]&&document.getElementById(PX[n][0]), D=f&&f.contentDocument; return D&&D.querySelector('.flt') ? D : null; };
 const pxDraw=(n)=>{
 const D=pxDoc(n); pxS.forEach((d, i)=>{
-const c=D&&PX[n][i + 2]; d.hidden = !c; if (!c) return;
+const c=D&&PX[n][i + 2]; d.hidden = !c; if(!c) return;
 const st=d.querySelector('.sl-state'), L=d.querySelector('.sl-list'); d.querySelector('summary span').textContent = c[0];
-if (c[1]==='#q') { const q=D.querySelector('#q'); let e=L.querySelector('input[type=search]'); if (!e||e.dataset.n!==n) { e = el('input', 'sl-search'); e.type = 'search'; e.dataset.n = n; e.placeholder = q.placeholder; e.setAttribute('aria-label', c[0]); e.oninput = ()=>{ q.value = e.value; q.dispatchEvent(new Event('input')); pxDraw(n); }; L.replaceChildren(e); } if (e.value!==q.value) e.value = q.value; st.textContent = q.value||'Tất cả'; return; }
+if(c[1]==='#q'){ const q=D.querySelector('#q'); let e=L.querySelector('input[type=search]'); if(!e||e.dataset.n!==n){ e = el('input', 'sl-search'); e.type = 'search'; e.dataset.n = n; e.placeholder = q.placeholder; e.setAttribute('aria-label', c[0]); e.oninput = ()=>{ q.value = e.value; q.dispatchEvent(new Event('input')); pxDraw(n); }; L.replaceChildren(e); } if(e.value!==q.value) e.value = q.value; st.textContent = q.value||'Tất cả'; const sp=D.querySelector('#sp'); if(sp){ let k=L.querySelector('.sl-pick'); if(!k){ k = el('div', 'sl-pick'); k.style.cssText = 'max-height:320px;overflow:auto;margin-top:6px'; L.append(k); } const v=e.value.trim().toLowerCase(); k.replaceChildren(...[...sp.options].filter((o)=>!v||o.text.toLowerCase().includes(v)).slice(0, 80).map((o)=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = 'radio'; x.name = 'pxq'; x.checked = q.value===o.value; x.onchange = ()=>{ q.value = o.value; q.dispatchEvent(new Event('input')); d.open = false; pxDraw(n); }; l.append(x, o.text); return l; })); } return; }
 const O=pxO(D, c[1]); st.textContent = O.filter((o)=>o[1]).map((o)=>o[0]).join(', ')||'Tất cả';
-L.replaceChildren(...O.map(([t, on, go, m])=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = m ? 'checkbox' : 'radio'; x.name = 'px' + i; x.checked = on; x.onchange = ()=>{ if (!m) d.open = false; go(); pxDraw(n); }; l.append(x, t); return l; }));
+L.replaceChildren(...O.map(([t, on, go, m])=>{ const l=el('label', 'sl-opt'), x=el('input'); x.type = m ? 'checkbox' : 'radio'; x.name = 'px' + i; x.checked = on; x.onchange = ()=>{ if(!m) d.open = false; go(); pxDraw(n); }; l.append(x, t); return l; }));
 });
-if (D&&n==='stockall') { const P=dash.params(), o={}; PX[n].slice(2, 7).forEach((c, i)=>{ const v=(pxO(D, c[1]).find((x)=>x[1])||[''])[0].replace('Tất cả', ''); if ((P['sf' + i]||'')!==v) o['sf' + i] = v; }); if (Object.keys(o).length) dash.setParams(o); }
+if(D&&n==='stockall'){ const P=dash.params(), o={}; PX[n].slice(2, 7).forEach((c, i)=>{ const v=(pxO(D, c[1]).find((x)=>x[1])||[''])[0].replace('Tất cả', ''); if((P['sf' + i]||'')!==v) o['sf' + i] = v; }); if(Object.keys(o).length) dash.setParams(o); }
 };
-const pxAll=(D, n)=>PX[n].slice(2).forEach((c)=>{ if (c[1]==='#q') { const q=D.querySelector('#q'); if (q.value) { q.value = ''; q.dispatchEvent(new Event('input')); } } else pxO(D, c[1]).forEach(([t, on, go, m])=>{ if (m ? on : t==='Tất cả'&&!on) go(); }); });
-const pxInit=(n)=>{ const D=pxDoc(n); if (!D) return; D.head.append(Object.assign(D.createElement('style'), { textContent: PX[n][1] })); pxAll(D, n); let w=0; new MutationObserver(()=>{ if (!w) w = setTimeout(()=>{ w = 0; if (mv.page===n) pxDraw(n); }, 0); }).observe(D.querySelector('.flt'), { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] }); if (mv.page===n) pxDraw(n); };
+const pxAll=(D, n)=>PX[n].slice(2).forEach((c)=>{ if(c[1]==='#q'){ const q=D.querySelector('#q'); if(q.value){ q.value = ''; q.dispatchEvent(new Event('input')); } } else pxO(D, c[1]).forEach(([t, on, go, m])=>{ if(m ? on : t==='Tất cả'&&!on) go(); }); });
+const pxInit=(n)=>{ const D=pxDoc(n); if(!D) return; D.head.append(Object.assign(D.createElement('style'), { textContent: PX[n][1] })); pxAll(D, n); let w=0; new MutationObserver(()=>{ if(!w) w = setTimeout(()=>{ w = 0; if(mv.page===n) pxDraw(n); }, 0); }).observe(D.querySelector('.flt'), { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] }); if(mv.page===n) pxDraw(n); };
 document.querySelectorAll('#slicers').forEach((p)=>{
 const nav=p.closest('.mv')&&p.closest('.mv').querySelector('.mv-tabs');
-if (nav) nav.before(p);
+if(nav) nav.before(p);
 const bar=()=>getComputedStyle(p).display==='grid';
 const mark=()=>p.querySelectorAll('.sl').forEach((d)=>{ const t=(d.querySelector('.sl-state')||{}).textContent||''; d.classList.toggle('on', !!t&&!/^(Tất cả|All)/.test(t)); });
 new MutationObserver(mark).observe(p, { subtree: true, childList: true, characterData: true }); mark();
-if (bar()) p.querySelectorAll('.sl[open]').forEach((d)=>{ d.open = false; });
-p.querySelectorAll('.sl').forEach((d)=>d.addEventListener('toggle', ()=>{ if (d.open&&bar()) p.querySelectorAll('.sl[open]').forEach((o)=>{ if (o!==d) o.open = false; }); }));
-document.addEventListener('pointerdown', (e)=>{ if (bar()) p.querySelectorAll('.sl[open]').forEach((d)=>{ if (!d.contains(e.target)) d.open = false; }); });
+if(bar()) p.querySelectorAll('.sl[open]').forEach((d)=>{ d.open = false; });
+p.querySelectorAll('.sl').forEach((d)=>d.addEventListener('toggle', ()=>{ if(d.open&&bar()) p.querySelectorAll('.sl[open]').forEach((o)=>{ if(o!==d) o.open = false; }); }));
+document.addEventListener('pointerdown', (e)=>{ if(bar()) p.querySelectorAll('.sl[open]').forEach((d)=>{ if(!d.contains(e.target)) d.open = false; }); });
 });
 const setPane=(open)=>{
 document.querySelectorAll('#slicers').forEach((p)=>p.classList.toggle('pane-off', !open));
@@ -1662,10 +1662,10 @@ document.querySelectorAll('#mv-body').forEach((b)=>b.classList.toggle('nopane', 
 document.querySelectorAll('#mv-pane-toggle').forEach((b)=>b.setAttribute('aria-expanded', String(open)));
 document.querySelectorAll('#mv-pane-toggle .pt-hide').forEach((s)=>{ s.hidden = !open; });
 document.querySelectorAll('#mv-pane-toggle .pt-show').forEach((s)=>{ s.hidden = open; });
-try { localStorage.setItem('mv-pane2', open ? '1' : '0'); } catch (e) { }
+try { localStorage.setItem('mv-pane2', open ? '1' : '0'); } catch (e){ }
 };
 let paneOpen=false;
-try { const v=localStorage.getItem('mv-pane2'); if (v != null) paneOpen = v==='1'; } catch (e) { }
+try { const v=localStorage.getItem('mv-pane2'); if(v != null) paneOpen = v==='1'; } catch (e){ }
 setPane(paneOpen);
 document.querySelectorAll('#mv-pane-toggle').forEach((b)=>b.addEventListener('click', ()=>{ paneOpen = !paneOpen; setPane(paneOpen); }));
 document.querySelectorAll('#slicers').forEach((p)=>{
@@ -1681,70 +1681,70 @@ addEventListener('scroll', ()=>{ f.hidden = scrollY < 500; }, { passive: true })
 
 const CGC=['#3c4f6b', '#2f8a55', '#b5472f', '#6a4fb0', '#8a7a1e'];
 const cgMap=(t)=>{
-const H=t.tHead&&t.tHead.rows, m = [], k = []; if (!H||!H.length||t.querySelector('.sa-bc,.sa-gh')) return m;
+const H=t.tHead&&t.tHead.rows, m = [], k = []; if(!H||!H.length||t.querySelector('.sa-bc,.sa-gh')) return m;
 let c=0, g = -1, n = 0;
 const add=(th)=>{ g++; const i=th.querySelector('.gh i'); k[g] = i&&i.style.background||CGC[n++ % CGC.length]; };
-if (H.length > 1) { for (const th of H[0].cells) { const lab=th.textContent.trim(); if (lab) add(th); for (let x=0; x < th.colSpan; x++) m[c++] = lab ? g : -1; } }
-else for (const th of H[0].cells) { if (th.classList.contains('gb')) add(th); m[c++] = g; }
+if(H.length > 1){ for (const th of H[0].cells){ const lab=th.textContent.trim(); if(lab) add(th); for (let x=0; x < th.colSpan; x++) m[c++] = lab ? g : -1; } }
+else for (const th of H[0].cells){ if(th.classList.contains('gb')) add(th); m[c++] = g; }
 m.k = k; return m;
 };
-const cgRow=(tr, m, top)=>{ tr._cg = 1; let c=0; const a=tr.parentNode.tagName == 'THEAD' ? 22 : 10; for (const td of tr.cells) { const g=m[c]; c += td.colSpan; if (g == null||g < 0) continue; const k=m.k[g];
-if (top) { td.style.background = k; td.style.color = '#fff'; } else { const t='color-mix(in srgb,' + k + ' ' + a + '%,transparent)'; td.style.backgroundImage = 'linear-gradient(' + t + ',' + t + ')'; } } };
+const cgRow=(tr, m, top)=>{ tr._cg = 1; let c=0; const a=tr.parentNode.tagName == 'THEAD' ? 22 : 10; for (const td of tr.cells){ const g=m[c]; c += td.colSpan; if(g == null||g < 0) continue; const k=m.k[g];
+if(top){ td.style.background = k; td.style.color = '#fff'; } else { const t='color-mix(in srgb,' + k + ' ' + a + '%,transparent)'; td.style.backgroundImage = 'linear-gradient(' + t + ',' + t + ')'; } } };
 const cgPaint=()=>document.querySelectorAll('.mv table').forEach((t)=>{
-const H=t.tHead ? [...t.tHead.rows] : []; if (!t._cg||H.some((tr)=>!tr._cg)) t._cg = cgMap(t); const m=t._cg; if (!m.length) return;
+const H=t.tHead ? [...t.tHead.rows] : []; if(!t._cg||H.some((tr)=>!tr._cg)) t._cg = cgMap(t); const m=t._cg; if(!m.length) return;
 H.forEach((tr, i)=>tr._cg||cgRow(tr, m, i == 0&&H.length > 1));
 });
-let cgQ=0; new MutationObserver(()=>{ if (!cgQ) cgQ = requestAnimationFrame(()=>{ cgQ = 0; cgPaint(); }); }).observe(document.body, { childList: true, subtree: true });
+let cgQ=0; new MutationObserver(()=>{ if(!cgQ) cgQ = requestAnimationFrame(()=>{ cgQ = 0; cgPaint(); }); }).observe(document.body, { childList: true, subtree: true });
 
 const PAGES={ overview: 'p-overview', zone: 'p-zone', sku: 'p-sku', stock: 'p-stock', stockall: 'p-stockall', focus: 'p-focus', onepage: 'p-onepage', sachet: 'p-sachet', pivot: 'p-pivot', dc: 'p-dc', toc: 'p-toc', reward: 'p-reward', opp: 'p-opp', trade: 'p-trade', nielsen: 'p-nielsen', review: 'p-review' };
 const ifLoad=(id, U, cb)=>{
-const f=document.getElementById(id); if (!f||f.dataset.ok) return; f.dataset.ok = 1;
-f.onload = ()=>{ const d=f.contentDocument; if (!d||!d.body) return; const h=()=>{ f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); cb&&cb(); };
+const f=document.getElementById(id); if(!f||f.dataset.ok) return; f.dataset.ok = 1;
+f.onload = ()=>{ const d=f.contentDocument; if(!d||!d.body) return; const h=()=>{ f.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(h).observe(d.body); h(); cb&&cb(); };
 const E=document.getElementById('mv-emb-' + id);
-const go=(i)=>i&&E ? (f.srcdoc = JSON.parse(E.textContent)) : i < U.length&&fetch(U[i]).then((r)=>{ if (!r.ok) throw 0; return r.text(); }).then((t)=>{ f.srcdoc = t; }).catch(()=>go(i + 1));
+const go=(i)=>i&&E ? (f.srcdoc = JSON.parse(E.textContent)) : i < U.length&&fetch(U[i]).then((r)=>{ if(!r.ok) throw 0; return r.text(); }).then((t)=>{ f.srcdoc = t; }).catch(()=>go(i + 1));
 go(location.protocol==='https:'&&!/github|raw\./.test(location.host) ? 0 : 1);
 };
 const GH='https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/';
 const scLoad=()=>ifLoad('sc-if', ['/_blob/b8780d25e9c254f50665dd771d186644', GH + 'sachet/index.html'], ()=>scPost());
 const scPost=()=>{
-const d=dash.data('focus'); if (d.status!=='ok') return;
+const d=dash.data('focus'); if(d.status!=='ok') return;
 const p=params(), on = ['region', 'zone', 'ss', 'npp'].some((k)=>(p[k]||[]).length);
 const m={ mvb: scB, mvf: on ? [...new Set(mv.filter(d.data, p, ['nvbh', 'date', 'cat', 'ptype', 'sku']).map((r)=>String(r.distributor).trim()))] : null };
-['sc-if', 'dc-if', 'rs-if', 'rw-if'].forEach((i)=>{ const f=document.getElementById(i); if (f&&f.contentWindow) f.contentWindow.postMessage(m, '*'); });
+['sc-if', 'dc-if', 'rs-if', 'rw-if'].forEach((i)=>{ const f=document.getElementById(i); if(f&&f.contentWindow) f.contentWindow.postMessage(m, '*'); });
 };
 document.querySelectorAll('#mv-dl').forEach((box)=>{ const d=box.parentNode; d.addEventListener('toggle', ()=>{ const r=d.getBoundingClientRect(); box.style.top = r.bottom + 4 + 'px'; box.style.right = Math.max(8, innerWidth - r.right) + 'px'; }); addEventListener('scroll', ()=>{ d.open = false; }, { passive: true }); [['raw/Data_raw_Maverick_GT_T11-T12', 'Doanh số Maverick T11–T12 (theo hoá đơn)'], ['raw/Data_raw_Focus_T12_DSKH', 'Focus T12 theo EC'], ['raw/Data_raw_Ton_kho_NPP', 'Tồn kho Maverick & NPP'], ['sachet/files/Data_raw_performance_sachet_Zone_SS_NPP_EC', 'Dầu gội dây theo EC'], ['sachet/files/DSKH_mua_dau_goi_day_slab_RR', 'Dầu gội dây: DSKH theo slab'], ['sachet/files/DS_dau_goi_day_theo_NPP_theo_ngay_T6-T12', 'Dầu gội dây: NPP theo ngày']].forEach(([f, t])=>{ const a=el('a', null, '⤓ ' + t); a.href = 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/' + f + '.xlsx'; a.target = '_blank'; box.append(a); }); const p=el('a', null, '⚙ Tự tạo bảng (kéo thả trường)'); p.href = '#'; p.style.fontWeight = 700; p.addEventListener('click', (e)=>{ e.preventDefault(); d.open = false; showPage('pivot'); tgSync(); scrollTo(0, 0); }); box.prepend(p); });
 let scB=null;
 document.querySelectorAll('#scbr').forEach((l)=>l.addEventListener('change', (e)=>{ scB = e.target.value||null; document.getElementById('st-br').textContent = scB||'Tất cả'; document.getElementById('sl-br').classList.toggle('on', !!scB); scPost(); }));
-addEventListener('message', (e)=>{ const d=e.data; if (d&&d.mvready) scPost(); if (d&&d.mvgo) { showPage(d.mvgo); tgSync(); scrollTo(0, 0); } if (d&&('mvfs' in d||'mvbig' in d)) document.querySelectorAll('.mv iframe').forEach((f)=>{ if (f.contentWindow===e.source) f.classList.toggle('if-fs', !!(d.mvfs||d.mvbig)); }); });
-dash.draw('scf', ()=>{ scPost(); const g=document.getElementById('pv-if'); if (g&&g.contentWindow) g.contentWindow.postMessage({ mvp: 1 }, '*'); });
+addEventListener('message', (e)=>{ const d=e.data; if(d&&d.mvready) scPost(); if(d&&d.mvgo){ showPage(d.mvgo); tgSync(); scrollTo(0, 0); } if(d&&('mvfs' in d||'mvbig' in d)) document.querySelectorAll('.mv iframe').forEach((f)=>{ if(f.contentWindow===e.source) f.classList.toggle('if-fs', !!(d.mvfs||d.mvbig)); }); });
+dash.draw('scf', ()=>{ scPost(); const g=document.getElementById('pv-if'); if(g&&g.contentWindow) g.contentWindow.postMessage({ mvp: 1 }, '*'); });
 const CATP=/^(trade|opp|nielsen|review)$/;
-const catOk=()=>{ if (window.mvCatOk) return 1; try { return localStorage.mvCat==='2'; } catch (e) { return 0; } };
-const catGate=(name)=>{ let f=document.getElementById('mv-cl'); if (!f) { f=document.createElement('form'); f.id='mv-cl'; f.innerHTML='<b>🔒 CATEGORY</b><input name="u" placeholder="Tài khoản" autocomplete="username"><input name="p" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button>Đăng nhập</button><span></span>'; f.onsubmit=async (e)=>{ e.preventDefault(); const u=f.u.value.trim(), p=f.p.value; const te=new TextEncoder(), k=await crypto.subtle.importKey('raw', te.encode(u.toLowerCase() + ':' + p), 'PBKDF2', false, ['deriveBits']); const h=[...new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('mv-cat-2312'), iterations: 250000 }, k, 256))].map((b)=>b.toString(16).padStart(2, '0')).join(''); if (h!=='676db81beed9dc16112007a8450366b2ce1c9167f028820f58e97a2a103e16c5') { f.querySelector('span').textContent='Sai tài khoản hoặc mật khẩu'; return; } window.mvCatOk=1; try { localStorage.mvCat='2'; localStorage.opAuth=localStorage.nlAuth=JSON.stringify(['Male', p]); } catch (x) {} showPage(mv.page); }; } document.getElementById(PAGES[name]).prepend(f); };
+const catOk=()=>{ if(window.mvCatOk) return 1; try { return localStorage.mvCat==='2'; } catch (e){ return 0; } };
+const catGate=(name)=>{ let f=document.getElementById('mv-cl'); if(!f){ f=document.createElement('form'); f.id='mv-cl'; f.innerHTML='<b>🔒 CATEGORY</b><input name="u" placeholder="Tài khoản" autocomplete="username"><input name="p" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button>Đăng nhập</button><span></span>'; f.onsubmit=async (e)=>{ e.preventDefault(); const u=f.u.value.trim(), p=f.p.value; const te=new TextEncoder(), k=await crypto.subtle.importKey('raw', te.encode(u.toLowerCase() + ':' + p), 'PBKDF2', false, ['deriveBits']); const h=[...new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('mv-cat-2312'), iterations: 250000 }, k, 256))].map((b)=>b.toString(16).padStart(2, '0')).join(''); if(h!=='676db81beed9dc16112007a8450366b2ce1c9167f028820f58e97a2a103e16c5'){ f.querySelector('span').textContent='Sai tài khoản hoặc mật khẩu'; return; } window.mvCatOk=1; try { localStorage.mvCat='2'; localStorage.opAuth=localStorage.nlAuth=JSON.stringify(['Male', p]); } catch (x){} showPage(mv.page); }; } document.getElementById(PAGES[name]).prepend(f); };
 const showPage=(name)=>{
-if (!PAGES[name]) name = 'overview';
-const lk=CATP.test(name)&&!catOk(); if (lk) catGate(name);
+if(!PAGES[name]) name = 'overview';
+const lk=CATP.test(name)&&!catOk(); if(lk) catGate(name);
 document.querySelectorAll('.mv-tab').forEach((t)=>t.setAttribute('aria-selected', String(t.dataset.page===name)));
-document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at=nav.querySelector('.mv-tab[aria-selected="true"]'); if (at&&nav.scrollWidth > nav.clientWidth) nav.scrollLeft = at.offsetLeft - (nav.clientWidth - at.offsetWidth) / 2; });
+document.querySelectorAll('.mv-tabs').forEach((nav)=>{ const at=nav.querySelector('.mv-tab[aria-selected="true"]'); if(at&&nav.scrollWidth > nav.clientWidth) nav.scrollLeft = at.offsetLeft - (nav.clientWidth - at.offsetWidth) / 2; });
 for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + id).forEach((s)=>{ s.hidden = id!==PAGES[name]; });
-if (dash.setLink) dash.setLink(PAGES[name]);
-if (name==='sachet') scLoad();
-if (name==='dc') ifLoad('dc-if', ['/_blob/c1df675c48fca20d6e0dd09aaa9dcfaa', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
-if (name==='stockall') ifLoad('rs-if', ['/_blob/5872d4fc60ae7ce4137ad91ffae77194', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
-if (name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
-if (!lk&&name==='trade') ifLoad('ct-if', ['/_blob/9a1f155cac4b5bbced787ae6d0a1cd18', GH + 'app/trade.html']);
-if (!lk&&name==='review') ifLoad('cr-if', ['/_blob/598278ddd38124838b325a7e3c5bac9b', GH + 'review/index.html']);
-if (!lk&&name==='opp') ifLoad('op-if', ['/_blob/5a128c932f5a3b64433f8fc3ddecef5e', GH + 'app/opp.html']);
-if (!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/e9c29d8ee07335f779f5820faa39cf42', GH + 'nielsen/index.html']);
-if (name==='toc') ifLoad('tc-if', ['/_blob/1b33dc4b5bcbd2dbb330d1ca450e7466', GH + 'app/toc.html']);
-if (name==='pivot') ifLoad('pv-if', ['/_blob/65b18bd12b6e21425795d520f3a338dc', GH + 'app/pivot.html']);
+if(dash.setLink) dash.setLink(PAGES[name]);
+if(name==='sachet') scLoad();
+if(name==='dc') ifLoad('dc-if', ['/_blob/abbe2857172453c8940dd88212acac10', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
+if(name==='stockall') ifLoad('rs-if', ['/_blob/5872d4fc60ae7ce4137ad91ffae77194', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
+if(name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
+if(!lk&&name==='trade') ifLoad('ct-if', ['/_blob/9a1f155cac4b5bbced787ae6d0a1cd18', GH + 'app/trade.html']);
+if(!lk&&name==='review') ifLoad('cr-if', ['/_blob/598278ddd38124838b325a7e3c5bac9b', GH + 'review/index.html']);
+if(!lk&&name==='opp') ifLoad('op-if', ['/_blob/5a128c932f5a3b64433f8fc3ddecef5e', GH + 'app/opp.html']);
+if(!lk&&name==='nielsen') ifLoad('nl-if', ['/_blob/e9c29d8ee07335f779f5820faa39cf42', GH + 'nielsen/index.html']);
+if(name==='toc') ifLoad('tc-if', ['/_blob/1b33dc4b5bcbd2dbb330d1ca450e7466', GH + 'app/toc.html']);
+if(name==='pivot') ifLoad('pv-if', ['/_blob/65b18bd12b6e21425795d520f3a338dc', GH + 'app/pivot.html']);
 const was=mv.page; mv.page = name;
-document.querySelectorAll('.mv').forEach((m)=>{ m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name==='sachet'); m.classList.toggle('pg-nof', CATP.test(name)); m.classList.toggle('pg-lock', lk); m.classList.toggle('pg-px', !!PX[name]); if (PX[name]) pxDraw(name); });
-if (/^(focus|sachet)$/.test(was)!==/^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k)=>{ dash.draw('sl-' + k); dash.draw('st-' + k); });
+document.querySelectorAll('.mv').forEach((m)=>{ m.classList.toggle('pg-focus', /^(focus|sachet)$/.test(name)); m.classList.toggle('pg-sc', name==='sachet'); m.classList.toggle('pg-nof', CATP.test(name)); m.classList.toggle('pg-lock', lk); m.classList.toggle('pg-px', !!PX[name]); if(PX[name]) pxDraw(name); });
+if(/^(focus|sachet)$/.test(was)!==/^(focus|sachet)$/.test(name)) ['region', 'zone', 'ss', 'npp', 'nvbh'].forEach((k)=>{ dash.draw('sl-' + k); dash.draw('st-' + k); });
 };
 const tgSync=()=>document.querySelectorAll('.tg-grp').forEach((g)=>g.classList.toggle('on', !!g.querySelector('[aria-selected="true"]')));
 document.querySelectorAll('.mv-tab').forEach((t)=>t.addEventListener('click', ()=>{ showPage(t.dataset.page); tgSync(); }));
 document.querySelectorAll('.tg-lb').forEach((b)=>b.addEventListener('click', ()=>{ b.parentNode.querySelector('.mv-tab').click(); }));
-let h0=(location.hash||'').replace('#p-', ''); try { if (!h0&&!localStorage.mvToc) { h0 = 'toc'; localStorage.mvToc = 1; } } catch (e) {}
+let h0=(location.hash||'').replace('#p-', ''); try { if(!h0&&!localStorage.mvToc){ h0 = 'toc'; localStorage.mvToc = 1; } } catch (e){}
 showPage(h0); tgSync();
 
 const treeRows=(id)=>{ const d=dash.data(id); return d.status==='ok' ? d.data : null; };
@@ -1753,25 +1753,25 @@ const MAXL={ ov: 3, zone: 4, sku: 4, zsku: 4, stock: 2, stockreg: 2, stockall: 2
 const FLAT=window.mvFlat = window.mvFlat||{}, LVOK = { ov: 1, zone: 1, sku: 1, zsku: 1, stockreg: 1, stockall: 1, stockfe: 1, stockfo: 1, focus: 1, ps: 1 };
 const lvNames=(page)=>(page==='ov' ? LVNAME : LVN[page]||LVNAME);
 const lvPage=(n)=>{ const g=n.closest('.drill'), d = g&&g.querySelector('[data-drill]'); return d ? d.dataset.open : ''; };
-dash.draw('lvl-ctl', (box)=>{ const p=lvPage(box), M = MAXL[p]||0, f = FLAT[p]||0; if (!LVOK[p]||M < 2) { box.replaceChildren(); return; }
+dash.draw('lvl-ctl', (box)=>{ const p=lvPage(box), M = MAXL[p]||0, f = FLAT[p]||0; if(!LVOK[p]||M < 2){ box.replaceChildren(); return; }
 const mk=(dir, txt, dis)=>{ const b=el('button', 'dr dr-lv', txt); b.type = 'button'; b.disabled = dis; b.addEventListener('click', ()=>{ const g=FLAT[p]||0; FLAT[p] = dir > 0 ? Math.min(M, g ? g + 1 : 2) : g <= 2 ? 0 : g - 1; dash.draw(BODY[p]); dash.draw('lvl-ctl'); }); return b; };
 box.replaceChildren(mk(-1, '⤒ Level up', !f), mk(1, '⤓ Level down', f >= M), el('span', 'lv-lab', f ? T('Đang xem: ') + lvNames(p)[f] + T(' (phẳng)') : '')); });
 document.querySelectorAll('[data-drill]').forEach((b)=>b.addEventListener('click', ()=>{
 const page=b.dataset.open, rows = treeRows(SRCOF[page]), M = MAXL[page];
-if (!rows) return;
-if (FLAT[page]) { FLAT[page] = 0; dash.draw('lvl-ctl'); }
+if(!rows) return;
+if(FLAT[page]){ FLAT[page] = 0; dash.draw('lvl-ctl'); }
 const parents=new Set(rows.map((r)=>r.parent));
 const exp=(lv)=>rows.filter((r)=>r.level >= 1&&r.level < lv&&r.level < M&&parents.has(r.key)).map((r)=>r.key);
 const open=openSets[page];
 let full=1; while (full < M&&exp(full + 1).every((k)=>open.has(k))) full++;
-let maxOpen=0; for (const r of rows) if (r.level >= 1&&open.has(r.key)) maxOpen = Math.max(maxOpen, r.level);
+let maxOpen=0; for (const r of rows) if(r.level >= 1&&open.has(r.key)) maxOpen = Math.max(maxOpen, r.level);
 const how=b.dataset.drill;
 const keys=how==='down' ? exp(Math.min(M, full + 1)) : how==='all' ? exp(M) : rows.filter((r)=>r.level >= 1&&r.level < maxOpen&&open.has(r.key)).map((r)=>r.key);
 openSets[page] = new Set(keys);
-if (page==='stock'&&typeof stockUnpin==='function') stockUnpin();
+if(page==='stock'&&typeof stockUnpin==='function') stockUnpin();
 dash.draw(BODY[page]);
 }));
-window.mvOpenAll = (b)=>{ const p=b.dataset.open, o = openSets[p]; if (FLAT[p]) return null; b.click(); return ()=>{ openSets[p] = o; dash.draw(BODY[p]); }; };
+window.mvOpenAll = (b)=>{ const p=b.dataset.open, o = openSets[p]; if(FLAT[p]) return null; b.click(); return ()=>{ openSets[p] = o; dash.draw(BODY[p]); }; };
 const judgeT=(v, avg)=>(!avg||!v ? '' : v > avg * 1.1 ? 'hi' : v < avg * 0.9 ? 'lo' : '');
 const ZCOLS=(x, t)=>[
 tdv(x.rev11, 'gb'),
@@ -1787,21 +1787,21 @@ tdv(x.revenue, 'gb'), tdv(x.rev11), tdv(x.rev12),
 td(nf0.format(x.stores), 'gb'), td(nf1.format(x.drop), judgeT(x.drop, t.drop)), tdv(x.vpo),
 td(nf0.format(x.rep2m), 'gb'), td(nf0.format(x.rep2x)), td(pct(x.rep_rate), judgeT(x.rep_rate, t.rep_rate))
 ];
-const orgOf=(page, key)=>{ const nm=lvNames(page), o = { z: '', s: '', n: '' }; String(key).split(' › ').forEach((p, i)=>{ const l=nm[i + 1]; if (l==='Zone') o.z = p; else if (l==='SS') o.s = p; else if (l==='NPP') o.n = p; }); return JSON.stringify(o); };
-const flatName=(x)=>{ const w=el('span', null, x.name); if (x.parent) w.append(el('span', 'pp', x.parent)); return w; };
+const orgOf=(page, key)=>{ const nm=lvNames(page), o = { z: '', s: '', n: '' }; String(key).split(' › ').forEach((p, i)=>{ const l=nm[i + 1]; if(l==='Zone') o.z = p; else if(l==='SS') o.s = p; else if(l==='NPP') o.n = p; }); return JSON.stringify(o); };
+const flatName=(x)=>{ const w=el('span', null, x.name); if(x.parent) w.append(el('span', 'pp', x.parent)); return w; };
 const drawTree=(tb, page, cols, ncol, src)=>{
 const d=dash.data(src||'tree');
-if (d.status==='loading') { msg(tb, ncol, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, ncol, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
+if(d.status==='loading'){ msg(tb, ncol, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, ncol, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
 const total=d.data.find((r)=>r.level===0);
-if (!total||!total.revenue) { msg(tb, ncol, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
+if(!total||!total.revenue){ msg(tb, ncol, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
 const kids=d3.group(d.data.filter((r)=>r.level > 0), (r)=>r.parent);
 const open=openSets[page];
 const out=[];
-if (FLAT[page]) {
+if(FLAT[page]){
 const L=FLAT[page], list = srt(BODY[page], d.data.filter((r)=>r.level===L).filter(FILT[page]||(()=>true)).sort((a, b)=>b.revenue - a.revenue));
-for (const x of list) {
+for (const x of list){
 const tr=el('tr', 'lf'); tr.dataset.key = encodeURIComponent(x.key); tr.dataset.org = orgOf(page, x.key);
 const name=td(null), tg = el('button', 'tg leaf', '▸'); tg.type = 'button'; tg.tabIndex = -1;
 name.append(tg, el('span', 'lvl', lvNames(page)[x.level]), flatName(x));
@@ -1811,7 +1811,7 @@ tb.replaceChildren(...out); return;
 }
 const add=(parent)=>{
 const list=srt(BODY[page], (kids.get(parent)||[]).filter(FILT[page]||(()=>true)).sort((a, b)=>b.revenue - a.revenue));
-for (const x of list) {
+for (const x of list){
 const tr=el('tr', 'l' + x.level);
 tr.dataset.key = encodeURIComponent(x.key);
 const name=td(null);
@@ -1820,12 +1820,12 @@ const tg=el('button', 'tg' + (hasKids ? '' : ' leaf'), open.has(x.key) ? '▾' :
 tg.type = 'button';
 tg.setAttribute('aria-label', (open.has(x.key) ? T('Đóng ') : T('Mở ')) + x.name);
 tg.setAttribute('aria-expanded', String(open.has(x.key)));
-if (hasKids) tg.addEventListener('click', ()=>{ if (open.has(x.key)) open.delete(x.key); else open.add(x.key); dash.draw(BODY[page]); });
+if(hasKids) tg.addEventListener('click', ()=>{ if(open.has(x.key)) open.delete(x.key); else open.add(x.key); dash.draw(BODY[page]); });
 tr.dataset.org = orgOf(page, x.key);
 name.append(tg, el('span', 'lvl', (LVN[page]||LVNAME)[x.level]), el('span', null, x.name));
 tr.append(name, ...cols(x, total));
 out.push(tr);
-if (hasKids&&open.has(x.key)) add(x.key);
+if(hasKids&&open.has(x.key)) add(x.key);
 }
 };
 add('');
@@ -1833,9 +1833,9 @@ tb.replaceChildren(...out);
 };
 const drawFoot=(tf, cols, src)=>{
 const d=dash.data(src||'tree');
-if (d.status!=='ok') { tf.replaceChildren(); return; }
+if(d.status!=='ok'){ tf.replaceChildren(); return; }
 const t=d.data.find((r)=>r.level===0);
-if (!t||!t.revenue) { tf.replaceChildren(); return; }
+if(!t||!t.revenue){ tf.replaceChildren(); return; }
 const tr=el('tr'); tr.dataset.key = encodeURIComponent('Tổng');
 tr.append(td(T('Tổng')), ...cols(t, t).map((c)=>{ c.classList.remove('hi', 'lo'); return c; }));
 tf.replaceChildren(tr);
@@ -1848,7 +1848,7 @@ dash.draw('zone-foot', (tf)=>drawFoot(tf, ZCOLS));
 dash.draw('skutree-body', (tb)=>drawTree(tb, 'sku', SCOLS, 10));
 const ZM=[['nr', 'Gross.VNĐ'], ['ec', 'EC'], ['drop', 'Drop'], ['rep', '% ML']];
 let zskuM='all';
-try { zskuM = localStorage.getItem('mv-zsku-m')||'all'; } catch (e) { }
+try { zskuM = localStorage.getItem('mv-zsku-m')||'all'; } catch (e){ }
 const zms=()=>(zskuM==='all' ? ZM : ZM.filter(([k])=>k===zskuM));
 const ZSCOLS=(x, t)=>{
 const out=[];
@@ -1856,10 +1856,10 @@ mv.GROUPS.forEach((_, i)=>{
 const n=i + 1, ec = x['ec_' + n];
 zms().forEach(([k], j)=>{
 const v=x[k + '_' + n], cls = j ? '' : 'gb ';
-if (!ec) { out.push(td('–', cls + 'zero')); return; }
-if (k==='nr') out.push(tdv(v, cls));
-else if (k==='ec') out.push(td(nf0.format(v), cls));
-else if (k==='drop') out.push(td(nf1.format(v), cls + judgeT(v, t[k + '_' + n])));
+if(!ec){ out.push(td('–', cls + 'zero')); return; }
+if(k==='nr') out.push(tdv(v, cls));
+else if(k==='ec') out.push(td(nf0.format(v), cls));
+else if(k==='drop') out.push(td(nf1.format(v), cls + judgeT(v, t[k + '_' + n])));
 else out.push(td(pct(v), cls + judgeT(v, t[k + '_' + n])));
 });
 });
@@ -1883,8 +1883,8 @@ const k=x.level===2 ? x.need : x.npp_need, out = [td(nf1.format(x.value_m), 'gb'
 mv.STOCK_GROUPS.forEach(([g], i)=>{
 const v=x['gv_' + g], n = x['gn_' + g], has = x['gh_' + g], c = td(null, (i ? 'nz' : 'gb nz') + ' sa-bc' + (i % 2 ? ' sa-alt' : '') + (x.level===2&&(n||has&&!(v > 0)) ? ' rdb' : ''));
 c.append(document.createTextNode(v ? nf1.format(v / 1e6) : (has ? '0' : '–')));
-if (x.level===2&&x['gs_' + g]) c.title = x['gs_' + g];
-if (n) c.title = T('Cần nhập') + (x.level===2 ? (x['gs_' + g] ? ' · ' + T('còn ') + x['gs_' + g] : '') : ': ' + n + ' NPP');
+if(x.level===2&&x['gs_' + g]) c.title = x['gs_' + g];
+if(n) c.title = T('Cần nhập') + (x.level===2 ? (x['gs_' + g] ? ' · ' + T('còn ') + x['gs_' + g] : '') : ': ' + n + ' NPP');
 out.push(c);
 });
 return out;
@@ -1892,32 +1892,32 @@ return out;
 dash.draw('stock-body', (tb)=>{
 const d=dash.data('stocktree');
 const nc=4 + mv.STOCK_GROUPS.length;
-if (d.status==='loading') { msg(tb, nc, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, nc, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
+if(d.status==='loading'){ msg(tb, nc, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, nc, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
 const keep=(x)=>(stockF==='all'||x.need > 0)&&(!stockPick.code||x['gn_' + stockPick.code] > 0)&&(x.level!==2||!stockPick.npp||x.key===stockPick.npp);
 const zones=srt('stock-body', d.data.filter((r)=>r.level===1&&keep(r)&&(!stockPick.zone||r.key===stockPick.zone)).sort((a, b)=>b.value - a.value));
-if (!zones.length) { msg(tb, nc, stockF==='all' ? T('Không có dữ liệu tồn kho trong bộ lọc này.') : T('Không có NPP nào cần nhập hàng trong bộ lọc này.')); return; }
+if(!zones.length){ msg(tb, nc, stockF==='all' ? T('Không có dữ liệu tồn kho trong bộ lọc này.') : T('Không có NPP nào cần nhập hàng trong bộ lọc này.')); return; }
 const kids=d3.group(d.data.filter((r)=>r.level===2&&keep(r)), (r)=>r.parent), sss = d3.group(d.data.filter((r)=>r.level===1.5&&kids.has(r.key)), (r)=>r.parent);
 const open=openSets.stock, out = [];
-for (const z of zones) {
+for (const z of zones){
 const tr=el('tr', 'l1'); tr.dataset.key = encodeURIComponent(z.key);
 const name=td(null), isOpen = open.has(z.key)||stockF==='need'||!!stockPick.code;
 const tg=el('button', 'tg', isOpen ? '▾' : '▸'); tg.type = 'button';
 tg.setAttribute('aria-label', (isOpen ? T('Đóng ') : T('Mở ')) + z.name); tg.setAttribute('aria-expanded', String(isOpen));
-tg.addEventListener('click', ()=>{ if (open.has(z.key)) open.delete(z.key); else open.add(z.key); if (stockF==='need') { stockF = 'all'; syncStockF(); } dash.draw('stock-body'); });
+tg.addEventListener('click', ()=>{ if(open.has(z.key)) open.delete(z.key); else open.add(z.key); if(stockF==='need'){ stockF = 'all'; syncStockF(); } dash.draw('stock-body'); });
 name.append(tg, el('span', 'lvl', 'Zone'), el('span', null, z.name));
 tr.append(name, ...STCOLS(z)); out.push(tr);
-if (!isOpen) continue;
-for (const s of srt('stock-body', (sss.get(z.key)||[]).slice().sort((a, b)=>b.value - a.value))) {
+if(!isOpen) continue;
+for (const s of srt('stock-body', (sss.get(z.key)||[]).slice().sort((a, b)=>b.value - a.value))){
 const sr=el('tr', 'l2'); sr.dataset.key = encodeURIComponent(s.key);
 const sn=td(null), so = open.has(s.key)||stockF==='need'||!!stockPick.code||!!stockPick.npp;
 const st=el('button', 'tg', so ? '▾' : '▸'); st.type = 'button'; st.setAttribute('aria-expanded', String(so)); st.setAttribute('aria-label', (so ? T('Đóng ') : T('Mở ')) + s.name);
-st.addEventListener('click', ()=>{ if (open.has(s.key)) open.delete(s.key); else open.add(s.key); if (stockF==='need') { stockF = 'all'; syncStockF(); } dash.draw('stock-body'); });
+st.addEventListener('click', ()=>{ if(open.has(s.key)) open.delete(s.key); else open.add(s.key); if(stockF==='need'){ stockF = 'all'; syncStockF(); } dash.draw('stock-body'); });
 sn.append(st, el('span', 'lvl', 'SS'), el('span', null, s.name)); sr.append(sn, ...STCOLS(s)); out.push(sr);
-if (!so) continue;
+if(!so) continue;
 const list=srt('stock-body', (kids.get(s.key)||[]).slice().sort((a, b)=>(b.need - a.need)||(a.value - b.value)));
-for (const n of list) {
+for (const n of list){
 const r=el('tr', 'l3'); r.dataset.key = encodeURIComponent(n.key);
 const nm=td(null); nm.append(el('button', 'tg leaf', '▸'), el('span', 'lvl', 'NPP'), el('span', null, n.name));
 r.append(nm, ...STCOLS(n)); out.push(r);
@@ -1928,21 +1928,21 @@ tb.replaceChildren(...out);
 });
 dash.draw('stock-foot', (tf)=>{
 const t=stockTotal();
-if (!t) { tf.replaceChildren(); return; }
+if(!t){ tf.replaceChildren(); return; }
 const tr=el('tr'); tr.dataset.key = encodeURIComponent('Tổng');
 tr.append(td(T('Tổng')), ...STCOLS(t)); tf.replaceChildren(tr);
 });
 let stockPick={};
-const stockUnpin=()=>{ if (stockF==='need') { stockF = 'all'; syncStockF(); } };
+const stockUnpin=()=>{ if(stockF==='need'){ stockF = 'all'; syncStockF(); } };
 const pickStock=(x, code)=>{
 stockPick = { zone: x.level >= 1 ? x.zone : null, npp: x.level===2 ? x.npp_key : null, name: x.level===2 ? x.name : null, code };
-if (!code) { stockF = 'need'; syncStockF(); }
+if(!code){ stockF = 'need'; syncStockF(); }
 dash.draw('stock-body'); dash.draw('stock-pick');
-const sec=document.getElementById('stock-npp'); if (sec&&sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const sec=document.getElementById('stock-npp'); if(sec&&sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 dash.draw('stock-pick', (e)=>{
 const p=stockPick, parts = [p.name||p.zone, p.code ? T('Cần nhập') + ' ' + T((mv.STOCK_GROUPS.find(([g])=>g===p.code)||[])[1]||'') : null].filter(Boolean);
-if (!parts.length) { e.replaceChildren(); return; }
+if(!parts.length){ e.replaceChildren(); return; }
 const b=el('button', 'mv-fchip'); b.type = 'button';
 b.append(el('span', null, T('Lọc: ') + parts.join(' · ')), el('span', 'x', '✕'));
 b.addEventListener('click', ()=>{ stockPick = {}; dash.draw('stock-body'); dash.draw('stock-pick'); });
@@ -1950,14 +1950,14 @@ e.replaceChildren(b);
 });
 const SRCOLS=(x)=>[
 td(x.level===2 ? '' : nf0.format(x.npp), 'gb nz'),
-(()=>{ const c=td(null, 'nz'); if (x.npp_need) { const b=el('button', 'cnt', nf0.format(x.level===2 ? Object.keys(x).filter((k)=>k.startsWith('gn_')&&x[k]).length : x.npp_need)); c.classList.add('rdb'); b.title = T('Cần nhập'); b.type = 'button'; b.addEventListener('click', ()=>pickStock(x, null)); c.append(b); } else c.textContent = x.level===2 ? '✓' : '0'; if (x.level===2&&!x.npp_need) c.classList.add('ok'); return c; })(),
+(()=>{ const c=td(null, 'nz'); if(x.npp_need){ const b=el('button', 'cnt', nf0.format(x.level===2 ? Object.keys(x).filter((k)=>k.startsWith('gn_')&&x[k]).length : x.npp_need)); c.classList.add('rdb'); b.title = T('Cần nhập'); b.type = 'button'; b.addEventListener('click', ()=>pickStock(x, null)); c.append(b); } else c.textContent = x.level===2 ? '✓' : '0'; if(x.level===2&&!x.npp_need) c.classList.add('ok'); return c; })(),
 ...mv.STOCK_GROUPS.map(([g, label], i)=>{
 const n=x['gn_' + g], c = td(null, (i ? '' : 'gb ') + 'nz');
-if (n) {
+if(n){
 const b=el('button', 'cnt', x.level===2 ? nf1.format(x['gc_' + g]||0) : nf0.format(n)); c.classList.add('rdb'); b.type = 'button'; b.title = T('Cần nhập') + ' ' + T(label);
 b.addEventListener('click', ()=>pickStock(x, g)); c.append(b);
 } else c.textContent = x.level===2 ? '✓' : '0';
-if (!n&&x.level===2) c.classList.add('ok');
+if(!n&&x.level===2) c.classList.add('ok');
 return c;
 })
 ];
@@ -1985,18 +1985,18 @@ return t ? T('Đơn hàng T12 cập nhật lúc ') + t[4] + ':' + t[5] + ' ' + t
 dash.draw('focus-sync', (e)=>{ e.textContent = focusStamp(); });
 const FCOLS=(x, t)=>{
 const out=[];
-for (const p of ['mv', 'dg']) {
+for (const p of ['mv', 'dg']){
 const tt=x[p + '_t'];
-if (!tt) for (let i=0; i < 5; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
+if(!tt) for (let i=0; i < 5; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
 else out.push(td(nf0.format(tt), 'gb nz'), td(nf0.format(x[p + '_c'])), td(pct(x[p + '_rate']), tgCls(x[p + '_rate'])),
 td(nf0.format(x[p + '_r'])), td(nf0.format(x[p + '_l']), 'nz' + (x[p + '_l'] ? ' warn' : '')));
-if (p==='mv') {
-if (x.level===4) out.push(td('1', 'nz'), td(x.sr_x ? '✗ ' + T('Chưa') : '✓', x.sr_x ? 'nz warn' : 'ok'), td(x.sr_x ? '100%' : '0%', x.sr_x ? 'nz warn' : 'nz'));
+if(p==='mv'){
+if(x.level===4) out.push(td('1', 'nz'), td(x.sr_x ? '✗ ' + T('Chưa') : '✓', x.sr_x ? 'nz warn' : 'ok'), td(x.sr_x ? '100%' : '0%', x.sr_x ? 'nz warn' : 'nz'));
 else out.push(td(nf0.format(x.sr_n), 'nz'), td(nf0.format(x.sr_x), 'nz' + (x.sr_x ? ' warn' : '')), td(pct(x.sr_xr), 'nz' + (x.sr_x ? ' warn' : '')));
 }
 }
 const opp=(n)=>td(n ? nf0.format(n) : '0', 'nz' + (n ? ' opp' : ''));
-if (!x.ps) for (let i=0; i < 5; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
+if(!x.ps) for (let i=0; i < 5; i++) out.push(td('–', (i ? '' : 'gb ') + 'nz'));
 else out.push(td(nf0.format(x.ps), 'gb nz'), opp(x.ps_nmv), opp(x.ps_ndg), opp(x.ps_none), td(pct(x.ps_open), 'nz opp-p'));
 return out;
 };
@@ -2012,23 +2012,23 @@ const flSel=new Set();
 const dayIdx=(d)=>{ const m=/Thứ (\d)/.exec(d||''); return m ? +m[1] : 9; };
 const progsOf=(r)=>{
 const out=[];
-if ((FL.prog==='all'||FL.prog==='mv')&&mvOn(r)) out.push([r.mv, MV_TH]);
-if ((FL.prog==='all'||FL.prog==='dg')&&r.t_dg) out.push([r.dg, DG_TH]);
+if((FL.prog==='all'||FL.prog==='mv')&&mvOn(r)) out.push([r.mv, MV_TH]);
+if((FL.prog==='all'||FL.prog==='dg')&&r.t_dg) out.push([r.dg, DG_TH]);
 return out;
 };
 const flOrder=(rs)=>rs.sort((a, b)=>a.salesrep.localeCompare(b.salesrep, 'vi')||dayIdx(a.route_day) - dayIdx(b.route_day)||a.store_name.localeCompare(b.store_name, 'vi'));
 const flRows=()=>{
 const d=dash.data('focus');
-if (d.status!=='ok') return null;
+if(d.status!=='ok') return null;
 const q=FL.q;
 const rs=mv.filter(d.data, dash.params(), ['date', 'cat', 'ptype', 'sku']).filter((r)=>{
 const ps=progsOf(r);
-if (!ps.length) return false;
-if (FL.st==='nobuy'&&!ps.some(([v])=>v <= 0)) return false;
-if (FL.st==='notyet'&&!ps.some(([v, th])=>v < th)) return false;
-if (FL.st==='reward'&&!ps.some(([v, th])=>v >= th)) return false;
-if (FL.day&&!String(r.route_day).split(', ').includes(FL.day)) return false;
-if (q&&!r.store.toLowerCase().includes(q)&&!r.store_name.toLowerCase().includes(q)) return false;
+if(!ps.length) return false;
+if(FL.st==='nobuy'&&!ps.some(([v])=>v <= 0)) return false;
+if(FL.st==='notyet'&&!ps.some(([v, th])=>v < th)) return false;
+if(FL.st==='reward'&&!ps.some(([v, th])=>v >= th)) return false;
+if(FL.day&&!String(r.route_day).split(', ').includes(FL.day)) return false;
+if(q&&!r.store.toLowerCase().includes(q)&&!r.store_name.toLowerCase().includes(q)) return false;
 return true;
 });
 return srt('fl-body', flOrder(rs));
@@ -2038,40 +2038,40 @@ const cNR=(t, v)=>(!t ? td('', 'nz') : v > 0 ? tdv(v, 'nz') : td('–', 'nz sub'
 const cRw=(t, v, th)=>(!t ? td('', 'nz') : v >= th ? td('✓ ' + T('Đạt'), 'ok c') : td(T('Thiếu ') + vnd(th - v), 'warn nz'));
 dash.draw('fl-body', (tb)=>{
 const d=dash.data('focus');
-if (d.status==='loading') { msg(tb, 11, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 11, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status==='loading'){ msg(tb, 11, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 11, T('Không tải được bảng này.'), 'mv-err'); return; }
 const rs=flRows();
-if (!rs) { tb.replaceChildren(); return; }
-if (!rs.length) {
+if(!rs){ tb.replaceChildren(); return; }
+if(!rs.length){
 msg(tb, 11, FL.day ? T('Không có EC nào trong bộ lọc này vào ') + T(FL.day) + '. ' : T('Không có EC nào trong bộ lọc này.'));
-if (FL.day) { const b=el('button', 'sl-link', T('Xem tất cả ngày tuyến')); b.type = 'button'; b.addEventListener('click', ()=>{ FL.day = ''; document.querySelectorAll('#fl-day').forEach((x)=>{ x.value = ''; }); flRedraw(); }); tb.querySelector('td').append(b); }
+if(FL.day){ const b=el('button', 'sl-link', T('Xem tất cả ngày tuyến')); b.type = 'button'; b.addEventListener('click', ()=>{ FL.day = ''; document.querySelectorAll('#fl-day').forEach((x)=>{ x.value = ''; }); flRedraw(); }); tb.querySelector('td').append(b); }
 return;
 }
 const out=rs.slice(0, FL.n).map((r)=>{
 const tr=el('tr'); tr.dataset.key = encodeURIComponent(r.store);
 const c0=td(null, 'nz'); const cb=document.createElement('input'); cb.type = 'checkbox'; cb.checked = flSel.has(r.store);
 cb.setAttribute('aria-label', r.store_name);
-cb.addEventListener('change', ()=>{ if (cb.checked) flSel.add(r.store); else flSel.delete(r.store); dash.draw('fl-count'); });
+cb.addEventListener('change', ()=>{ if(cb.checked) flSel.add(r.store); else flSel.delete(r.store); dash.draw('fl-count'); });
 c0.append(cb);
 tr.append(c0, td(r.store, 'l nz'), td(r.store_name, 'l nz'), td(r.perfect ? '★ ' + T('Có') : '', 'c nz ps-col'), td(r.salesrep, 'l nz'), td(r.route_day, 'l nz'),
 (()=>{ const c=cBought(mvOn(r), r.mv); c.classList.add('gb'); return c; })(), cNR(mvOn(r), r.mv), cRw(mvOn(r), r.mv, MV_TH),
 (()=>{ const c=cBought(r.t_dg, r.dg); c.classList.add('gb'); return c; })(), cNR(r.t_dg, r.dg), cRw(r.t_dg, r.dg, DG_TH));
 return tr;
 });
-if (rs.length > FL.n) {
+if(rs.length > FL.n){
 const tr=el('tr', 'fl-more'), c = td(null, 'nz'); c.colSpan = 12;
 const b=el('button', 'mv-btn', T('Xem thêm ') + nf0.format(Math.min(300, rs.length - FL.n)) + T(' EC nữa')); b.type = 'button';
 b.addEventListener('click', ()=>{ FL.n += 300; dash.draw('fl-body'); });
 c.append(b); tr.append(c); out.push(tr);
 }
-if (FL.x) { window.mvFlTrs = out; return; }
+if(FL.x){ window.mvFlTrs = out; return; }
 tb.replaceChildren(...out);
 });
 dash.draw('fl-count', (e)=>{
 const rs=flRows();
-if (!rs) { e.replaceChildren(); return; }
+if(!rs){ e.replaceChildren(); return; }
 const parts=[el('span', null, nf0.format(rs.length) + ' EC' + (flSel.size ? ' · ' + T('Đã chọn ') + nf0.format(flSel.size) : ''))];
-if (flSel.size) { const b=el('button', 'sl-link', T('Bỏ chọn')); b.type = 'button'; b.addEventListener('click', ()=>{ flSel.clear(); dash.draw('fl-body'); dash.draw('fl-count'); }); parts.push(b); }
+if(flSel.size){ const b=el('button', 'sl-link', T('Bỏ chọn')); b.type = 'button'; b.addEventListener('click', ()=>{ flSel.clear(); dash.draw('fl-body'); dash.draw('fl-count'); }); parts.push(b); }
 e.replaceChildren(...parts);
 const n=rs.filter((r)=>flSel.has(r.store)).length;
 document.querySelectorAll('#fl-all').forEach((a)=>{ a.checked = rs.length > 0&&n===rs.length; a.indeterminate = n > 0&&n < rs.length; });
@@ -2087,16 +2087,16 @@ document.querySelectorAll('#fl-q').forEach((x)=>{ x.value = ''; });
 document.querySelectorAll('#fl-q').forEach((x)=>x.addEventListener('input', ()=>{ FL.q = x.value.trim().toLowerCase(); flRedraw(); }));
 document.querySelectorAll('#fl-all').forEach((a)=>a.addEventListener('change', ()=>{
 const rs=flRows()||[];
-for (const r of rs) { if (a.checked) flSel.add(r.store); else flSel.delete(r.store); }
+for (const r of rs){ if(a.checked) flSel.add(r.store); else flSel.delete(r.store); }
 dash.draw('fl-body'); dash.draw('fl-count');
 }));
 
 let DL=null;
-try { if (window.claude&&typeof window.claude.use==='function') window.claude.use('downloads').then((x)=>{ DL = x; }, ()=>{}); } catch (e) { }
+try { if(window.claude&&typeof window.claude.use==='function') window.claude.use('downloads').then((x)=>{ DL = x; }, ()=>{}); } catch (e){ }
 const saveBlob=async (blob, name)=>{
-if (DL) {
+if(DL){
 try { await DL.save({ filename: name, data: blob }); return; }
-catch (e) { if (e&&(e.code==='declined'||e.code==='rate_limited')) return; }
+catch (e){ if(e&&(e.code==='declined'||e.code==='rate_limited')) return; }
 }
 const a=document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
 setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
@@ -2115,15 +2115,15 @@ const OP=[
 ].map(([zone, f, full, thumb])=>({ zone, file: 'OnePage_T12_' + f + '.jpg', full: ['/_blob/' + full, OP_GH + 'OnePage_T12_' + f + '.jpg'], thumb: ['/_blob/' + thumb, OP_GH + 'OnePage_T12_' + f + '_thumb.jpg'] }));
 const onArtifact=location.protocol==='https:'&&!/github|raw\./.test(location.host);
 const opSrc=(pair)=>(onArtifact ? pair[0] : pair[1]);
-const opImg=(img, pair)=>{ img.src = opSrc(pair); img.addEventListener('error', ()=>{ if (img.src.indexOf(pair[1]) < 0) img.src = pair[1]; }, { once: true }); };
+const opImg=(img, pair)=>{ img.src = opSrc(pair); img.addEventListener('error', ()=>{ if(img.src.indexOf(pair[1]) < 0) img.src = pair[1]; }, { once: true }); };
 const opDownload=async (o, btn)=>{
-if (btn) btn.disabled = true;
+if(btn) btn.disabled = true;
 try {
 let r=await fetch(opSrc(o.full)).catch(()=>null);
-if (!r||!r.ok) r = await fetch(o.full[1]);
+if(!r||!r.ok) r = await fetch(o.full[1]);
 await saveBlob(await r.blob(), o.file);
-} catch (e) { console.error(e); window.open(o.full[1], '_blank'); }
-if (btn) btn.disabled = false;
+} catch (e){ console.error(e); window.open(o.full[1], '_blank'); }
+if(btn) btn.disabled = false;
 };
 let opIdx=0;
 const opOpen=(i)=>{
@@ -2151,12 +2151,12 @@ document.getElementById('op-close').addEventListener('click', opClose);
 document.getElementById('op-prev').addEventListener('click', ()=>opOpen(opIdx - 1));
 document.getElementById('op-next').addEventListener('click', ()=>opOpen(opIdx + 1));
 document.getElementById('op-dl').addEventListener('click', (ev)=>opDownload(OP[opIdx], ev.currentTarget));
-document.getElementById('op-modal').addEventListener('click', (ev)=>{ if (ev.target.id==='op-modal') opClose(); });
-document.addEventListener('keydown', (ev)=>{ if (document.getElementById('op-modal').hidden) return; if (ev.key==='Escape') opClose(); if (ev.key==='ArrowLeft') opOpen(opIdx - 1); if (ev.key==='ArrowRight') opOpen(opIdx + 1); });
+document.getElementById('op-modal').addEventListener('click', (ev)=>{ if(ev.target.id==='op-modal') opClose(); });
+document.addEventListener('keydown', (ev)=>{ if(document.getElementById('op-modal').hidden) return; if(ev.key==='Escape') opClose(); if(ev.key==='ArrowLeft') opOpen(opIdx - 1); if(ev.key==='ArrowRight') opOpen(opIdx + 1); });
 const FONT='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const fit=(ctx, text, w)=>{
 text = String(text == null ? '' : text);
-if (ctx.measureText(text).width <= w) return text;
+if(ctx.measureText(text).width <= w) return text;
 while (text.length > 1&&ctx.measureText(text + '…').width > w) text = text.slice(0, -1);
 return text + '…';
 };
@@ -2171,24 +2171,24 @@ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 const g=ctx.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#26262a'); g.addColorStop(1, '#121214');
 ctx.fillStyle = g; ctx.fillRect(0, 0, W, TOP); ctx.fillStyle = '#c9a55c'; ctx.fillRect(0, TOP - 3, W, 3);
 ctx.font = '700 22px ' + FONT; let x=PAD;
-for (const [t, c] of [['X-Men for Boss ', '#ffffff'], ['Maverick', '#c9a55c'], [' · ' + T('Nhóm KH tiềm năng cần tập trung T12'), '#ffffff']]) { ctx.fillStyle = c; ctx.fillText(t, x, 34); x += ctx.measureText(t).width; }
+for (const [t, c] of [['X-Men for Boss ', '#ffffff'], ['Maverick', '#c9a55c'], [' · ' + T('Nhóm KH tiềm năng cần tập trung T12'), '#ffffff']]){ ctx.fillStyle = c; ctx.fillText(t, x, 34); x += ctx.measureText(t).width; }
 ctx.font = '13px ' + FONT; ctx.fillStyle = '#d8d2c4'; ctx.fillText(fit(ctx, info.sub, W - PAD * 2 - 260), PAD, 64);
 ctx.textAlign = 'right'; ctx.fillStyle = '#bdb7ab'; ctx.font = '12px ' + FONT;
 ctx.fillText(info.stamp, W - PAD, 34); ctx.fillText(info.page, W - PAD, 64); ctx.textAlign = 'left';
-const xs=[]; x = PAD; for (const c of cols) { xs.push(x); x += c[1]; }
+const xs=[]; x = PAD; for (const c of cols){ xs.push(x); x += c[1]; }
 const cell=(text, i, y, color, font)=>{
-const [, w, al] = cols[i]; if (!w) return; ctx.font = font||('13px ' + FONT); ctx.fillStyle = color||'#1f1e1c';
+const [, w, al] = cols[i]; if(!w) return; ctx.font = font||('13px ' + FONT); ctx.fillStyle = color||'#1f1e1c';
 const t=fit(ctx, text, w - 12);
-if (al==='c') { ctx.textAlign = 'center'; ctx.fillText(t, xs[i] + w / 2, y); }
-else if (al==='r') { ctx.textAlign = 'right'; ctx.fillText(t, xs[i] + w - 6, y); }
+if(al==='c'){ ctx.textAlign = 'center'; ctx.fillText(t, xs[i] + w / 2, y); }
+else if(al==='r'){ ctx.textAlign = 'right'; ctx.fillText(t, xs[i] + w - 6, y); }
 else { ctx.textAlign = 'left'; ctx.fillText(t, xs[i] + 6, y); }
 ctx.textAlign = 'left';
 };
 ctx.fillStyle = '#f1e9d6'; ctx.fillRect(PAD, TOP, W - PAD * 2, 26);
 ctx.fillStyle = '#f8f3e7'; ctx.fillRect(PAD, TOP + 26, W - PAD * 2, HH - 26);
 ctx.font = '600 12px ' + FONT; ctx.fillStyle = '#1f1e1c'; ctx.textAlign = 'center';
-if (XP!=='dg') ctx.fillText('Maverick · ≥ 500k', xs[5] + (cols[5][1] + cols[6][1] + cols[7][1]) / 2, TOP + 13);
-if (XP!=='mv') ctx.fillText(T('Dầu gội chai') + ' · ≥ 250k', xs[8] + (cols[8][1] + cols[9][1] + cols[10][1]) / 2, TOP + 13);
+if(XP!=='dg') ctx.fillText('Maverick · ≥ 500k', xs[5] + (cols[5][1] + cols[6][1] + cols[7][1]) / 2, TOP + 13);
+if(XP!=='mv') ctx.fillText(T('Dầu gội chai') + ' · ≥ 250k', xs[8] + (cols[8][1] + cols[9][1] + cols[10][1]) / 2, TOP + 13);
 ctx.textAlign = 'left';
 cols.forEach((c, i)=>cell(c[0], i, TOP + 26 + (HH - 26) / 2, '#1f1e1c', '600 12px ' + FONT));
 ctx.fillStyle = '#c9a55c'; ctx.fillRect(PAD, TOP + HH - 2, W - PAD * 2, 2);
@@ -2198,14 +2198,14 @@ rows.forEach((r, k)=>{
 const y=TOP + HH + k * RH, cy = y + RH / 2;
 ctx.fillStyle = k % 2 ? '#faf8f3' : '#ffffff'; ctx.fillRect(PAD, y, W - PAD * 2, RH);
 const cellsBg=[[5, bought(mvOn(r), r.mv)], [8, bought(r.t_dg, r.dg)]];
-for (const [i, [, , bg]] of cellsBg) if (bg) { ctx.fillStyle = bg; ctx.fillRect(xs[i], y, cols[i][1], RH); }
+for (const [i, [, , bg]] of cellsBg) if(bg){ ctx.fillStyle = bg; ctx.fillRect(xs[i], y, cols[i][1], RH); }
 cell(String(info.start + k + 1), 0, cy, '#8a857c'); cell(r.store, 1, cy); cell(r.store_name, 2, cy, '#1f1e1c', '600 13px ' + FONT); cell(r.perfect ? '★ ' + T('Có') : '', 3, cy, '#a4670a', '700 13px ' + FONT); cell(r.route_day, 4, cy);
 const mb=bought(mvOn(r), r.mv), db = bought(r.t_dg, r.dg), mr = reward(mvOn(r), r.mv, MV_TH), dr = reward(r.t_dg, r.dg, DG_TH);
 cell(mb[0], 5, cy, mb[1], '700 13px ' + FONT); cell(mvOn(r)&&r.mv > 0 ? vnd(r.mv) : '', 6, cy); cell(mr[0], 7, cy, mr[1], '600 12px ' + FONT);
 cell(db[0], 8, cy, db[1], '700 13px ' + FONT); cell(r.t_dg&&r.dg > 0 ? vnd(r.dg) : '', 9, cy); cell(dr[0], 10, cy, dr[1], '600 12px ' + FONT);
 ctx.fillStyle = '#ece7dc'; ctx.fillRect(PAD, y + RH - 1, W - PAD * 2, 1);
 });
-ctx.fillStyle = '#e2d8c2'; for (const i of [5, 8]) if (cols[i][1]) ctx.fillRect(xs[i], TOP, 1, HH + rows.length * RH);
+ctx.fillStyle = '#e2d8c2'; for (const i of [5, 8]) if(cols[i][1]) ctx.fillRect(xs[i], TOP, 1, HH + rows.length * RH);
 const fy=TOP + HH + rows.length * RH;
 ctx.fillStyle = '#f8f3e7'; ctx.fillRect(PAD, fy, W - PAD * 2, FOOT - 10);
 const sum=(p, th)=>{ const t=info.all.filter((r)=>p==='mv' ? mvOn(r) : r['t_' + p]); return [t.length, t.filter((r)=>r[p] > 0).length, t.filter((r)=>r[p] >= th).length]; };
@@ -2219,25 +2219,25 @@ let flImgs=[], flBusy = false, flErr = '', XP = 'all';
 const modal=()=>document.getElementById('fl-modal');
 const exportRows=()=>{
 const d=dash.data('focus');
-if (d.status!=='ok') return [];
+if(d.status!=='ok') return [];
 return flSel.size ? flOrder(d.data.filter((r)=>flSel.has(r.store))) : (flRows()||[]);
 };
 dash.draw('fl-imgs', (box)=>{
-if (flBusy) { box.replaceChildren(el('p', null, T('Đang tạo ảnh…'))); return; }
-if (flErr) { box.replaceChildren(el('p', 'mv-err', flErr)); return; }
+if(flBusy){ box.replaceChildren(el('p', null, T('Đang tạo ảnh…'))); return; }
+if(flErr){ box.replaceChildren(el('p', 'mv-err', flErr)); return; }
 const out=[];
-if (flImgs.length > 1) {
+if(flImgs.length > 1){
 const all=el('button', 'mv-btn mv-btn-gold', T('Tải tất cả') + ' (' + flImgs.length + ')'); all.type = 'button';
 all.addEventListener('click', async ()=>{ for (const im of flImgs) await saveBlob(im.blob, im.name); });
 out.push(all);
 }
-for (const im of flImgs) {
+for (const im of flImgs){
 const f=el('figure'), img = el('img'); img.src = im.url; img.alt = im.name;
 const cap=el('figcaption'); cap.append(el('span', null, im.name));
 const sv=el('button', 'mv-btn', T('Tải ảnh')); sv.type = 'button'; sv.addEventListener('click', ()=>saveBlob(im.blob, im.name)); cap.append(sv);
-if (navigator.clipboard&&window.ClipboardItem) {
+if(navigator.clipboard&&window.ClipboardItem){
 const cp=el('button', 'mv-btn', im.copy==='ok' ? T('Đã sao chép') : im.copy==='fail' ? T('Không sao chép được') : T('Sao chép')); cp.type = 'button';
-cp.addEventListener('click', async ()=>{ try { await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': im.blob })]); im.copy = 'ok'; } catch (e) { im.copy = 'fail'; } dash.draw('fl-imgs'); });
+cp.addEventListener('click', async ()=>{ try { await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': im.blob })]); im.copy = 'ok'; } catch (e){ im.copy = 'fail'; } dash.draw('fl-imgs'); });
 cap.append(cp);
 }
 f.append(img, cap); out.push(f);
@@ -2245,36 +2245,36 @@ f.append(img, cap); out.push(f);
 box.replaceChildren(...out);
 });
 document.querySelectorAll('#fl-export').forEach((btn)=>btn.addEventListener('click', async ()=>{
-if (flBusy) return;
+if(flBusy) return;
 XP = document.getElementById('fl-xp').value;
 const rows=exportRows().filter((r)=>XP==='all'||r['t_' + XP]);
 flImgs = []; flErr = !rows.length ? T('Không có EC nào trong bộ lọc này.') : rows.length > 1000 ? T('Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.') : '';
 modal().hidden = false;
-if (flErr) { dash.draw('fl-imgs'); return; }
+if(flErr){ dash.draw('fl-imgs'); return; }
 flBusy = true; btn.disabled = true; dash.draw('fl-imgs');
 try {
 const stamp=focusStamp();
-for (const [sr, rs] of d3.groups(rows, (r)=>r.salesrep)) {
+for (const [sr, rs] of d3.groups(rows, (r)=>r.salesrep)){
 const n=Math.ceil(rs.length / 50), sub = 'NVBH ' + sr + ' · ' + rs[0].distributor + ' · ' + rs[0].zone;
-for (let i=0; i < n; i++) {
+for (let i=0; i < n; i++){
 const cv=renderImg(rs.slice(i * 50, (i + 1) * 50), { sub, stamp, page: T('Trang ') + (i + 1) + '/' + n, start: i * 50, all: rs });
 const blob=await new Promise((res)=>cv.toBlob(res, 'image/png'));
 flImgs.push({ url: cv.toDataURL('image/png'), blob, name: 'DSKH_' + { all: 'Focus', mv: 'Maverick', dg: 'DauGoiChai' }[XP] + '_' + String(sr).split(' · ')[0] + (n > 1 ? '_' + (i + 1) : '') + '.png' });
 await new Promise((res)=>setTimeout(res, 0));
 }
 }
-} catch (e) { console.error(e); flErr = String(e); }
+} catch (e){ console.error(e); flErr = String(e); }
 flBusy = false; btn.disabled = false; dash.draw('fl-imgs');
 }));
-const closeModal=()=>{ const m=modal(); if (m) m.hidden = true; };
+const closeModal=()=>{ const m=modal(); if(m) m.hidden = true; };
 document.querySelectorAll('#fl-close').forEach((b)=>b.addEventListener('click', closeModal));
-document.querySelectorAll('#fl-modal').forEach((m)=>m.addEventListener('click', (e)=>{ if (e.target===m) closeModal(); }));
-document.addEventListener('keydown', (e)=>{ if (e.key==='Escape') closeModal(); });
+document.querySelectorAll('#fl-modal').forEach((m)=>m.addEventListener('click', (e)=>{ if(e.target===m) closeModal(); }));
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
 dash.draw('stockreg-body', (tb)=>drawTree(tb, 'stockreg', SRCOLS, 6, 'stockreg'));
 const BCOL=['#2f6fb5', '#b5472f', '#2e8b57', '#7a4fb0', '#c08a1e'];
 const bc=(e, i)=>{ e.classList.add('sa-bc'); e.style.setProperty('--bc', BCOL[i % BCOL.length]); return e; };
 const SAI=[['stockall', 'Male', '', 'satree'], ['stockfe', 'Female', '-fe', 'satree_fe'], ['stockfo', 'Food', '-fo', 'satree_fo']];
-for (const [PK, BZ, SF, SRC] of SAI) {
+for (const [PK, BZ, SF, SRC] of SAI){
 let saF='all';
 FILT[PK] = (x)=>saF==='all'||x.out0 > 0;
 const saBr=()=>((mv.SA||{})[BZ]||[])[0]||[];
@@ -2285,32 +2285,32 @@ const n2=x.level===2;
 const c0=td(nf1.format(x.value_m), 'gb');
 const cd=td(x.doh == null ? '–' : nf0.format(x.doh));
 const cn=td(null, 'nz');
-if (x.out0) { cn.textContent = nf0.format(n2 ? x.out0 : x.npp_need); cn.classList.add('rdb'); } else { cn.textContent = '–'; cn.classList.add('sub'); }
+if(x.out0){ cn.textContent = nf0.format(n2 ? x.out0 : x.npp_need); cn.classList.add('rdb'); } else { cn.textContent = '–'; cn.classList.add('sub'); }
 const out=[c0, cd, cn];
 saBr().forEach(([b, gs], bi)=>{
 const n0=out.length;
 const cb=td(nf1.format(x['bv_' + b]||0), 'gb sa-bt'); out.push(cb);
 let gi=0;
-for (const g of gs) {
+for (const g of gs){
 const g0=out.length, alt = gi++ % 2;
 const k=b + '|' + g, v = x['v_' + k]||0, o = x['o_' + k], l = x['l_' + k];
 const c=td(null, 'nz');
-if (n2&&o) { c.textContent = '0'; c.classList.add('sa-out'); c.title = T('Hết tồn') + ' · ' + T(g); }
+if(n2&&o){ c.textContent = '0'; c.classList.add('sa-out'); c.title = T('Hết tồn') + ' · ' + T(g); }
 else {
-if (n2&&!x['h_' + k]) { c.textContent = '–'; c.classList.add('sub'); } else c.append(document.createTextNode(nf1.format(v)));
-if (n2&&l) { c.classList.add('sa-out'); c.title = T('Dưới 1 thùng') + ' · ' + T(g); }
-else if (!n2&&o) c.title = o + T(' NPP hết tồn');
+if(n2&&!x['h_' + k]){ c.textContent = '–'; c.classList.add('sub'); } else c.append(document.createTextNode(nf1.format(v)));
+if(n2&&l){ c.classList.add('sa-out'); c.title = T('Dưới 1 thùng') + ' · ' + T(g); }
+else if(!n2&&o) c.title = o + T(' NPP hết tồn');
 }
-if (saOpenG.has(k)) c.classList.add('sa-gopen');
+if(saOpenG.has(k)) c.classList.add('sa-gopen');
 out.push(c);
-for (const [sc, sn] of saSk(k)) {
+for (const [sc, sn] of saSk(k)){
 const q=x['q_' + sc], sv = x['s_' + sc]||0, so = x['so_' + sc], e = td(null, 'nz sa-sku');
-if (n2&&q == null) { e.textContent = '–'; e.classList.add('sub'); }
-else if (n2&&so) { e.textContent = '0'; e.classList.add('sa-out'); e.title = T('Hết tồn') + ' · ' + sn; }
-else { e.textContent = nf1.format(sv); if (!n2&&so) e.title = so + T(' NPP hết tồn'); }
+if(n2&&q == null){ e.textContent = '–'; e.classList.add('sub'); }
+else if(n2&&so){ e.textContent = '0'; e.classList.add('sa-out'); e.title = T('Hết tồn') + ' · ' + sn; }
+else { e.textContent = nf1.format(sv); if(!n2&&so) e.title = so + T(' NPP hết tồn'); }
 out.push(e);
 }
-if (alt) for (let i=g0; i < out.length; i++) out[i].classList.add('sa-alt');
+if(alt) for (let i=g0; i < out.length; i++) out[i].classList.add('sa-alt');
 }
 for (let i=n0; i < out.length; i++) bc(out[i], bi);
 });
@@ -2320,7 +2320,7 @@ dash.draw('sa-head' + SF, (th)=>{
 const br=saBr();
 const g=el('tr', 'g'), c = el('tr', 'c'), sr = el('tr', 'c sa-sr');
 const three=[...saOpenG].some((k)=>saSk(k).length);
-const h=(t, cls, span, rs)=>{ const e=el('th', cls||null, t); if (span) e.colSpan = span; if (rs&&three) e.rowSpan = 2; return e; };
+const h=(t, cls, span, rs)=>{ const e=el('th', cls||null, t); if(span) e.colSpan = span; if(rs&&three) e.rowSpan = 2; return e; };
 g.append(h(''), h(T('Tổng'), 'gb', 3));
 const nm=h(T('Zone / NPP'), null, 0, 1); nm.dataset.field = 'name';
 c.append(nm, h(T('Tồn (tr)'), 'gb', 0, 1), h(T('Ngày tồn'), null, 0, 1), h(T('Nhóm hết tồn'), null, 0, 1));
@@ -2330,12 +2330,12 @@ c.append(bc(h(T('Tổng brand'), 'gb sa-bt', 0, 1), bi));
 gs.forEach((x, gi)=>{
 const k=b + '|' + x, sk = saSk(k), op = saOpenG.has(k), al = gi % 2 ? ' sa-alt' : '';
 const e=bc(el('th', 'sa-gh' + al + (op ? ' sa-gopen' : '')), bi);
-if (sk.length) e.colSpan = sk.length + 1; else if (three) e.rowSpan = 2;
+if(sk.length) e.colSpan = sk.length + 1; else if(three) e.rowSpan = 2;
 const bt=el('button', 'sa-gx', (op ? '▾ ' : '▸ ') + T(x)); bt.type = 'button';
 bt.setAttribute('aria-expanded', String(op)); bt.title = op ? T('Thu gọn hương') : T('Xem tồn theo hương');
-bt.addEventListener('click', ()=>{ if (saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body' + SF); dash.draw('sa-foot' + SF); });
+bt.addEventListener('click', ()=>{ if(saOpenG.has(k)) saOpenG.delete(k); else saOpenG.add(k); dash.draw('sa-body' + SF); dash.draw('sa-foot' + SF); });
 e.append(bt); c.append(e);
-if (sk.length) { sr.append(bc(h(T('Tổng nhóm'), 'sa-gh sa-gopen' + al), bi)); for (const [, sn] of sk) sr.append(bc(h(sn, 'sa-gh sa-skh' + al), bi)); }
+if(sk.length){ sr.append(bc(h(T('Tổng nhóm'), 'sa-gh sa-gopen' + al), bi)); for (const [, sn] of sk) sr.append(bc(h(sn, 'sa-gh sa-skh' + al), bi)); }
 });
 });
 th.replaceChildren(...(three ? [g, c, sr] : [g, c]));
@@ -2345,11 +2345,11 @@ dash.draw('sa-foot' + SF, (tf)=>drawFoot(tf, SACOLS, SRC));
 document.querySelectorAll('.sa-npp[data-k="' + PK + '"] .sa-f').forEach((sg)=>sg.querySelectorAll('button').forEach((b)=>b.addEventListener('click', ()=>{
 saF = b.dataset.f;
 sg.querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed', String(x===b)));
-if (saF==='need') { const d=dash.data(SRC); if (d.status==='ok') openSets[PK] = new Set(d.data.filter((r)=>r.level===1&&r.out0 > 0).map((r)=>r.key)); }
+if(saF==='need'){ const d=dash.data(SRC); if(d.status==='ok') openSets[PK] = new Set(d.data.filter((r)=>r.level===1&&r.out0 > 0).map((r)=>r.key)); }
 dash.draw('sa-body' + SF);
 })));
 }
-const saAll=()=>{ const z=dash.params().sf0, ds = SAI.filter(([, b])=>!z||z===b).map(([, , , c])=>dash.data(c)); if (!ds.every((d)=>d.status==='ok')) return null; const t={ value_m: 0, avg: 0, dv: 0, out0: 0 }, all = new Set(), need = new Set(); for (const d of ds) for (const r of d.data) { if (r.level===0) { t.value_m += r.value_m; t.avg += r.avg; t.dv += r.dv; t.out0 += r.out0; } if (r.level===2) { all.add(r.code||r.name); if (r.out0) need.add(r.code||r.name); } } t.doh = t.avg ? t.dv / t.avg : null; t.npp = all.size; t.npp_need = need.size; return t; };
+const saAll=()=>{ const z=dash.params().sf0, ds = SAI.filter(([, b])=>!z||z===b).map(([, , , c])=>dash.data(c)); if(!ds.every((d)=>d.status==='ok')) return null; const t={ value_m: 0, avg: 0, dv: 0, out0: 0 }, all = new Set(), need = new Set(); for (const d of ds) for (const r of d.data){ if(r.level===0){ t.value_m += r.value_m; t.avg += r.avg; t.dv += r.dv; t.out0 += r.out0; } if(r.level===2){ all.add(r.code||r.name); if(r.out0) need.add(r.code||r.name); } } t.doh = t.avg ? t.dv / t.avg : null; t.npp = all.size; t.npp_need = need.size; return t; };
 dash.draw('saf', (box)=>{
 const v=[dash.params().sf0||''];
 [['', 'Male'], ['-fe', 'Female'], ['-fo', 'Food']].forEach(([x, b])=>document.querySelectorAll('#sa-npp' + x).forEach((e)=>{ e.hidden = !!v[0]&&v[0]!==b; }));
@@ -2369,20 +2369,20 @@ e.textContent = t ? T('Tồn kho cập nhật lúc ') + t[4] + ':' + t[5] + ' ' 
 dash.draw('stockreg-foot', (tf)=>drawFoot(tf, SRCOLS, 'stockreg'));
 const syncStockF=()=>document.querySelectorAll('#stock-f button').forEach((b)=>b.setAttribute('aria-pressed', String(b.dataset.f===stockF)));
 syncStockF();
-document.querySelectorAll('#stock-f button').forEach((b)=>b.addEventListener('click', ()=>{ stockF = b.dataset.f; if (stockF==='all') stockPick = {}; syncStockF(); dash.draw('stock-body'); dash.draw('stock-pick'); }));
+document.querySelectorAll('#stock-f button').forEach((b)=>b.addEventListener('click', ()=>{ stockF = b.dataset.f; if(stockF==='all') stockPick = {}; syncStockF(); dash.draw('stock-body'); dash.draw('stock-pick'); }));
 
 dash.draw('zsku-head', (th)=>{
 const ms=zms(), single = ms.length===1;
 const g=el('tr', single ? 'c c1' : 'g');
 const c=single ? null : el('tr', 'c');
-const h0=el('th', null, single ? T('Zone / SS / NPP / NVBH') : ''); if (single) h0.dataset.field = 'name';
+const h0=el('th', null, single ? T('Zone / SS / NPP / NVBH') : ''); if(single) h0.dataset.field = 'name';
 g.append(h0);
-if (c) { const n0=el('th', null, T('Zone / SS / NPP / NVBH')); n0.dataset.field = 'name'; c.append(n0); }
+if(c){ const n0=el('th', null, T('Zone / SS / NPP / NVBH')); n0.dataset.field = 'name'; c.append(n0); }
 mv.GROUPS.forEach(([, short, tk], i)=>{
 const h=el('th', 'gb');
 const sp=el('span', 'gh'); const dot=el('i'); dot.style.background = 'var(--t-' + tk + ')';
 sp.append(dot, el('span', null, T(short))); h.append(sp);
-if (single) { h.dataset.field = ms[0][0] + '_' + (i + 1); g.append(h); return; }
+if(single){ h.dataset.field = ms[0][0] + '_' + (i + 1); g.append(h); return; }
 h.colSpan = ms.length; g.append(h);
 ms.forEach(([k, lab], j)=>{ const x=el('th', j ? null : 'gb', T(lab)); x.dataset.field = k + '_' + (i + 1); c.append(x); });
 });
@@ -2394,7 +2394,7 @@ const syncZm=()=>document.querySelectorAll('#zsku-m button').forEach((b)=>b.setA
 syncZm();
 document.querySelectorAll('#zsku-m button').forEach((b)=>b.addEventListener('click', ()=>{
 zskuM = b.dataset.m; syncZm();
-try { localStorage.setItem('mv-zsku-m', zskuM); } catch (e) { }
+try { localStorage.setItem('mv-zsku-m', zskuM); } catch (e){ }
 dash.draw('zsku-head'); dash.draw('zsku-body'); dash.draw('zsku-foot');
 }));
 dash.draw('skutree-foot', (tf)=>drawFoot(tf, SCOLS));
@@ -2404,7 +2404,7 @@ const skuRow=(x, t, isTotal)=>{
 const tr=el('tr', isTotal ? '' : 'click sku-sel' + (list('sku').includes(x.sku) ? ' on' : ''));
 tr.dataset.key = encodeURIComponent(x.sku);
 const name=td(null);
-if (!isTotal) { const g=el('span', 'gh'); const i=el('i'); i.style.background = TCOLOR[x.product_type]; g.append(i, el('span', null, x.sku)); name.append(g); tr.addEventListener('click', ()=>toggle('sku', x.sku)); tr.title = T('Bấm để xem SKU này theo Zone → NPP → NVBH'); }
+if(!isTotal){ const g=el('span', 'gh'); const i=el('i'); i.style.background = TCOLOR[x.product_type]; g.append(i, el('span', null, x.sku)); name.append(g); tr.addEventListener('click', ()=>toggle('sku', x.sku)); tr.title = T('Bấm để xem SKU này theo Zone → NPP → NVBH'); }
 else name.textContent = T('Tổng');
 tr.append(name, td(T(x.product_type), 'l'), tdv(x.rev11, 'gb'), tdv(x.rev12), tdv(x.revenue),
 td(nf0.format(x.stores), 'gb'), td(nf1.format(x.drop)), tdv(x.vpo),
@@ -2413,17 +2413,17 @@ return tr;
 };
 dash.draw('skuperf-body', (tb)=>{
 const d=dash.data('skuperf');
-if (d.status==='loading') { msg(tb, 11, T('Đang tải…')); return; }
-if (d.status==='error') { msg(tb, 11, T('Không tải được bảng này.'), 'mv-err'); return; }
-if (d.status!=='ok') { tb.replaceChildren(); return; }
+if(d.status==='loading'){ msg(tb, 11, T('Đang tải…')); return; }
+if(d.status==='error'){ msg(tb, 11, T('Không tải được bảng này.'), 'mv-err'); return; }
+if(d.status!=='ok'){ tb.replaceChildren(); return; }
 const t=d.data.find((x)=>x.sku==='Tổng');
 const rows=d.data.filter((x)=>x.sku!=='Tổng');
-if (!rows.length) { msg(tb, 11, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
+if(!rows.length){ msg(tb, 11, T('Không có hoá đơn nào trong bộ lọc này.')); return; }
 tb.replaceChildren(...srt('skuperf-body', rows).map((x)=>skuRow(x, t, false)));
 });
 dash.draw('skuperf-foot', (tf)=>{
 const d=dash.data('skuperf');
-if (d.status!=='ok') { tf.replaceChildren(); return; }
+if(d.status!=='ok'){ tf.replaceChildren(); return; }
 const t=d.data.find((x)=>x.sku==='Tổng');
 tf.replaceChildren(...(t&&t.stores ? [skuRow(t, t, true)] : []));
 });
@@ -2435,7 +2435,7 @@ tip.hidden = false;
 const b=box.getBoundingClientRect();
 let x=ev.clientX - b.left + 12;
 const w=tip.offsetWidth;
-if (x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
+if(x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
 tip.style.left = x + 'px'; tip.style.top = Math.max(0, ev.clientY - b.top - 12) + 'px';
 };
 const failBox=(box, text)=>{ box.replaceChildren(el('p', 'mv-err', text)); };
@@ -2443,9 +2443,9 @@ const failBox=(box, text)=>{ box.replaceChildren(el('p', 'mv-err', text)); };
 dash.draw('rank-chart', (box)=>{
 const d=dash.data('matrix');
 box.replaceChildren();
-if (d.status==='error') { failBox(box, 'Không tải được biểu đồ này.'); return; }
-if (d.status!=='ok') { box.textContent = '—'; return; }
-if (!d.data.length) { box.textContent = T('Không có dữ liệu trong bộ lọc này.'); return; }
+if(d.status==='error'){ failBox(box, 'Không tải được biểu đồ này.'); return; }
+if(d.status!=='ok'){ box.textContent = '—'; return; }
+if(!d.data.length){ box.textContent = T('Không có dữ liệu trong bộ lọc này.'); return; }
 const rows=d.data.filter((r)=>r.level===1).sort((a, b)=>b.revenue - a.revenue);
 const W=box.clientWidth||320, rowH = 26, top = 20, H = rows.length * rowH + top + 4;
 const svg=d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', T('Gross.VNĐ và drop size'));
@@ -2464,11 +2464,11 @@ const g=svg.selectAll('g.r').data(rows).join('g').attr('class', 'r clickable').a
 .on('pointermove', (ev, r)=>showTip(box, tip, ev, [r.key, 'Gross.VNĐ ' + vnd(r.revenue), ...TYPES.map(([t, key])=>T(t) + ': ' + vnd(r['rev_' + key])), nf0.format(r.stores) + ' EC', 'Drop size ' + nf1.format(r.drop) + ' · VPO ' + vnd(r.vpo)]))
 .on('pointerleave', ()=>{ tip.hidden = true; });
 g.append('text').attr('class', 'lab').attr('x', 0).attr('y', 16).text((r)=>(r.key.length > 26 ? r.key.slice(0, 25) + '…' : r.key));
-g.each(function (r) {
+g.each(function (r){
 let x0=lw;
 TYPES.forEach(([t, key])=>{
 const w=x(r['rev_' + key]);
-if (w <= 0) return;
+if(w <= 0) return;
 d3.select(this).append('rect').attr('x', x0).attr('y', 5).attr('height', 15).attr('width', w).style('fill', TCOLOR[t]);
 x0 += w;
 });
@@ -2480,9 +2480,9 @@ g.append('text').attr('class', 'lab').attr('x', W).attr('y', 16).attr('text-anch
 dash.draw('daily-chart', (box)=>{
 const d=dash.data('daily');
 box.replaceChildren();
-if (d.status==='error') { failBox(box, 'Không tải được biểu đồ này.'); return; }
-if (d.status!=='ok') { box.textContent = '—'; return; }
-if (!d.data.length) { box.textContent = T('Không có dữ liệu trong bộ lọc này.'); return; }
+if(d.status==='error'){ failBox(box, 'Không tải được biểu đồ này.'); return; }
+if(d.status!=='ok'){ box.textContent = '—'; return; }
+if(!d.data.length){ box.textContent = T('Không có dữ liệu trong bộ lọc này.'); return; }
 const rows=d.data, W = box.clientWidth||320, H = 240, m = { t: 24, r: 4, b: 24, l: 48 };
 const x=d3.scaleBand().domain(rows.map((r)=>r.order_date)).range([m.l, W - m.r]).padding(0.18);
 const y=d3.scaleLinear().domain([0, d3.max(rows, (r)=>r.revenue)||1]).nice().range([H - m.b, m.t]);
@@ -2497,7 +2497,7 @@ svg.selectAll('rect.b').data(rows).join('rect').attr('class', 'b clickable')
 .attr('x', (r)=>x(r.order_date)).attr('width', x.bandwidth()).attr('y', (r)=>y(r.revenue)).attr('height', (r)=>Math.max(0, H - m.b - y(r.revenue))).attr('rx', 1)
 .style('fill', 'var(--mv-sel)').style('opacity', (r)=>(r.selected ? 1 : 0.25))
 .on('click', (ev, r)=>{
-if (ev.shiftKey) toggle('date', r.order_date); else { const a=list('date'); setList('date', a.length===1&&a[0]===r.order_date ? [] : [r.order_date]); }
+if(ev.shiftKey) toggle('date', r.order_date); else { const a=list('date'); setList('date', a.length===1&&a[0]===r.order_date ? [] : [r.order_date]); }
 })
 .on('pointermove', (ev, r)=>showTip(box, tip, ev, [fdate(r.order_date), 'Gross.VNĐ ' + vnd(r.revenue), nf0.format(r.stores) + ' EC']))
 .on('pointerleave', ()=>{ tip.hidden = true; });
@@ -2516,36 +2516,36 @@ const A=location.protocol==='https:'&&!/github|raw\./.test(location.host), PK = 
 for (const k in PK) document.documentElement.style.setProperty('--pk-' + k, 'url(' + (A ? '/_blob/' + PK[k] : 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/img/pk-' + k + '.webp') + ')');
 let XLW;
 const xlBook=async (S, T)=>{
-if (!XLW) XLW = new Promise((ok)=>{ const f=document.createElement('iframe'); f.hidden = true; f.onload = ()=>f.contentWindow.xlBook&&ok(f.contentWindow); document.body.append(f);
-const U=['/_blob/a153bd5088d36ee9114056aaaec0fae0', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/app/xl.html'], go = (i)=>i < 2&&fetch(U[i]).then((r)=>{ if (!r.ok) throw 0; return r.text(); }).then((t)=>{ f.srcdoc = t; }).catch(()=>go(i + 1));
+if(!XLW) XLW = new Promise((ok)=>{ const f=document.createElement('iframe'); f.hidden = true; f.onload = ()=>f.contentWindow.xlBook&&ok(f.contentWindow); document.body.append(f);
+const U=['/_blob/a153bd5088d36ee9114056aaaec0fae0', 'https://raw.githubusercontent.com/phamquochung016422199895-ui/maverick-dashboard/main/app/xl.html'], go = (i)=>i < 2&&fetch(U[i]).then((r)=>{ if(!r.ok) throw 0; return r.text(); }).then((t)=>{ f.srcdoc = t; }).catch(()=>go(i + 1));
 go(location.protocol==='https:'&&!/github|raw\./.test(location.host) ? 0 : 1); });
 const b=(await XLW).xlBook(S, T); return new Blob([b], { type: b.type });
 };
 const val=(t, raw)=>{
 t = t.replace(/[▸▾▲▼↑↓]/g, '').replace(/\s+/g, ' ').trim();
-if (raw != null&&raw!=='') return Math.round(+raw);
+if(raw != null&&raw!=='') return Math.round(+raw);
 const en=!!document.querySelector('.mv-en'), m = /^(-?\d+(?:\.\d+)?)\s*(tỷ|tr|B|M|k|%)?$/.exec(en ? t.replace(/,/g, '') : t.replace(/\./g, '').replace(',', '.'));
-if (!m) return t;
+if(!m) return t;
 let v=+m[1]; const u=m[2]; v = /tỷ|B/.test(u) ? v * 1e9 : /tr|M/.test(u) ? v * 1e6 : u==='k' ? v * 1e3 : u==='%' ? v / 100 : v; v = +v.toPrecision(12);
 return u==='%' ? [v, 0, 1] : v;
 };
 const lt=(c)=>{ const x=c.cloneNode(true); x.querySelectorAll(document.querySelector('.mv-en') ? '.l-vi' : '.l-en').forEach((e)=>e.remove()); return x.textContent; };
 const grab=(sec, ex)=>{
 const tb=sec.querySelector('table'), lv = !!tb.querySelector('tbody .lvl'), head = [], rows = [], nh = tb.tHead ? tb.tHead.rows.length : 0;
-for (const tr of ex ? [...tb.tHead.rows, ...ex] : tb.rows) {
-if (tr.classList.contains('fl-more')) continue;
+for (const tr of ex ? [...tb.tHead.rows, ...ex] : tb.rows){
+if(tr.classList.contains('fl-more')) continue;
 const th=!!tr.parentNode&&tr.parentNode.tagName==='THEAD';
-if (th) { const h=[...tr.cells].map((c)=>({ t: lt(c).replace(/[▸▾▲▼↑↓]/g, '').replace(/\s+/g, ' ').trim(), cs: c.colSpan, rs: c.rowSpan })); if (lv&&!head.length) h.unshift({ t: document.querySelector('.mv-en') ? 'Level' : 'Cấp', rs: nh }); head.push(h); continue; }
+if(th){ const h=[...tr.cells].map((c)=>({ t: lt(c).replace(/[▸▾▲▼↑↓]/g, '').replace(/\s+/g, ' ').trim(), cs: c.colSpan, rs: c.rowSpan })); if(lv&&!head.length) h.unshift({ t: document.querySelector('.mv-en') ? 'Level' : 'Cấp', rs: nh }); head.push(h); continue; }
 const c0=tr.cells[0], tot = tr.closest('tfoot')||/tot|sum/.test(tr.className)||/^(Tổng|Total)/.test(c0 ? c0.textContent.trim() : '');
 const L=tot ? 3 : tr.classList.contains('l1') ? 1 : tr.classList.contains('l2') ? 2 : 0, r = [];
-if (lv) { const l=tr.querySelector('.lvl'); r.push(l ? l.textContent.trim() : ''); }
-for (const c of tr.cells) {
+if(lv){ const l=tr.querySelector('.lvl'); r.push(l ? l.textContent.trim() : ''); }
+for (const c of tr.cells){
 const l=c.querySelector('.lvl'); let v=val((c.querySelector('.l-vi') ? lt(c) : l ? (l.nextSibling.firstChild||l.nextSibling).textContent : c.querySelector('.pp') ? c.querySelector('.pp').parentNode.firstChild.textContent : c.querySelector('.needz,.need') ? c.firstChild.textContent : c.textContent)||'', c.dataset.v);
 const f=c.matches('.sa-out,.rdb,.tg-bad,.bad,.need,.needz,.no')||c.querySelector('.need,.needz,.neg') ? 4 : c.matches('.sa-lo,.warn') ? 5 : 0;
-if (f) v = Array.isArray(v) ? [v[0], f, 1] : [v, f];
+if(f) v = Array.isArray(v) ? [v[0], f, 1] : [v, f];
 r.push(v); for (let i=1; i < c.colSpan; i++) r.push('');
 }
-const d=+((/\bl(\d)\b/.exec(tr.className)||[])[1]||1); if (lv&&typeof r[1]==='string'&&d > 1) r[1] = '   '.repeat(d - 1) + r[1];
+const d=+((/\bl(\d)\b/.exec(tr.className)||[])[1]||1); if(lv&&typeof r[1]==='string'&&d > 1) r[1] = '   '.repeat(d - 1) + r[1];
 rows.push({ c: r, L, tr });
 }
 return { head, rows, fx: lv ? 2 : 1 };
@@ -2555,42 +2555,42 @@ btn.disabled = true; btn.style.opacity = .5; await new Promise((r)=>setTimeout(r
 try {
 const all=sec.querySelector('[data-drill="all"]'), undo = all&&window.mvOpenAll ? window.mvOpenAll(all) : null;
 const ex=!undo&&sec.querySelector('.fl-more')&&window.mvFlAll ? await window.mvFlAll() : null;
-if (undo) await new Promise((r)=>setTimeout(r, 150));
-const rows=grab(sec, ex); if (undo) undo();
+if(undo) await new Promise((r)=>setTimeout(r, 150));
+const rows=grab(sec, ex); if(undo) undo();
 const kc=((rows.rows.find((o)=>o.c.some((v)=>/^C\d{6,}$/.test(v)))||{ c: [] }).c).findIndex((v)=>/^C\d{6,}$/.test(v));
 const M=new Map(), NPP = new Map(), REP = new Map(), SSZ = new Map(), ZN = new Set(), nk = (x)=>String(x==null ? '' : x).replace(/\s+/g, ' ').trim().toLowerCase();
-for (const k of ['inv', 'focus', 'stock', 'stockall']) { const d=dash.data(k); if (!d||!Array.isArray(d.data)) continue; for (const r of d.data) {
+for (const k of ['inv', 'focus', 'stock', 'stockall']){ const d=dash.data(k); if(!d||!Array.isArray(d.data)) continue; for (const r of d.data){
 const z=r.zone||r.region||'', s = r.supervisor||r.ss||'', n = r.distributor||'';
-if (r.store&&!M.has(r.store)) M.set(r.store, r);
-if (z) ZN.add(nk(z)); if (s&&z&&!SSZ.has(nk(s))) SSZ.set(nk(s), z);
-if (n&&!NPP.has(nk(n))) NPP.set(nk(n), { z, s }); else if (n) { const o=NPP.get(nk(n)); if (!o.z) o.z = z; if (!o.s) o.s = s; }
-if (r.salesrep&&!REP.has(nk(r.salesrep))) REP.set(nk(r.salesrep), { z, s, n });
+if(r.store&&!M.has(r.store)) M.set(r.store, r);
+if(z) ZN.add(nk(z)); if(s&&z&&!SSZ.has(nk(s))) SSZ.set(nk(s), z);
+if(n&&!NPP.has(nk(n))) NPP.set(nk(n), { z, s }); else if(n){ const o=NPP.get(nk(n)); if(!o.z) o.z = z; if(!o.s) o.s = s; }
+if(r.salesrep&&!REP.has(nk(r.salesrep))) REP.set(nk(r.salesrep), { z, s, n });
 } }
 rows.head[0].unshift(...['Zone', 'SS', 'NPP'].map((t)=>({ t, rs: rows.head.length })));
 const LVK={ zone: 'z', ss: 's', npp: 'n', nvbh: 'r' }, ttl = [...sec.querySelectorAll('table tbody tr')].map((tr)=>{ const c=tr.cells[0]; return c&&c.title||''; });
 let cur={ z: '', s: '', n: '' }, ti = 0;
 rows.rows.forEach((o)=>{
 let z='', s = '', n = '';
-let og=null; try { og = o.tr&&o.tr.dataset.org ? JSON.parse(o.tr.dataset.org) : null; } catch (e) { og = null; }
-if (kc >= 0) { const r=M.get(o.c[kc])||{}; z = r.zone||''; s = r.supervisor||r.ss||''; n = r.distributor||''; }
-else if (og&&o.L!==3) { z = og.z; s = og.s; n = og.n;
-if (n&&(!z||!s)) { const m=NPP.get(nk(n))||{}; z = z||m.z||''; s = s||m.s||''; }
-if (!n&&s&&!z) z = SSZ.get(nk(s))||'';
-const lt0=nk(rows.fx===2 ? o.c[0] : ''); if (lt0==='nvbh') { const m=REP.get(nk(o.c[1]))||{}; z = z||m.z||''; s = s||m.s||''; n = n||m.n||''; } }
-else if (o.L!==3) {
+let og=null; try { og = o.tr&&o.tr.dataset.org ? JSON.parse(o.tr.dataset.org) : null; } catch (e){ og = null; }
+if(kc >= 0){ const r=M.get(o.c[kc])||{}; z = r.zone||''; s = r.supervisor||r.ss||''; n = r.distributor||''; }
+else if(og&&o.L!==3){ z = og.z; s = og.s; n = og.n;
+if(n&&(!z||!s)){ const m=NPP.get(nk(n))||{}; z = z||m.z||''; s = s||m.s||''; }
+if(!n&&s&&!z) z = SSZ.get(nk(s))||'';
+const lt0=nk(rows.fx===2 ? o.c[0] : ''); if(lt0==='nvbh'){ const m=REP.get(nk(o.c[1]))||{}; z = z||m.z||''; s = s||m.s||''; n = n||m.n||''; } }
+else if(o.L!==3){
 let lvT='', nm = '';
-if (rows.fx===2) { lvT = String(o.c[0]||''); nm = String(o.c[1]||'').trim(); }
-else { const t=/^(Zone|SS|NPP|NVBH):\s*(.*)$/.exec(ttl[ti]||''); if (t) { lvT = t[1]; nm = t[2].trim(); } }
+if(rows.fx===2){ lvT = String(o.c[0]||''); nm = String(o.c[1]||'').trim(); }
+else { const t=/^(Zone|SS|NPP|NVBH):\s*(.*)$/.exec(ttl[ti]||''); if(t){ lvT = t[1]; nm = t[2].trim(); } }
 const k=LVK[nk(lvT)];
-if (k==='z') cur = { z: nm, s: '', n: '' };
-else if (k==='s') cur = { z: cur.z||SSZ.get(nk(nm))||'', s: nm, n: '' };
-else if (k==='n') { const m=NPP.get(nk(nm))||{}; cur = { z: cur.z||m.z||'', s: cur.s||m.s||'', n: nm }; }
-if (k) { z = cur.z; s = cur.s; n = cur.n; if (k==='r') { const m=REP.get(nk(nm))||{}; z = z||m.z||''; s = s||m.s||''; n = n||m.n||''; } }
-else for (const v of o.c) { if (typeof v!=='string'||!v.trim()) continue; const q=nk(v);
-if (NPP.has(q)) { const m=NPP.get(q); n = n||v.trim(); z = z||m.z; s = s||m.s; }
-else if (REP.has(q)) { const m=REP.get(q); z = z||m.z; s = s||m.s; n = n||m.n; }
-else if (SSZ.has(q)) { s = s||v.trim(); z = z||SSZ.get(q); }
-else if (ZN.has(q)) z = z||v.trim(); }
+if(k==='z') cur = { z: nm, s: '', n: '' };
+else if(k==='s') cur = { z: cur.z||SSZ.get(nk(nm))||'', s: nm, n: '' };
+else if(k==='n'){ const m=NPP.get(nk(nm))||{}; cur = { z: cur.z||m.z||'', s: cur.s||m.s||'', n: nm }; }
+if(k){ z = cur.z; s = cur.s; n = cur.n; if(k==='r'){ const m=REP.get(nk(nm))||{}; z = z||m.z||''; s = s||m.s||''; n = n||m.n||''; } }
+else for (const v of o.c){ if(typeof v!=='string'||!v.trim()) continue; const q=nk(v);
+if(NPP.has(q)){ const m=NPP.get(q); n = n||v.trim(); z = z||m.z; s = s||m.s; }
+else if(REP.has(q)){ const m=REP.get(q); z = z||m.z; s = s||m.s; n = n||m.n; }
+else if(SSZ.has(q)){ s = s||v.trim(); z = z||SSZ.get(q); }
+else if(ZN.has(q)) z = z||v.trim(); }
 }
 ti++;
 o.c.unshift(z||'', s||'', n||'');
@@ -2598,12 +2598,12 @@ o.c.unshift(z||'', s||'', n||'');
 const h=sec.querySelector('h2'), ch = h&&h.querySelector('.mv-chip'), name = ((h&&lt(h).replace(ch ? lt(ch) : '\0', ''))||'Data').replace(/[\\\/?*\[\]:]/g, ' ').replace(/\s+/g, ' ').trim();
 const d=new Date(), ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
 const f='Maverick_' + name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 60) + '_' + ds + '.xlsx', b = await xlBook([Object.assign(rows, { name, title: name, sub: [ch&&ch.innerText, 'Tải lúc ' + d.toLocaleString('vi-VN')].filter(Boolean).join(' · ') })], ['1E88E5', 'FFFFFF', 'CFE6FB', 'EDF6FE']);
-if (window.mvSave) await window.mvSave(b, f); else { const a=document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
-} catch (e) { console.warn('export', e); }
+if(window.mvSave) await window.mvSave(b, f); else { const a=document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; a.click(); }
+} catch (e){ console.warn('export', e); }
 btn.disabled = false; btn.style.opacity = '';
 };
 document.querySelectorAll('section.vis').forEach((sec)=>{
-const h=sec.querySelector('.vis-h'); if (!h||!sec.querySelector('table')) return;
+const h=sec.querySelector('.vis-h'); if(!h||!sec.querySelector('table')) return;
 const b=document.createElement('button'); b.type = 'button'; b.className = 'vis-dl';
 b.setAttribute('aria-label', 'Tải dữ liệu Excel'); b.setAttribute('data-en-aria-label', 'Download Excel data');
 b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l-vi">Tải Excel</span><span class="l-en">Excel</span>';
