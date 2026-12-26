@@ -51,7 +51,7 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
     <h2>Cách dùng nhanh</h2>
     <ol class="steps">
       <li><b>Lọc khu vực của mình</b>Ở thanh BỘ LỌC trên cùng, chọn Miền, Zone, Giám sát (SS) hoặc NPP. Các tab tự lọc theo, riêng nhóm CATEGORY lọc ngay trong trang.</li>
-      <li><b>Chọn nhóm, rồi chọn tab</b>Bấm MAVERICK, FOCUS T12, TỒN KHO, TRẢ THƯỞNG SR hoặc CATEGORY, sau đó chọn tab ở hàng dưới.</li>
+      <li><b>Chọn nhóm, rồi chọn tab</b>Bấm MAVERICK, FOCUS T12, TỒN KHO hoặc CATEGORY, sau đó chọn tab ở hàng dưới.</li>
       <li><b>Mở chi tiết trong bảng</b>Bấm ▸ để mở Zone → SS → NPP → NVBH. Bấm tiêu đề cột để sắp xếp.</li>
       <li><b>Tải và xem to</b>Mỗi bảng có nút Tải Excel và Phóng to. File gốc nằm ở nút ⤓ Tải data raw góc trên.</li>
     </ol>
@@ -67,7 +67,7 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
       <button data-go="zone"><span>So sánh T12 với T11, tìm NVBH đang tụt</span><em>Maverick › Theo Zone</em></button>
       <button data-go="stockall" style="--c:var(--blue)"><span>Xem NPP sắp hết hàng, cần nhập bao nhiêu</span><em>Tồn kho NPP</em></button>
       <button data-go="dc" style="--c:var(--blue)"><span>Kiểm tra DC còn hàng, hàng CO, phân bổ NPP</span><em>Tồn kho DC</em></button>
-      <button data-go="reward" style="--c:#b8892f"><span>Xem SR, SS nào được thưởng bao nhiêu, SĐT trả thưởng</span><em>Trả thưởng SR, SS</em></button>
+      <button data-go="reward" style="--c:#b8892f;display:none"><span>Xem SR, SS nào được thưởng bao nhiêu, SĐT trả thưởng</span><em>Trả thưởng SR, SS</em></button>
       <button data-go="trade"><span>Phân tích category cho Trade, tách CO và Non-CO</span><em>Category cho Trade</em></button>
       <button data-go="trade"><span>Phân tích EC theo loại hình, trong PS và ngoài PS</span><em>Category cho Trade › Phân tích EC</em></button>
       <button data-go="opp"><span>Tìm cơ hội tăng trưởng theo khu vực, SKU, size và đối thủ</span><em>Cơ hội tăng trưởng</em></button>
@@ -104,7 +104,7 @@ h2{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
     </div>
   </section>
 
-  <section class="grp" style="--c:#b8892f">
+  <section class="grp" style="--c:#b8892f;display:none" data-hidden="reward T12, Hung 26/12">
     <div class="gh"><h2>🏆 Trả thưởng SR</h2><small>Thưởng SR, SS, Zone</small></div>
     <div class="cards">
       <article class="card"><h3>Trả thưởng SR, SS<span class="new">NEW</span></h3><p><b>Xem:</b> bục vinh quang Zone, SS, SR; tiền thưởng từng SR, SS (Zone, NPP, SĐT, banker min, thực đạt); chi tiết cửa hàng được tính thưởng. Có nút Tải Excel.</p><p class="use">Dùng khi chốt danh sách trả thưởng Maverick T11, dây sang chai.</p><button data-go="reward">Mở tab →</button></article>
