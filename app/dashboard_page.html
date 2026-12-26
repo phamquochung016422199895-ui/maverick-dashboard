@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20261226042858">
+<meta name="mv-version" content="20261226043024">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -385,14 +385,14 @@
 <div class="tw">
 <table class="mt tree" data-source="stockreg" data-row-key="key">
 <thead>
-<tr class="g"><th></th><th colspan="2" class="gb">NPP</th><th colspan="2" class="gb"><span class="l-vi">Số NPP cần nhập theo nhóm hàng (tồn &lt; 1 thùng)</span><span class="l-en">Distributors to restock by group (stock &lt; 1 case)</span></th></tr>
+<tr class="g"><th></th><th colspan="2" class="gb">NPP</th><th colspan="4" class="gb"><span class="l-vi">Số NPP cần nhập theo nhóm hàng (tồn &lt; 1 thùng)</span><span class="l-en">Distributors to restock by group (stock &lt; 1 case)</span></th></tr>
 <tr class="c">
 <th data-field="name"><span class="l-vi">Zone / NPP</span><span class="l-en">Zone / Distributor</span></th>
 <th data-field="npp" class="gb"><span class="l-vi">Số NPP</span><span class="l-en">Distributors</span></th>
 <th data-field="npp_need"><span class="l-vi">Cần nhập ≥1 nhóm</span><span class="l-en">Restock ≥1 group</span></th>
 <th data-field="gn_dg" class="gb"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
 <th data-field="gn_g3"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i><span class="l-vi">Tắm gội 3in1</span><span class="l-en">3in1 body &amp; hair</span></span></th>
-
+<th data-field="gn_lan"><span class="gh"><i class="pkimg pk-lan gh-pk"></i>Lăn</span></th><th data-field="gn_xit"><span class="gh"><i class="pkimg pk-xit gh-pk"></i>Xịt</span></th>
 </tr>
 </thead>
 <tbody data-draw="stockreg-body"></tbody>
@@ -417,7 +417,7 @@
 <tr class="g">
 <th></th>
 <th colspan="3" class="gb"><span class="l-vi">Tổng Maverick</span><span class="l-en">Total Maverick</span></th>
-<th colspan="2" class="gb sa-bc sa-bh"><span class="l-vi">Tồn có thể bán theo nhóm hàng (triệu đồng)</span><span class="l-en">Sellable stock by product group (VND m)</span></th>
+<th colspan="4" class="gb sa-bc sa-bh"><span class="l-vi">Tồn có thể bán theo nhóm hàng (triệu đồng)</span><span class="l-en">Sellable stock by product group (VND m)</span></th>
 </tr>
 <tr class="c">
 <th data-field="name"><span class="l-vi">Zone / NPP</span><span class="l-en">Zone / Distributor</span></th>
@@ -426,7 +426,7 @@
 <th data-field="need"><span class="l-vi">Cần nhập</span><span class="l-en">To restock</span></th>
 <th data-field="gv_dg" class="gb sa-bc"><span class="gh"><i class="pkimg pk-dg gh-pk" aria-hidden="true"></i><span class="l-vi">Dầu gội</span><span class="l-en">Shampoo</span></span></th>
 <th data-field="gv_g3" class="sa-bc sa-alt"><span class="gh"><i class="pkimg pk-g3 gh-pk" aria-hidden="true"></i><span class="l-vi">Tắm gội 3in1</span><span class="l-en">3in1 body &amp; hair</span></span></th>
-
+<th data-field="gv_lan" class="sa-bc"><span class="gh"><i class="pkimg pk-lan gh-pk"></i>Lăn</span></th><th data-field="gv_xit" class="sa-bc sa-alt"><span class="gh"><i class="pkimg pk-xit gh-pk"></i>Xịt</span></th>
 </tr>
 </thead>
 <tbody data-draw="stock-body"></tbody>
@@ -672,9 +672,9 @@ const STOCK_SKUS=[{"code": "737197", "name": "DG Keratin 650g KM 3in1", "k": "dg
 Object.assign(EN, {"Tồn kho cập nhật lúc ": "Stock as of ", "Cần nhập": "Restock", "Hết tồn": "Out of stock", " ngày": " days", " NPP": " dist.", "Zone / NPP": "Zone / Distributor", "Không có NPP nào cần nhập hàng trong bộ lọc này.": "No distributor needs restocking in these filters.", "Không có dữ liệu tồn kho trong bộ lọc này.": "No stock data for these filters."});
 Object.assign(EN, {"thùng": "cases", "Tải về": "Download", "Xem One Page ": "View one-pager ", "nhóm": "groups", "còn ": "stock ",  "Thứ 2": "Mon", "Thứ 3": "Tue", "Thứ 4": "Wed", "Thứ 5": "Thu", "Thứ 6": "Fri", "Thứ 7": "Sat", "Không có EC nào trong bộ lọc này vào ": "No outlets in this filter on ", "Xem tất cả ngày tuyến": "Show all route days"});
 Object.assign(EN, {"Nhóm": "Group", "Hết hàng": "Out of stock", "Dưới 1 thùng": "Below 1 case", "nhóm": "groups", "Có": "Yes", "Dầu gội": "Shampoo", "Tắm gội 3in1": "3in1 body & hair", "Khử mùi": "Deodorant", "Đã chọn ": "Selected ", "Bỏ chọn": "Clear selection", "Xem thêm ": "Show ", " EC nữa": " more EC", "Chưa": "No", "Đạt": "Yes", "Thiếu ": "Short ", "Tải ảnh": "Save image", "Tải tất cả": "Save all", "Sao chép": "Copy", "Đã sao chép": "Copied", "Không sao chép được": "Copy not allowed here", "Đang tạo ảnh…": "Creating images…", "Trang ": "Page ", "Nhóm KH tiềm năng cần tập trung T12": "Potential outlets to focus on, Dec", "Mã KH": "Code", "Tên khách hàng": "Outlet", "Ngày tuyến": "Route day", "Đã bán": "Bought", "Đạt thưởng": "Reward", "Đơn hàng T12 cập nhật lúc ": "Dec orders as of ", "Không có EC nào trong bộ lọc này.": "No outlets in these filters.", "Dầu gội chai": "Bottle shampoo", "EC đã bán": "EC bought", "đạt thưởng": "rewarded", "Tất cả ngày tuyến": "All route days", "Chỉ xuất được tối đa 1.000 EC một lần. Hãy lọc theo NPP hoặc NVBH.": "Up to 1,000 outlets per export. Filter by distributor or sales rep.", "Lọc: ": "Filter: ", "Hết tồn ": "Out of ", "Miền / Zone": "Region / Zone", "Tổng NVBH": "All reps", " ngày bán hàng": " selling days"});
-const STOCK_GROUPS=[['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1']];
+const STOCK_GROUPS=[['dg', 'Dầu gội'], ['g3', 'Tắm gội 3in1'], ['lan', 'Lăn'], ['xit', 'Xịt']];
 const CASE={ '737197': 7, '736453': 12, '737813': 7, '736561': 12, '736546': 24, '737283': 24, '736526': 24, '737356': 24 };
-STOCK_SKUS.forEach((k)=>{ k.case = CASE[k.code]||1; k.g = k.k==='lan'||k.k==='xit' ? 0 : k.k; });
+STOCK_SKUS.forEach((k)=>{ k.case = CASE[k.code]||1; k.g = k.k; });
 const stockGroupOf=(c)=>{ const k=STOCK_SKUS.find((x)=>x.code===c); return k ? k.g : null; };
 const stockCases=(r)=>{ const k=STOCK_SKUS.find((x)=>x.code===r.sku_code); return Math.max(0, r.qty) / (k ? k.case : 1); };
 const stockNeed=(list)=>{
@@ -707,7 +707,7 @@ dash.loader('stock', {
 description: '-',
 fn: ({ answer })=>{
 const cols=answer.columns;
-const rows=answer.rows.map((r)=>{ const o={}; cols.forEach((c, i)=>{ o[c] = r[i]; }); return o; }).filter((r)=>mv.stockGroupOf(r.sku_code));
+const rows=answer.rows.map((r)=>{ const o={}; cols.forEach((c, i)=>{ o[c] = r[i]; }); return o; });
 const meta=answer.synced_at ? [{ label: 'Tồn kho cập nhật lúc', value: answer.synced_at, type: 'datetime' }] : [];
 return { columns: cols, rows, meta };
 }
