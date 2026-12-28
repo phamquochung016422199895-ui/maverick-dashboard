@@ -24,9 +24,9 @@ td.g3,th.g3{background-color:#f1eefa}th.g3{background:#e4ddf6!important}thead tr
 .emp{padding:30px;text-align:center;color:var(--mu)}
 </style></head><body>
 <div class="bar"><label>CH mua Maverick</label><div class="seg" id="sg"><button data-v="a" class="on">Tất cả</button><button data-v="1">Mua từ T11</button><button data-v="2">Mới mua T12</button></div>
-<label>So sánh</label><div class="seg" id="sp"><button data-v="1" class="on">T12 vs T10</button><button data-v="0">T11 vs T10</button><button data-v="2">T12 vs T11</button></div><span class="chip" id="asof"></span></div>
+<span class="chip" id="asof"></span></div>
 <div class="kp" id="kp"></div>
-<div class="hd"><h2>Theo nhóm sản phẩm · XMB</h2><span class="chip">CH mua Maverick: mốc T10 · Toàn GT: mốc TB T4–T10</span><button class="mx" data-f="v0">⛶ Phóng to</button></div>
+<div class="hd"><h2>Theo nhóm sản phẩm · XMB</h2><span class="chip">CH mua Maverick: mốc T10 (chưa có số từng CH T4–T9) · Toàn GT: RR T4–T10</span><button class="mx" data-f="v0">⛶ Phóng to</button></div>
 <div class="vis" id="v0"></div>
 <div class="hd"><h2>Theo Zone › SS › NPP</h2><div class="seg" id="sn"></div><button class="mx" data-f="v1">⛶ Phóng to</button></div>
 <div class="vis" id="v1"></div>
@@ -49,7 +49,7 @@ const keys=(i)=>{const [z,s,n]=D.np[i];return['T',z,z+'›'+s,z+'›'+s+'›'+n]
 const sm=(s,m,off,g)=>{if(g>=0)return s[m*W+off+g];let t=0;for(let i=0;i<NG;i++)t+=s[m*W+off+i];return t};
 const Ov=(s,m,g)=>sm(s,m,0,g),Vv=(s,m,g)=>sm(s,m,NG,g);
 const gtA=(kf)=>{const R=new Map();for(const h of D.h){if(!okN(h[0]))continue;for(const k of kf(h[0])){let o=R.get(k);if(!o){o=Array(NH*W).fill(0);R.set(k,o)}for(let i=0;i<NH*W;i++)o[i]+=h[1+i]}}return R};
-const gtC=(x,g,pm)=>{if(!x)return '<td class="g3">–</td>'.repeat(7);const o=[];for(let m=0;m<NH;m++)o.push(Ov(x,m,g));const [a,b]=P[CP],av=o.slice(0,7).reduce((a,b)=>a+b,0)/7,p=pc(av,o[8]),q=pc(o[6+a],o[6+b]),d=pm==null||q==null?null:pm-q;return `<td class="g3">${f1(av)}</td>`+[6,7,8].map((m)=>`<td class="g3">${f1(o[m])}</td>`).join('')+`<td class="g3 ${pC(q)}">${pS(q)}</td><td class="g3 ${pC(p)}">${pS(p)}</td><td class="g3 ${pC(d)}"><b>${d==null?'–':(d>0?'+':'')+d.toFixed(1)+' điểm'}</b></td>`};
+const gtC=(x,g)=>{if(!x)return '<td class="g3">–</td>'.repeat(4);const o=[];for(let m=0;m<NH;m++)o.push(Ov(x,m,g));const av=o.slice(0,7).reduce((a,b)=>a+b,0)/7,p=pc(av,o[8]);return `<td class="g3">${f1(av)}</td><td class="g3">${f1(o[7])}</td><td class="g3">${f1(o[8])}</td><td class="g3 ${pC(p)}"><b>${pS(p)}</b></td>`};
 const kc=(k,me,cp)=>[k[(me*3+cp)*2],k[(me*3+cp)*2+1]];
 const T=(l,v,s,c)=>`<div class="k"><b>${l}</b><span class="${c||''}">${v}</span><small>${s}</small></div>`;
 function kpi(){const gx=gtA(()=>['T']).get('T'),o=acc(()=>['T']).get('T'),E=document.getElementById('kp');if(!o){E.innerHTML='<div class="emp">Không có dữ liệu</div>';return}
@@ -57,15 +57,15 @@ const [a,b]=P[CP],s=o.s,xa=Ov(s,a,-1)+Vv(s,a,-1),xb=Ov(s,b,-1)+Vv(s,b,-1),oa=Ov(
 E.innerHTML=T('Số CH mua Maverick',N(o.n),G==='a'?'Mua T10–T12':G==='1'?'Mua lần đầu T10–T11':'Mua lần đầu T12')+
 T('XMB tổng (tr)',f1(xb),`${ML[a]} ${f1(xa)} · <b class="${pC(pc(xa,xb))}">${pS(pc(xa,xb))}</b>`,pC(pc(xa,xb)))+
 T('Maverick (tr)',f1(Vv(s,b,-1)),`${ML[a]} ${f1(Vv(s,a,-1))}`)+
-T('XMB ngoài Maverick (tr)',f1(ob),`${ML[a]} ${f1(oa)} · <b class="${pC(pc(oa,ob))}">${pS(pc(oa,ob))}</b><br>Toàn GT: ${ML[b]} vs ${ML[a]} <b class="${pC(gq)}">${pS(gq)}</b> · vs TB T4–T10 <b class="${pC(gp)}">${pS(gp)}</b>`,pC(pc(oa,ob)))+
+T('XMB ngoài Maverick (tr)',f1(ob),`${ML[a]} ${f1(oa)} · <b class="${pC(pc(oa,ob))}">${pS(pc(oa,ob))}</b><br>Toàn GT T12 LE vs RR T4–T10 <b class="${pC(gp)}">${pS(gp)}</b>`,pC(pc(oa,ob)))+
 T('CH tăng / giảm · ngoài Maverick',`<span class="up">${N(u2)}</span> / <span class="dn">${N(d2)}</span>`,`${(d2/o.n*100).toFixed(0)}% CH giảm`)+
 T('CH tăng / giảm · XMB tổng',`<span class="up">${N(u1)}</span> / <span class="dn">${N(d1)}</span>`,`${(d1/o.n*100).toFixed(0)}% CH giảm`)}
 const tree=(R,row)=>{const T0=R.get('T');if(!T0)return'';const ch=(p,l)=>[...R.keys()].filter((k)=>k!=='T'&&k.split('›').length===l+1&&(l===0||k.startsWith(p+'›'))).sort((x,y)=>x.localeCompare(y));
 let h=row(T0,'Tổng','tt','');const go=(p,l)=>{for(const k of ch(p,l)){const op=OP.has(k);h+=row(R.get(k),(l<2?`<span class="tw">${op?'▾':'▸'}</span>`:'')+k.split('›').pop(),'l'+l,k);if(op&&l<2)go(k,l+1)}};go('',0);return h};
 const emp='<div class="emp">Không có dữ liệu</div>';
-const hd=(first,a,b,nCol)=>`<thead><tr><th rowspan="2">${first}</th>${nCol?'<th rowspan="2">Số CH</th>':''}<th colspan="4">XMB ngoài Maverick (tr)</th><th colspan="7" class="g3">Toàn GT · XMB ngoài Maverick (tr)</th><th colspan="2" class="g1">Maverick (tr)</th><th colspan="4">XMB gồm Maverick (tr)</th><th colspan="3" class="g2">Số CH · ngoài Maverick</th></tr><tr>${ML.map((m)=>`<th>${m}</th>`).join('')}<th>${ML[b]} vs ${ML[a]}</th><th class="g3">TB T4–T10</th><th class="g3">T10</th><th class="g3">T11</th><th class="g3">T12 LE</th><th class="g3">${ML[b]} vs ${ML[a]}</th><th class="g3">T12 LE vs TB</th><th class="g3">CH mua Mav so với GT</th><th class="g1">T11</th><th class="g1">T12 LE</th>${ML.map((m)=>`<th>${m}</th>`).join('')}<th>${ML[b]} vs ${ML[a]}</th><th class="g2">Tăng</th><th class="g2">Giảm</th><th class="g2">% CH giảm</th></tr></thead>`;
-const cells=(o,g,a,b,me,gx)=>{const s=o.s,O=[0,1,2].map((m)=>Ov(s,m,g)),V=[0,1,2].map((m)=>Vv(s,m,g)),X=O.map((x,i)=>x+V[i]),p1=pc(O[a],O[b]),p2=pc(X[a],X[b]),[u,d]=kc(o.k,me,CP);
-return O.map((x)=>`<td>${f1(x)}</td>`).join('')+`<td class="${pC(p1)}"><b>${pS(p1)}</b></td>`+gtC(gx,g,p1)+`<td class="g1">${f1(V[1])}</td><td class="g1">${f1(V[2])}</td>`+X.map((x)=>`<td>${f1(x)}</td>`).join('')+`<td class="${pC(p2)}">${pS(p2)}</td><td class="g2 up">${N(u)}</td><td class="g2 dn">${N(d)}</td><td class="g2">${o.n?(d/o.n*100).toFixed(0)+'%':'–'}</td>`};
+const hd=(first,a,b,nCol)=>`<thead><tr><th rowspan="2">${first}</th>${nCol?'<th rowspan="2">Số CH</th>':''}<th colspan="4">CH mua Maverick · XMB ngoài Maverick (tr)</th><th colspan="4" class="g3">Toàn GT · XMB ngoài Maverick (tr)</th><th colspan="2" class="g1">Maverick (tr)</th><th colspan="4">CH mua Maverick · XMB gồm Maverick (tr)</th><th colspan="3" class="g2">Số CH · ngoài Maverick (T12 LE vs T10)</th></tr><tr><th>T10</th><th>T11</th><th>T12 LE</th><th>+/- vs T10</th><th class="g3">RR T4–T10</th><th class="g3">T11</th><th class="g3">T12 LE</th><th class="g3">+/- vs RR</th><th class="g1">T11</th><th class="g1">T12 LE</th><th>T10</th><th>T11</th><th>T12 LE</th><th>+/- vs T10</th><th class="g2">Tăng</th><th class="g2">Giảm</th><th class="g2">% CH giảm</th></tr></thead>`;
+const cells=(o,g,a,b,me,gx)=>{const s=o.s,O=[0,1,2].map((m)=>Ov(s,m,g)),V=[0,1,2].map((m)=>Vv(s,m,g)),X=O.map((x,i)=>x+V[i]),p1=pc(O[0],O[2]),p2=pc(X[0],X[2]),[u,d]=kc(o.k,me,1);
+return O.map((x)=>`<td>${f1(x)}</td>`).join('')+`<td class="${pC(p1)}"><b>${pS(p1)}</b></td>`+gtC(gx,g)+`<td class="g1">${f1(V[1])}</td><td class="g1">${f1(V[2])}</td>`+X.map((x)=>`<td>${f1(x)}</td>`).join('')+`<td class="${pC(p2)}"><b>${pS(p2)}</b></td><td class="g2 up">${N(u)}</td><td class="g2 dn">${N(d)}</td><td class="g2">${o.n?(d/o.n*100).toFixed(0)+'%':'–'}</td>`};
 function t0(){const gx=gtA(()=>['T']).get('T'),o=acc(()=>['T']).get('T'),[a,b]=P[CP];if(!o){document.getElementById('v0').innerHTML=emp;return}
 let h=`<tr class="tt"><td>Tổng XMB</td>${cells(o,-1,a,b,1,gx)}</tr>`;D.gn.forEach((g,i)=>{h+=`<tr class="l2"><td style="padding-left:14px">${g}</td>${cells(o,i,a,b,2+i,gx)}</tr>`});
 document.getElementById('v0').innerHTML=`<table>${hd('Nhóm sản phẩm',a,b,0)}<tbody>${h}</tbody></table>`}
@@ -73,12 +73,12 @@ function t1(){const GX=gtA(keys),R=acc(keys),[a,b]=P[CP],me=GI<0?1:2+GI;const ro
 const x=tree(R,row);document.getElementById('v1').innerHTML=x?`<table>${hd('Zone / SS / NPP'+(GI<0?'':' · '+D.gn[GI]),a,b,1)}<tbody>${x}</tbody></table>`:emp}
 function t2(){const R=new Map();for(const h of D.h){if(!okN(h[0]))continue;const v=[];for(let m=0;m<NH;m++){const s=h.slice(1+m*W,1+(m+1)*W),o=Ov(s,0,GI),mv=Vv(s,0,GI),xm=s[W-1],xa=Ov(s,0,-1)+Vv(s,0,-1);v.push([o+mv,mv,o,xm,xa+xm][MS])}for(const k of keys(h[0])){let o=R.get(k);if(!o){o={v:Array(NH).fill(0)};R.set(k,o)}v.forEach((x,i)=>o.v[i]+=x)}}
 const lb=document.querySelector('#sm .on').textContent+(GI>=0&&MS<3?' · '+D.gn[GI]:'');document.getElementById('h6c').textContent='T4–T9: file tháng theo NPP · tất cả CH GT';
-const hd2=`<thead><tr><th rowspan="2">Zone / SS / NPP</th><th colspan="9">${lb} (tr)</th><th colspan="3" class="g2">So sánh</th></tr><tr>${HM.map((m)=>`<th>${m}</th>`).join('')}<th class="g2">TB T4–T10</th><th class="g2">T12 LE vs TB T4–T10</th><th class="g2">T12 LE vs T11</th></tr></thead>`;
-const row=(o,nm,cl,k)=>{const v=o.v,av=v.slice(0,7).reduce((a,b)=>a+b,0)/7,p1=pc(av,v[8]),p2=pc(v[7],v[8]);return `<tr class="${cl}" data-k="${k}"><td>${nm}</td>${v.map((x)=>`<td>${f1(x)}</td>`).join('')}<td class="g2">${f1(av)}</td><td class="g2 ${pC(p1)}">${pS(p1)}</td><td class="g2 ${pC(p2)}">${pS(p2)}</td></tr>`};
+const hd2=`<thead><tr><th rowspan="2">Zone / SS / NPP</th><th colspan="7">${lb} (tr)</th><th colspan="4" class="g3">So sánh</th></tr><tr>${HM.slice(0,7).map((m)=>`<th>${m}</th>`).join('')}<th class="g3">RR T4–T10</th><th class="g3">T11</th><th class="g3">T12 LE</th><th class="g3">+/- vs RR</th></tr></thead>`;
+const row=(o,nm,cl,k)=>{const v=o.v,av=v.slice(0,7).reduce((a,b)=>a+b,0)/7,p1=pc(av,v[8]);return `<tr class="${cl}" data-k="${k}"><td>${nm}</td>${v.slice(0,7).map((x)=>`<td>${f1(x)}</td>`).join('')}<td class="g3">${f1(av)}</td><td class="g3">${f1(v[7])}</td><td class="g3">${f1(v[8])}</td><td class="g3 ${pC(p1)}"><b>${pS(p1)}</b></td></tr>`};
 const x=tree(R,row);document.getElementById('v2').innerHTML=x?`<table>${hd2}<tbody>${x}</tbody></table>`:emp}
 const draw=()=>{kpi();t0();t1();t2()};
 const seg=(id,cb)=>document.getElementById(id).addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;e.currentTarget.querySelectorAll('button').forEach((x)=>x.classList.toggle('on',x===b));cb(b.dataset.v);draw()});
-seg('sg',(v)=>G=v);seg('sp',(v)=>CP=+v);seg('sm',(v)=>MS=+v);seg('sn',(v)=>GI=+v);
+seg('sg',(v)=>G=v);seg('sm',(v)=>MS=+v);seg('sn',(v)=>GI=+v);
 document.addEventListener('click',(e)=>{const td=e.target.closest('tr.l0>td:first-child,tr.l1>td:first-child');if(!td)return;const k=td.parentNode.dataset.k;OP.has(k)?OP.delete(k):OP.add(k);draw()});
 document.querySelectorAll('.mx').forEach((b)=>b.addEventListener('click',()=>{const v=document.getElementById(b.dataset.f);if(document.fullscreenElement){document.exitFullscreen();return}if(v.requestFullscreen)v.requestFullscreen().catch(()=>parent.postMessage({mvfs:1},'*'));else parent.postMessage({mvfs:1},'*')}));
 addEventListener('message',(e)=>{const d=e.data;if(d&&'mvf' in d){F=d.mvf?new Set(d.mvf.map(nz)):null;draw()}});
