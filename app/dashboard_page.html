@@ -1,4 +1,4 @@
-<meta name="mv-version" content="20270102041246">
+<meta name="mv-version" content="20270102041528">
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
@@ -1729,7 +1729,7 @@ for (const id of new Set(Object.values(PAGES))) document.querySelectorAll('#' + 
 if(dash.setLink) dash.setLink(PAGES[name]);
 if(name==='sachet') scLoad();
 if(name==='can') ifLoad('cn-if', ['/_blob/84c20cdf3e82b6d3b22d6bf31a429619', GH + 'app/can.html'], ()=>scPost());
-if(name==='dc') ifLoad('dc-if', ['/_blob/e6ab2c6da5841cad8350d4ca1acf059b', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
+if(name==='dc') ifLoad('dc-if', ['/_blob/5948e22b053b94f05bf23fe38bae1b9e', GH + 'dc/index.html'], ()=>{ pxInit('dc'); scPost(); });
 if(name==='stockall') ifLoad('rs-if', ['/_blob/cefb3970518302158ff86d76e3cc7405', GH + 'rs/index.html'], ()=>{ pxInit('stockall'); scPost(); });
 if(name==='reward') ifLoad('rw-if', ['/_blob/aa8897526ca550c007e4b5058adadef0', GH + 'app/reward.html'], ()=>scPost());
 if(!lk&&name==='trade') ifLoad('ct-if', ['/_blob/9a1f155cac4b5bbced787ae6d0a1cd18', GH + 'app/trade.html']);

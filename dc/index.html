@@ -102,7 +102,7 @@ td.s50{background:#fde8e6;color:#c0392b;font-weight:700}td.s70{background:#fff4d
     <div class="tw"><table id="t1"></table></div>
   </section>
   <section class="vis vgt" id="sec-c1">
-    <div class="vis-h"><span class="badge">MALE</span><h2>Phân bổ hàng CO <span id="c1m"></span> theo NPP (cái)</h2><span class="chip">File phân bổ Final</span>
+    <div class="vis-h"><span class="badge">MALE</span><h2>Phân bổ hàng CO <span id="c1m"></span> theo NPP (pcs)</h2><span class="chip">File phân bổ Final</span>
       <div class="bar-r"><button class="btn" data-zm="-1">A−</button><button class="btn" data-zm="1">A+</button><button class="btn" data-fs>⛶ Phóng to</button><button class="btn" id="xlc1">⤓ Tải Excel</button></div></div>
     <div class="lg"><span>Tồn GT DC = tồn hiện tại DC có thể lấy cho GT</span></div>
     <div class="tw" style="max-height:none;margin-bottom:12px"><table id="tc1d"></table></div>
@@ -296,7 +296,7 @@ return zip([
     const cell = (a, g) => num(a) + num(g);
     const dl = (k) => dcs.map((d) => cell(sd(k, d), gt(k, d))).join('') + (dcs.length > 1 ? cell(sd(k), dcs.reduce((x, d) => x + gt(k, d), 0)) : '');
     const DL = dcs.length > 1 ? [...dcs.map((d) => DCV[d]), 'Tổng'] : dcs.map((d) => DCV[d]);
-    $('tc1d').innerHTML = '<thead><tr><th class="l" rowspan="2">Mã SP</th><th class="l" rowspan="2">Tên sản phẩm</th>' + DL.map((d) => '<th class="dc" colspan="2">' + d + '</th>').join('') + '</tr><tr>' + DL.map(() => '<th>Phân bổ</th><th>Tồn GT DC</th>').join('') + '</tr></thead><tbody>' + K.map((k) => '<tr class="co"><td class="l"><span class="code" data-c="' + C1.codes[k] + '">' + C1.codes[k] + '</span></td><td class="l nm">' + esc(NAME[C1.codes[k]] || C1.names[k]) + '</td>' + dl(k) + '</tr>').join('') + '</tbody>';
+    $('tc1d').innerHTML = '<thead><tr><th class="l" rowspan="2">Mã SP</th><th class="l" rowspan="2">Tên sản phẩm</th>' + DL.map((d) => '<th class="dc" colspan="2">' + d + '</th>').join('') + '</tr><tr>' + DL.map(() => '<th>Phân bổ (pcs)</th><th>Tồn GT DC (pcs)</th>').join('') + '</tr></thead><tbody>' + K.map((k) => '<tr class="co"><td class="l"><span class="code" data-c="' + C1.codes[k] + '">' + C1.codes[k] + '</span></td><td class="l nm">' + esc(NAME[C1.codes[k]] || C1.names[k]) + '</td>' + dl(k) + '</tr>').join('') + '</tbody>';
     const tot = (r) => K.reduce((x, k) => x + r[5][k], 0);
     const h = '<thead><tr><th>DC</th><th>Zone</th><th class="l">SS</th><th>Mã NPP</th><th class="l">Nhà phân phối</th>' + K.map((k) => '<th>' + C1.codes[k] + '<small style="display:block;font-weight:400">' + esc(C1.names[k].replace(/ KM .*/, '')) + '</small></th>').join('') + '<th>Tổng</th></tr></thead>';
     const tr = R.length ? '<tr class="tot"><td colspan="5" class="l">Tổng ' + nf.format(R.length) + ' NPP</td>' + K.map((k) => num(sd(k))).join('') + num(R.reduce((x, r) => x + tot(r), 0)) + '</tr>' : '';
@@ -304,7 +304,7 @@ return zip([
     $('tc1').innerHTML = h + '<tbody>' + tr + (b || '<tr><td colspan="' + (K.length + 6) + '" class="note">Không có NPP nào trong bộ lọc.</td></tr>') + '</tbody>';
     sortT('tc1');
   };
-  $('xlc1').onclick = () => { const [K, R] = c1R; csv('Phan_bo_CO_' + C1.m.replace('/', '_') + '_NPP', [['DC', 'Zone', 'SS', 'Mã NPP', 'Nhà phân phối', ...K.map((k) => C1.codes[k] + ' ' + C1.names[k]), 'Tổng']].concat(R.map((r) => [DCV[r[1]], r[2], r[3], r[0], r[4], ...K.map((k) => r[5][k]), K.reduce((x, k) => x + r[5][k], 0)])), 'Phân bổ CO ' + C1.m + ' theo NPP'); };
+  $('xlc1').onclick = () => { const [K, R] = c1R; csv('Phan_bo_CO_' + C1.m.replace('/', '_') + '_NPP', [['DC', 'Zone', 'SS', 'Mã NPP', 'Nhà phân phối', ...K.map((k) => C1.codes[k] + ' ' + C1.names[k]), 'Tổng']].concat(R.map((r) => [DCV[r[1]], r[2], r[3], r[0], r[4], ...K.map((k) => r[5][k]), K.reduce((x, k) => x + r[5][k], 0)])), 'Phân bổ CO ' + C1.m + ' theo NPP (pcs)'); };
   const draw = () => { drawOpts(); drawSeg(); draw1(); draw2(); drawSL(); drawC1(); drawSP(); };
   [['br', 'br'], ['cat', 'cat'], ['var', 'vr']].forEach(([id, k]) => { $(id).onchange = (e) => { const v = [...e.target.selectedOptions].map((o) => o.value); st[k] = st[k].length && v.includes('') ? [] : v.filter(Boolean); draw(); }; });
   $('onlyco').onchange = (e) => { st.co = e.target.checked; draw(); };
